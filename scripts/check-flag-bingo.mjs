@@ -94,6 +94,22 @@ assert.match(pageSrc, /requestLeave/);
 assert.match(pageSrc, /useNavigationGuard/);
 assert.match(pageSrc, /setGuard\(guardFn\)/);
 assert.match(pageSrc, /pendingNavigate/);
+assert.match(pageSrc, /needsProfile/);
+assert.match(pageSrc, /ProfilePickerModal/);
+assert.match(pageSrc, /requireProfile/);
+assert.match(pageSrc, /Choose who is playing/);
+{
+  const pickerSrc = fs.readFileSync(
+    path.join(root, "src/components/ProfilePickerModal.tsx"),
+    "utf8",
+  );
+  assert.match(pickerSrc, /requireProfile/);
+  assert.match(pickerSrc, /Who is playing Flag Bingo\?/);
+  assert.match(pickerSrc, /Guests can&apos;t play Flag Bingo|Guests can't play Flag Bingo/);
+  // Guest option must stay available for the bottom-nav picker, but gated off for Bingo.
+  assert.match(pickerSrc, /!requireProfile && \(/);
+  assert.match(pickerSrc, /Play as guest/);
+}
 // Destructive Yes must stay the secondary (ghost) control; No is primary.
 assert.match(
   pageSrc,

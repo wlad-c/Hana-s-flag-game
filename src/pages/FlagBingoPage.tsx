@@ -8,6 +8,7 @@ import {
 } from "react";
 import { useNavigate } from "react-router-dom";
 import { MascotAvatar } from "../components/MascotAvatar";
+import { ProfilePickerModal } from "../components/ProfilePickerModal";
 import { useNavigationGuard } from "../context/NavigationGuardContext";
 import { useProfile } from "../context/ProfileContext";
 import { DEFAULT_AVATAR_ID } from "../lib/avatars";
@@ -39,18 +40,20 @@ import {
 } from "../lib/bingoRoom";
 import "./FlagBingoPage.css";
 
-function seatFromProfile(
-  activeProfile: { displayName: string; avatarId: string } | null,
-): { displayName: string; avatarId: string } {
+function seatFromProfile(activeProfile: {
+  displayName: string;
+  avatarId: string;
+}): { displayName: string; avatarId: string } {
   return {
-    displayName: activeProfile?.displayName?.trim() || "Guest",
-    avatarId: activeProfile?.avatarId || DEFAULT_AVATAR_ID,
+    displayName: activeProfile.displayName.trim() || "Player",
+    avatarId: activeProfile.avatarId || DEFAULT_AVATAR_ID,
   };
 }
 
 export default function FlagBingoPage() {
   const navigate = useNavigate();
-  const { activeProfile } = useProfile();
+  const { activeProfile, isGuest } = useProfile();
+  const needsProfile = isGuest || !activeProfile;
 
   const [playerId, setPlayerId] = useState<string | null>(null);
   const [snap, setSnap] = useState<BingoRoomSnapshot | null>(null);
@@ -75,7 +78,10 @@ export default function FlagBingoPage() {
   const leaveConfirmOpen = pendingNavigate !== null;
 
   const { setGuard } = useNavigationGuard();
-  const seat = useMemo(() => seatFromProfile(activeProfile), [activeProfile]);
+  const seat = useMemo(
+    () => (activeProfile ? seatFromProfile(activeProfile) : null),
+    [activeProfile],
+  );
   /** Bumped to re-join when this device's seat disappears from the lobby. */
   const [rejoinKey, setRejoinKey] = useState(0);
   const [now, setNow] = useState(() => Date.now());
@@ -85,8 +91,19 @@ export default function FlagBingoPage() {
   const [resumedMatch, setResumedMatch] = useState(false);
   const [lateChecked, setLateChecked] = useState<string | null>(null);
 
-  // Auto-join the shared open lobby — no room code.
+  // Guests must pick a profile before joining — clear any prior seat state.
   useEffect(() => {
+    if (!needsProfile) return;
+    setPlayerId(null);
+    setSnap(null);
+    setJoining(false);
+    setError(null);
+    setWinNotice(null);
+  }, [needsProfile]);
+
+  // Auto-join the shared open lobby once a profile is selected.
+  useEffect(() => {
+    if (needsProfile || !seat) return;
     let cancelled = false;
     (async () => {
       setJoining(true);
@@ -110,7 +127,7 @@ export default function FlagBingoPage() {
       cancelled = true;
     };
     // Re-join when the active profile name/avatar changes so the seat updates.
-  }, [seat.displayName, seat.avatarId, rejoinKey]);
+  }, [needsProfile, seat?.displayName, seat?.avatarId, rejoinKey]);
 
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 5_000);
@@ -475,13 +492,25 @@ export default function FlagBingoPage() {
           </button>
         </header>
 
-        {joining && !snap && (
+        {needsProfile && (
+          <section className="bingo__panel" aria-labelledby="bingo-profile-title">
+            <h2 id="bingo-profile-title" className="bingo__panel-title">
+              Choose who is playing
+            </h2>
+            <p className="bingo__status-line">
+              Flag Bingo needs a named profile so everyone in the lobby can see
+              who is who. Pick an existing player or add a new one to join.
+            </p>
+          </section>
+        )}
+
+        {joining && !snap && !needsProfile && (
           <section className="bingo__panel">
             <p className="bingo__status-line">Joining the open lobby…</p>
           </section>
         )}
 
-        {snap && (
+        {snap && seat && (
           <>
             {!playing && (
               <section className="bingo__panel" aria-labelledby="bingo-players-title">
@@ -499,8 +528,7 @@ export default function FlagBingoPage() {
                       style={{ marginTop: 0 }}
                       role={snap.local ? "status" : undefined}
                     >
-                      Playing as <strong>{seat.displayName}</strong>
-                      {activeProfile ? "" : " (pick a profile below anytime)"}.{" "}
+                      Playing as <strong>{seat.displayName}</strong>.{" "}
                       {snap.local ? (
                         <>
                           <strong>Offline / local lobby</strong> — other phones
@@ -839,11 +867,11 @@ export default function FlagBingoPage() {
           </>
         )}
 
-        {!joining && !snap && !error && (
+        {!joining && !snap && !error && !needsProfile && (
           <section className="bingo__panel">
             <h2 className="bingo__panel-title">How it works</h2>
             <ol className="bingo__rules">
-              <li>Open this page — you join the shared lobby automatically.</li>
+              <li>Pick a profile, then you join the shared lobby automatically.</li>
               <li>
                 Each match picks {BINGO_MATCH_POOL_SIZE} flags from the{" "}
                 {BINGO_UN_POOL_SIZE} UN countries; every player gets a board of
@@ -871,6 +899,7 @@ export default function FlagBingoPage() {
                 className="bingo__btn bingo__btn--coral"
                 disabled={joining || busy}
                 onClick={() => {
+                  if (!seat) return;
                   setError(null);
                   setSnap(null);
                   setPlayerId(null);
@@ -1025,6 +1054,16 @@ export default function FlagBingoPage() {
             </div>
           </div>
         </div>
+      )}
+
+      {needsProfile && (
+        <ProfilePickerModal
+          requireProfile
+          onClose={() => {
+            /* Profile selection unmounts this gate via activeProfile. */
+          }}
+          onDismiss={() => requestLeave()}
+        />
       )}
     </div>
   );
