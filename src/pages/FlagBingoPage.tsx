@@ -64,6 +64,8 @@ export default function FlagBingoPage() {
   } | null>(null);
   /** Once dismissed for this winner, don't re-open until the next match. */
   const [dismissedWinFor, setDismissedWinFor] = useState<string | null>(null);
+  /** Accidental Leave/Home guard — No stays, Yes leaves. */
+  const [leaveConfirmOpen, setLeaveConfirmOpen] = useState(false);
 
   const seat = useMemo(() => seatFromProfile(activeProfile), [activeProfile]);
   /** Bumped to re-join when this device's seat disappears from the lobby. */
@@ -154,15 +156,18 @@ export default function FlagBingoPage() {
   // board via heartbeat resume + sessionStorage. Explicit Leave still calls
   // leaveBingoRoom and clears the resume snapshot.
 
-  // Close the inspect modal on Escape (not while the win notice is up).
+  // Escape closes leave-confirm first, then the inspect modal.
   useEffect(() => {
-    if (!inspectCode || winNotice) return;
+    if (winNotice) return;
+    if (!leaveConfirmOpen && !inspectCode) return;
     const onKey = (ev: KeyboardEvent) => {
-      if (ev.key === "Escape") setInspectCode(null);
+      if (ev.key !== "Escape") return;
+      if (leaveConfirmOpen) setLeaveConfirmOpen(false);
+      else setInspectCode(null);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [inspectCode, winNotice]);
+  }, [inspectCode, winNotice, leaveConfirmOpen]);
 
   // Every seated client gets a win notice when the match finishes.
   useEffect(() => {
@@ -380,7 +385,13 @@ export default function FlagBingoPage() {
     }
   }, [playerId]);
 
+  const requestLeave = useCallback(() => {
+    setInspectCode(null);
+    setLeaveConfirmOpen(true);
+  }, []);
+
   const handleLeave = useCallback(async () => {
+    setLeaveConfirmOpen(false);
     if (playerId) {
       try {
         await leaveBingoRoom(PUBLIC_BINGO_ROOM, playerId);
@@ -428,7 +439,7 @@ export default function FlagBingoPage() {
           <button
             type="button"
             className="bingo__btn bingo__btn--ghost"
-            onClick={handleLeave}
+            onClick={requestLeave}
           >
             Leave
           </button>
@@ -770,7 +781,7 @@ export default function FlagBingoPage() {
                   <button
                     type="button"
                     className="bingo__btn bingo__btn--ghost"
-                    onClick={handleLeave}
+                    onClick={requestLeave}
                   >
                     Home
                   </button>
@@ -842,7 +853,49 @@ export default function FlagBingoPage() {
         )}
       </div>
 
-      {inspectCode && !winNotice && (
+      {leaveConfirmOpen && !winNotice && (
+        <div
+          className="bingo__modal-backdrop"
+          role="presentation"
+          onClick={() => setLeaveConfirmOpen(false)}
+        >
+          <div
+            className="bingo__modal bingo__modal--confirm"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="bingo-leave-title"
+            aria-describedby="bingo-leave-desc"
+            onClick={(ev) => ev.stopPropagation()}
+          >
+            <h2 id="bingo-leave-title" className="bingo__modal-name">
+              Leave Flag Bingo?
+            </h2>
+            <p id="bingo-leave-desc" className="bingo__win-notice-text">
+              Are you sure you want to leave?
+            </p>
+            <div className="bingo__actions" style={{ justifyContent: "center" }}>
+              <button
+                type="button"
+                className="bingo__btn bingo__btn--lime"
+                autoFocus
+                onClick={() => setLeaveConfirmOpen(false)}
+              >
+                No
+              </button>
+              <button
+                type="button"
+                className="bingo__btn bingo__btn--ghost"
+                disabled={busy}
+                onClick={() => void handleLeave()}
+              >
+                Yes
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {inspectCode && !winNotice && !leaveConfirmOpen && (
         <div
           className="bingo__modal-backdrop"
           role="presentation"
