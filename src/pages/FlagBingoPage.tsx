@@ -8,6 +8,7 @@ import {
 } from "react";
 import { useNavigate } from "react-router-dom";
 import { MascotAvatar } from "../components/MascotAvatar";
+import { useNavigationGuard } from "../context/NavigationGuardContext";
 import { useProfile } from "../context/ProfileContext";
 import { DEFAULT_AVATAR_ID } from "../lib/avatars";
 import {
@@ -64,9 +65,16 @@ export default function FlagBingoPage() {
   } | null>(null);
   /** Once dismissed for this winner, don't re-open until the next match. */
   const [dismissedWinFor, setDismissedWinFor] = useState<string | null>(null);
-  /** Accidental Leave/Home guard — No stays, Yes leaves. */
-  const [leaveConfirmOpen, setLeaveConfirmOpen] = useState(false);
+  /**
+   * Pending exit from Flag Bingo (Leave, finished Home, top-bar Home, or any
+   * other guarded navigation). Non-null opens the confirm dialog.
+   */
+  const [pendingNavigate, setPendingNavigate] = useState<(() => void) | null>(
+    null,
+  );
+  const leaveConfirmOpen = pendingNavigate !== null;
 
+  const { setGuard } = useNavigationGuard();
   const seat = useMemo(() => seatFromProfile(activeProfile), [activeProfile]);
   /** Bumped to re-join when this device's seat disappears from the lobby. */
   const [rejoinKey, setRejoinKey] = useState(0);
@@ -153,21 +161,50 @@ export default function FlagBingoPage() {
 
   // Do NOT leave the seat on document unload or React unmount. Accidental
   // leaves (bottom-nav away, refresh, brief tab close) must restore the same
-  // board via heartbeat resume + sessionStorage. Explicit Leave still calls
+  // board via heartbeat resume + sessionStorage. Confirmed Leave still calls
   // leaveBingoRoom and clears the resume snapshot.
+
+  // Intercept every in-app exit (top-bar Home, Leave, finished Home, …).
+  const leaveAndProceed = useCallback(
+    async (proceed: () => void) => {
+      if (playerId) {
+        try {
+          await leaveBingoRoom(PUBLIC_BINGO_ROOM, playerId);
+        } catch {
+          /* leave is best-effort */
+        }
+      }
+      proceed();
+    },
+    [playerId],
+  );
+
+  const guardFn = useCallback(
+    (proceed: () => void) => {
+      setInspectCode(null);
+      setPendingNavigate(() => () => {
+        void leaveAndProceed(proceed);
+      });
+    },
+    [leaveAndProceed],
+  );
+
+  useEffect(() => {
+    setGuard(guardFn);
+    return () => setGuard(null);
+  }, [setGuard, guardFn]);
 
   // Escape closes leave-confirm first, then the inspect modal.
   useEffect(() => {
-    if (winNotice) return;
     if (!leaveConfirmOpen && !inspectCode) return;
     const onKey = (ev: KeyboardEvent) => {
       if (ev.key !== "Escape") return;
-      if (leaveConfirmOpen) setLeaveConfirmOpen(false);
+      if (leaveConfirmOpen) setPendingNavigate(null);
       else setInspectCode(null);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [inspectCode, winNotice, leaveConfirmOpen]);
+  }, [inspectCode, leaveConfirmOpen]);
 
   // Every seated client gets a win notice when the match finishes.
   useEffect(() => {
@@ -386,21 +423,18 @@ export default function FlagBingoPage() {
   }, [playerId]);
 
   const requestLeave = useCallback(() => {
-    setInspectCode(null);
-    setLeaveConfirmOpen(true);
-  }, []);
+    guardFn(() => navigate("/"));
+  }, [guardFn, navigate]);
 
-  const handleLeave = useCallback(async () => {
-    setLeaveConfirmOpen(false);
-    if (playerId) {
-      try {
-        await leaveBingoRoom(PUBLIC_BINGO_ROOM, playerId);
-      } catch {
-        /* leave is best-effort */
-      }
-    }
-    navigate("/");
-  }, [playerId, navigate]);
+  const confirmLeave = useCallback(() => {
+    const proceed = pendingNavigate;
+    setPendingNavigate(null);
+    proceed?.();
+  }, [pendingNavigate]);
+
+  const cancelLeave = useCallback(() => {
+    setPendingNavigate(null);
+  }, []);
 
   const handleMarkCell = useCallback(
     async (countryCode: string) => {
@@ -853,11 +887,11 @@ export default function FlagBingoPage() {
         )}
       </div>
 
-      {leaveConfirmOpen && !winNotice && (
+      {leaveConfirmOpen && (
         <div
-          className="bingo__modal-backdrop"
+          className="bingo__modal-backdrop bingo__modal-backdrop--confirm"
           role="presentation"
-          onClick={() => setLeaveConfirmOpen(false)}
+          onClick={cancelLeave}
         >
           <div
             className="bingo__modal bingo__modal--confirm"
@@ -878,7 +912,7 @@ export default function FlagBingoPage() {
                 type="button"
                 className="bingo__btn bingo__btn--lime"
                 autoFocus
-                onClick={() => setLeaveConfirmOpen(false)}
+                onClick={cancelLeave}
               >
                 No
               </button>
@@ -886,7 +920,7 @@ export default function FlagBingoPage() {
                 type="button"
                 className="bingo__btn bingo__btn--ghost"
                 disabled={busy}
-                onClick={() => void handleLeave()}
+                onClick={confirmLeave}
               >
                 Yes
               </button>

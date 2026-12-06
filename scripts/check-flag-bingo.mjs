@@ -74,11 +74,15 @@ assert.match(pageSrc, /alertdialog/);
 assert.match(pageSrc, /leaveConfirmOpen/);
 assert.match(pageSrc, /Are you sure you want to leave\?/);
 assert.match(pageSrc, /requestLeave/);
+assert.match(pageSrc, /useNavigationGuard/);
+assert.match(pageSrc, /setGuard\(guardFn\)/);
+assert.match(pageSrc, /pendingNavigate/);
 // Destructive Yes must stay the secondary (ghost) control; No is primary.
 assert.match(
   pageSrc,
   /bingo__btn--lime[\s\S]*?>\s*No\s*<[\s\S]*?bingo__btn--ghost[\s\S]*?>\s*Yes\s*</,
 );
+assert.match(pageCss, /bingo__modal-backdrop--confirm/);
 assert.match(pageCss, /bingo__cell-tick/);
 assert.match(pageCss, /grayscale/);
 assert.match(pageCss, /bingo__modal/);

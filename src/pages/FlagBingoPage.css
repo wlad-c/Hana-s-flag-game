@@ -777,6 +777,11 @@
   z-index: 90;
 }
 
+/* Sit above the win notice so Home/Leave can still ask before exiting. */
+.bingo__modal-backdrop--confirm {
+  z-index: 95;
+}
+
 .bingo__modal--win {
   gap: 0.75rem;
   padding-top: 1.5rem;
