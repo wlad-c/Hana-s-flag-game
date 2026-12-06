@@ -137,5 +137,52 @@ check(JSON.stringify(me.marked) === JSON.stringify(marked), "restored marked cel
 await mod2.leaveBingoRoom("PUBLIC", rejoined.playerId);
 check(store.get("flagBingo.resume") == null, "explicit leave clears resume");
 
+// Fresh match: Bingo announces a winner but keeps the same board playable.
+store.clear();
+const mod3 = await import(pathToFileURL(outfile).href + "?reload=2");
+const joined3 = await mod3.joinOpenBingoLobby(seat);
+let snap3 = null;
+mod3.subscribeBingoRoom(
+  "PUBLIC",
+  (s) => {
+    snap3 = s;
+  },
+  (e) => {
+    throw e;
+  },
+);
+await mod3.startBingoGame("PUBLIC", joined3.playerId);
+await new Promise((r) => setTimeout(r, 30));
+const board3 = snap3.players.find((p) => p.id === joined3.playerId).board.slice();
+while (!snap3.room.winnerId) {
+  await mod3.setBingoReady("PUBLIC", joined3.playerId, true);
+  await new Promise((r) => setTimeout(r, 5));
+  for (const code of snap3.room.drawnCodes) {
+    if (board3.includes(code)) {
+      await mod3.markBingoCell("PUBLIC", joined3.playerId, code).catch(() => {});
+    }
+  }
+  if (snap3.room.drawnCodes.length >= 64) break;
+}
+check(!!snap3.room.winnerId, "Bingo recorded a winner");
+check(snap3.room.status === "playing", "match stays playing after Bingo");
+check(
+  JSON.stringify(snap3.players.find((p) => p.id === joined3.playerId).board) ===
+    JSON.stringify(board3),
+  "board unchanged after Bingo",
+);
+const drawsAfterWin = snap3.room.drawnCodes.length;
+await mod3.setBingoReady("PUBLIC", joined3.playerId, true);
+await new Promise((r) => setTimeout(r, 20));
+check(
+  snap3.room.drawnCodes.length === drawsAfterWin + 1,
+  "next draw still works after Bingo on the same cards",
+);
+check(
+  JSON.stringify(snap3.players.find((p) => p.id === joined3.playerId).board) ===
+    JSON.stringify(board3),
+  "board still unchanged after the next draw",
+);
+
 console.log(failures ? `\n${failures} failure(s)` : "\nall resume checks passed");
 process.exit(failures ? 1 : 0);

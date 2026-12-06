@@ -160,24 +160,44 @@ await ownerSet(`bingoRooms/PUBLIC/players/${c.playerId}?updateMask.fieldPaths=la
 await round(5);
 check(true, "draw continued with a stale seat present");
 
-// 6. Manual marking + win, notice reaches the other device.
+// 6. Manual marking + win, notice reaches the other device — match stays playable.
 const aBoard = () => wa.snap.players.find((p) => p.id === a.playerId).board;
+const bBoardBefore = wb.snap.players.find((p) => p.id === b.playerId).board.slice();
 let n = 5;
-while (wa.snap.room.status === "playing" && n < 64) {
+while (!wa.snap.room.winnerId && n < 64) {
   for (const code of wa.snap.room.drawnCodes) {
     if (aBoard().includes(code)) await A.markBingoCell("PUBLIC", a.playerId, code).catch(() => {});
   }
   await sleep(150);
-  if (wa.snap.room.status !== "playing") break;
+  if (wa.snap.room.winnerId) break;
   n++;
   await round(n);
 }
-await until(() => wb.snap.room.status === "finished", "B sees finished");
-check(wb.snap.room.winnerId === a.playerId && wb.snap.room.winnerName === "iPad", "B is told iPad won");
+await until(() => wb.snap.room.winnerId === a.playerId, "B sees iPad won");
+check(wb.snap.room.status === "playing", "match stays playing after a Bingo");
+check(wb.snap.room.winnerName === "iPad", "B is told iPad won");
 const bSeat = wb.snap.players.find((p) => p.id === b.playerId);
 check((bSeat.marked ?? []).length === 0, "B's board was not auto-marked");
+check(
+  JSON.stringify(bSeat.board) === JSON.stringify(bBoardBefore),
+  "B kept the same board after someone else won",
+);
 
-// 7. Play again resets both.
+// 7. Remaining player can still ready/draw on the same cards.
+const drawsBefore = wa.snap.room.drawnCodes.length;
+await round(drawsBefore + 1);
+check(
+  wa.snap.room.drawnCodes.length === drawsBefore + 1 &&
+    wb.snap.room.drawnCodes.length === drawsBefore + 1,
+  "draws continue after a Bingo without a new deal",
+);
+check(
+  JSON.stringify(wb.snap.players.find((p) => p.id === b.playerId).board) ===
+    JSON.stringify(bBoardBefore),
+  "B's board still unchanged after the next draw",
+);
+
+// 8. Play again resets both.
 await B.resetBingoLobby("PUBLIC", b.playerId);
 await until(() => wa.snap.room.status === "lobby", "A sees lobby after play again");
 

@@ -206,10 +206,11 @@ export default function FlagBingoPage() {
     return () => window.removeEventListener("keydown", onKey);
   }, [inspectCode, leaveConfirmOpen]);
 
-  // Every seated client gets a win notice when the match finishes.
+  // Every seated client gets a win notice when someone completes a line.
+  // The match stays "playing" so Continue keeps the same cards in play.
   useEffect(() => {
     if (!snap) return;
-    if (snap.room.status === "finished" && snap.room.winnerId) {
+    if (snap.room.winnerId) {
       if (dismissedWinFor === snap.room.winnerId) return;
       setWinNotice({
         winnerId: snap.room.winnerId,
@@ -218,14 +219,9 @@ export default function FlagBingoPage() {
       setInspectCode(null);
     } else {
       setWinNotice(null);
-      if (snap.room.status !== "finished") setDismissedWinFor(null);
+      setDismissedWinFor(null);
     }
-  }, [
-    snap?.room.status,
-    snap?.room.winnerId,
-    snap?.room.winnerName,
-    dismissedWinFor,
-  ]);
+  }, [snap?.room.winnerId, snap?.room.winnerName, dismissedWinFor]);
 
   const me: BingoPlayer | undefined = snap?.players.find((p) => p.id === playerId);
   const lastDrawn = snap?.room.drawnCodes[snap.room.drawnCodes.length - 1] ?? null;
@@ -564,6 +560,24 @@ export default function FlagBingoPage() {
                         {snap.room.drawnCodes.length === 1 ? "" : "s"} already
                         drawn. Tap matches on your board.
                       </p>
+                    )}
+                    {snap.room.winnerId && !winNotice && (
+                      <div className="bingo__winner-banner" role="status">
+                        <p className="bingo__winner-banner-text">
+                          {snap.room.winnerId === playerId
+                            ? "You got Bingo!"
+                            : `${snap.room.winnerName?.trim() || "Someone"} got Bingo!`}{" "}
+                          Same cards stay in play — keep marking, or start a fresh match.
+                        </p>
+                        <button
+                          type="button"
+                          className="bingo__btn bingo__btn--ghost bingo__winner-banner-btn"
+                          disabled={busy}
+                          onClick={handlePlayAgain}
+                        >
+                          Play again
+                        </button>
+                      </div>
                     )}
                     <div className="bingo__draw-row">
                       {lastDrawn ? (
@@ -974,19 +988,31 @@ export default function FlagBingoPage() {
             aria-labelledby="bingo-win-title"
             aria-describedby="bingo-win-desc"
           >
-            <p className="bingo__win-kicker">Game over</p>
+            <p className="bingo__win-kicker">First Bingo</p>
             <h2 id="bingo-win-title" className="bingo__modal-name">
               Bingo!
             </h2>
             <p id="bingo-win-desc" className="bingo__win-notice-text">
               {winNotice.winnerId === playerId
-                ? "You completed a line first — you win!"
-                : `${winNotice.winnerName} completed a line first and wins this match.`}
+                ? "You completed a line first!"
+                : `${winNotice.winnerName} completed a line first.`}{" "}
+              Everyone can keep playing on the same cards — or start a fresh match.
             </p>
             <div className="bingo__actions" style={{ justifyContent: "center" }}>
               <button
                 type="button"
                 className="bingo__btn bingo__btn--lime"
+                autoFocus
+                onClick={() => {
+                  setDismissedWinFor(winNotice.winnerId);
+                  setWinNotice(null);
+                }}
+              >
+                Continue
+              </button>
+              <button
+                type="button"
+                className="bingo__btn bingo__btn--ghost"
                 disabled={busy}
                 onClick={() => {
                   setDismissedWinFor(winNotice.winnerId);
@@ -995,16 +1021,6 @@ export default function FlagBingoPage() {
                 }}
               >
                 Play again
-              </button>
-              <button
-                type="button"
-                className="bingo__btn bingo__btn--ghost"
-                onClick={() => {
-                  setDismissedWinFor(winNotice.winnerId);
-                  setWinNotice(null);
-                }}
-              >
-                Continue
               </button>
             </div>
           </div>

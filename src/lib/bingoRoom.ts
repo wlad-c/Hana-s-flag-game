@@ -1017,7 +1017,8 @@ export async function maybeDrawNext(code: string, playerId: string): Promise<voi
 
 /**
  * Player confirms a drawn flag on their board. Only codes that appear both
- * on the board and in drawnCodes may be marked. Completing a line wins.
+ * on the board and in drawnCodes may be marked. Completing a line records the
+ * first winner but leaves the match playing so others keep the same cards.
  */
 export async function markBingoCell(
   code: string,
@@ -1040,8 +1041,9 @@ export async function markBingoCell(
       if (marked.includes(cc)) return;
       const nextMarked = [...marked, cc];
       s.players.set(playerId, { ...me, marked: nextMarked });
-      if (hasBingo(me.board, nextMarked)) {
-        s.room.status = "finished";
+      // First Bingo is announced, but the match stays playable so everyone
+      // else can keep the same cards and continue marking / drawing.
+      if (hasBingo(me.board, nextMarked) && !s.room.winnerId) {
         s.room.winnerId = me.id;
         s.room.winnerName = me.displayName;
       }
@@ -1069,9 +1071,8 @@ export async function markBingoCell(
     if (marked.includes(cc)) return;
     const nextMarked = [...marked, cc];
     tx.update(playerRef, { marked: nextMarked, lastSeen: Date.now() });
-    if (hasBingo(me.board, nextMarked)) {
+    if (hasBingo(me.board, nextMarked) && !room.winnerId) {
       tx.update(roomRef, {
-        status: "finished",
         winnerId: me.id,
         winnerName: me.displayName,
         updatedAt: Date.now(),
