@@ -79,7 +79,22 @@ assert.match(pageCss, /bingo__modal--win/);
 assert.match(bingoRoomSrc, /Mid-game join|otherSnaps|online Flag Bingo lobby/);
 assert.match(bingoRoomSrc, /useLocalStore/);
 assert.match(bingoRoomSrc, /Could not join the online Flag Bingo lobby/);
-assert.match(pageSrc, /Online shared lobby|pagehide/);
+assert.match(bingoRoomSrc, /persistBingoResume|loadBingoResume|resumeBoardForPool/);
+assert.match(bingoRoomSrc, /canResumeAlone/);
+assert.match(pageSrc, /Online shared lobby/);
+assert.match(pageSrc, /persistBingoResume/);
+assert.equal(
+  /addEventListener\(\s*["']pagehide["']/.test(pageSrc),
+  false,
+  "FlagBingoPage must not leave the seat on pagehide — that wiped boards on accidental leave",
+);
+const sessionSrc = fs.readFileSync(
+  path.join(root, "src/lib/bingoSession.ts"),
+  "utf8",
+);
+assert.match(sessionSrc, /flagBingo\.resume/);
+assert.match(sessionSrc, /sameBingoPool/);
+assert.match(sessionSrc, /sessionStorage/);
 assert.match(appSrc, /path="\/multiplayer"/);
 assert.match(appSrc, /path="\/multiplayer\/bingo"/);
 assert.match(rulesSrc, /match \/bingoRooms\/\{roomId\}/);
@@ -169,5 +184,60 @@ assert.equal(pickNextDraw(drawn, matchPool, () => 0), null);
 const poolB = selectMatchPool(() => 0.91);
 assert.equal(poolB.length, 64);
 assert.notDeepEqual(matchPool, poolB);
+
+// ── Resume helpers (mirrors src/lib/bingoSession.ts) ───────────────────
+function sameBingoPool(a, b) {
+  if (!a || !b || a.length === 0 || a.length !== b.length) return false;
+  const set = new Set(b);
+  return a.every((c) => set.has(c));
+}
+function isValidBingoBoard(board, pool = []) {
+  if (!Array.isArray(board) || board.length !== BINGO_CELLS) return false;
+  if (new Set(board).size !== BINGO_CELLS) return false;
+  if (pool.length === 0) return board.every((c) => typeof c === "string" && c.length === 2);
+  const poolSet = new Set(pool);
+  return board.every((c) => poolSet.has(c));
+}
+function resumeBoardForPool(pool, prev, cached) {
+  if (isValidBingoBoard(prev?.board, pool)) {
+    const board = prev.board;
+    const marked = Array.isArray(prev.marked)
+      ? prev.marked.filter((c) => board.includes(c) && pool.includes(c))
+      : [];
+    return { board, marked };
+  }
+  if (
+    cached &&
+    sameBingoPool(cached.poolCodes, pool) &&
+    isValidBingoBoard(cached.board, pool)
+  ) {
+    return {
+      board: cached.board,
+      marked: cached.marked.filter((c) => cached.board.includes(c) && pool.includes(c)),
+    };
+  }
+  return null;
+}
+
+assert.equal(sameBingoPool(matchPool, [...matchPool].reverse()), true);
+assert.equal(sameBingoPool(matchPool, poolB), false);
+const resumeBoard = generateBingoBoard(matchPool, () => 0.11);
+const marked = [resumeBoard[0], resumeBoard[3]];
+assert.deepEqual(
+  resumeBoardForPool(matchPool, { board: resumeBoard, marked }, null),
+  { board: resumeBoard, marked },
+);
+assert.deepEqual(
+  resumeBoardForPool(
+    matchPool,
+    null,
+    { poolCodes: matchPool, board: resumeBoard, marked },
+  ),
+  { board: resumeBoard, marked },
+);
+assert.equal(
+  resumeBoardForPool(poolB, null, { poolCodes: matchPool, board: resumeBoard, marked }),
+  null,
+);
 
 console.log("flag-bingo checks passed");

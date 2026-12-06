@@ -27,6 +27,7 @@ import {
   leaveBingoRoom,
   markBingoCell,
   maybeDrawNext,
+  persistBingoResume,
   resetBingoLobby,
   setBingoReady,
   startBingoGame,
@@ -70,6 +71,9 @@ export default function FlagBingoPage() {
   const [now, setNow] = useState(() => Date.now());
   /** True when this device arrived after the current match's first draw. */
   const [joinedLate, setJoinedLate] = useState(false);
+  /** Set when joinOpenBingoLobby restored this device's existing card. */
+  const [resumedMatch, setResumedMatch] = useState(false);
+  const [lateChecked, setLateChecked] = useState<string | null>(null);
 
   // Auto-join the shared open lobby — no room code.
   useEffect(() => {
@@ -77,10 +81,13 @@ export default function FlagBingoPage() {
     (async () => {
       setJoining(true);
       setError(null);
+      setLateChecked(null);
       try {
         const joined = await joinOpenBingoLobby(seat);
         if (cancelled) return;
         setPlayerId(joined.playerId);
+        setResumedMatch(!!joined.resumed);
+        if (joined.resumed) setJoinedLate(false);
       } catch (err) {
         if (!cancelled) {
           setError(err instanceof Error ? err.message : "Could not join the lobby");
@@ -107,7 +114,7 @@ export default function FlagBingoPage() {
     if (!playerId) return;
     const beat = () => {
       touchBingoSeat(PUBLIC_BINGO_ROOM, playerId).catch((err: unknown) => {
-        // Seat was removed (left on pagehide, or pruned while suspended).
+        // Seat was removed (explicit leave elsewhere, or pruned while suspended).
         if ((err as { code?: string })?.code === "not-found") {
           setRejoinKey((k) => k + 1);
         }
@@ -131,23 +138,21 @@ export default function FlagBingoPage() {
     if (!playerId) return;
     const unsub = subscribeBingoRoom(
       PUBLIC_BINGO_ROOM,
-      (next) => setSnap(next),
+      (next) => {
+        setSnap(next);
+        // Keep a local resume snapshot so accidental navigation / refresh
+        // restores the same card, marks, and draw list.
+        persistBingoResume(playerId, next);
+      },
       (err) => setError(err.message || "Could not sync the lobby"),
     );
     return unsub;
   }, [playerId]);
 
-  // Leave only when the tab/page is actually going away — NOT on React
-  // unmount. Strict Mode remounts and seat re-joins were kicking players out
-  // of the shared online lobby, so two phones looked like separate matches.
-  useEffect(() => {
-    if (!playerId) return;
-    const leave = () => {
-      void leaveBingoRoom(PUBLIC_BINGO_ROOM, playerId).catch(() => {});
-    };
-    window.addEventListener("pagehide", leave);
-    return () => window.removeEventListener("pagehide", leave);
-  }, [playerId]);
+  // Do NOT leave the seat on document unload or React unmount. Accidental
+  // leaves (bottom-nav away, refresh, brief tab close) must restore the same
+  // board via heartbeat resume + sessionStorage. Explicit Leave still calls
+  // leaveBingoRoom and clears the resume snapshot.
 
   // Close the inspect modal on Escape (not while the win notice is up).
   useEffect(() => {
@@ -228,12 +233,16 @@ export default function FlagBingoPage() {
     if (!hasSnap) return;
     if (roomStatus !== "playing") setJoinedLate(false);
   }, [hasSnap, roomStatus]);
-  const [lateChecked, setLateChecked] = useState<string | null>(null);
   useEffect(() => {
     if (!hasSnap || !playerId || lateChecked === playerId) return;
     setLateChecked(playerId);
+    // Resuming our own card is not a mid-game join — skip the catch-up banner.
+    if (resumedMatch) {
+      setJoinedLate(false);
+      return;
+    }
     if (roomStatus === "playing" && drawnCount > 0) setJoinedLate(true);
-  }, [hasSnap, playerId, lateChecked, roomStatus, drawnCount]);
+  }, [hasSnap, playerId, lateChecked, roomStatus, drawnCount, resumedMatch]);
   const joinedMidGame =
     joinedLate &&
     snap?.room.status === "playing" &&
@@ -806,11 +815,14 @@ export default function FlagBingoPage() {
                   setError(null);
                   setSnap(null);
                   setPlayerId(null);
+                  setResumedMatch(false);
                   setJoining(true);
                   void (async () => {
                     try {
                       const joined = await joinOpenBingoLobby(seat);
                       setPlayerId(joined.playerId);
+                      setResumedMatch(!!joined.resumed);
+                      if (joined.resumed) setJoinedLate(false);
                     } catch (err) {
                       setError(
                         err instanceof Error
