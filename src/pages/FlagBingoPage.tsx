@@ -414,21 +414,7 @@ export default function FlagBingoPage() {
     <div className={playing ? "bingo bingo--playing" : "bingo"}>
       <div className="bingo__shell">
         <header className="bingo__header">
-          <div>
-            <h1 className="bingo__title">
-              Flag <span>Bingo</span>
-            </h1>
-            {!playing && (
-              <p className="bingo__lede">
-                Open lobby — everyone who opens this page plays together. Each
-                match uses {BINGO_MATCH_POOL_SIZE} flags picked at random from
-                all {BINGO_UN_POOL_SIZE} UN countries; every board uses only that
-                match&apos;s pool. When everyone is ready, one flag is drawn —
-                tap matching flags on your board to mark them. First to five in a
-                row wins.
-              </p>
-            )}
-          </div>
+          {/* Left side, away from Ready on the right, so it isn't tapped by accident. */}
           <button
             type="button"
             className="bingo__btn bingo__btn--ghost"
@@ -436,6 +422,19 @@ export default function FlagBingoPage() {
           >
             Leave
           </button>
+          <h1 className="bingo__title">
+            Flag <span>Bingo</span>
+          </h1>
+          {!playing && (
+            <p className="bingo__lede">
+              Open lobby — everyone who opens this page plays together. Each
+              match uses {BINGO_MATCH_POOL_SIZE} flags picked at random from
+              all {BINGO_UN_POOL_SIZE} UN countries; every board uses only that
+              match&apos;s pool. When everyone is ready, one flag is drawn —
+              tap matching flags on your board to mark them. First to five in a
+              row wins.
+            </p>
+          )}
         </header>
 
         {joining && !snap && (
