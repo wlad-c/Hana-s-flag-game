@@ -96,6 +96,18 @@ assert.match(pageSrc, /requestLeave/);
 assert.match(pageSrc, /useNavigationGuard/);
 assert.match(pageSrc, /setGuard\(guardFn\)/);
 assert.match(pageSrc, /pendingNavigate/);
+// Every way out must ask first: browser Back / swipe-back, tab close, and the
+// bottom bar's refresh + Switch profile buttons, not only the top bar.
+assert.match(pageSrc, /addEventListener\("popstate"/);
+assert.match(pageSrc, /bingoGuard/);
+assert.match(pageSrc, /addEventListener\("beforeunload"/);
+for (const rel of ["src/components/ProfileBottomNav.tsx", "src/components/BuildFooter.tsx"]) {
+  assert.match(
+    fs.readFileSync(path.join(root, rel), "utf8"),
+    /triggerGuard\(/,
+    `${rel} must route its exit through the navigation guard`,
+  );
+}
 assert.match(pageSrc, /needsProfile/);
 assert.match(pageSrc, /ProfilePickerModal/);
 assert.match(pageSrc, /requireProfile/);

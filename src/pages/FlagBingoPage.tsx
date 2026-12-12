@@ -89,6 +89,9 @@ export default function FlagBingoPage() {
     () => (activeProfile ? seatFromProfile(activeProfile) : null),
     [activeProfile],
   );
+  /** Set once an exit is confirmed so the back/unload guards let it through. */
+  const leavingRef = useRef(false);
+
   /** Bumped to re-join when this device's seat disappears from the lobby. */
   const [rejoinKey, setRejoinKey] = useState(0);
   const [now, setNow] = useState(() => Date.now());
@@ -118,6 +121,7 @@ export default function FlagBingoPage() {
       try {
         const joined = await joinOpenBingoLobby(seat);
         if (cancelled) return;
+        leavingRef.current = false;
         setPlayerId(joined.playerId);
         setResumedMatch(!!joined.resumed);
         if (joined.resumed) setJoinedLate(false);
@@ -190,6 +194,7 @@ export default function FlagBingoPage() {
   // Intercept every in-app exit (top-bar Home, Leave, finished Home, …).
   const leaveAndProceed = useCallback(
     async (proceed: () => void) => {
+      leavingRef.current = true;
       if (playerId) {
         try {
           await leaveBingoRoom(PUBLIC_BINGO_ROOM, playerId);
@@ -216,6 +221,39 @@ export default function FlagBingoPage() {
     setGuard(guardFn);
     return () => setGuard(null);
   }, [setGuard, guardFn]);
+
+  // Browser Back / iOS swipe-back. BrowserRouter has no useBlocker, so keep a
+  // duplicate entry of this page on top of history: Back pops to the copy
+  // underneath, we re-arm it and ask; confirming steps past both entries.
+  useEffect(() => {
+    const arm = () =>
+      window.history.pushState(
+        { ...(window.history.state as object | null), bingoGuard: true },
+        "",
+        window.location.href,
+      );
+    if (!(window.history.state as { bingoGuard?: boolean } | null)?.bingoGuard) arm();
+    const onPop = () => {
+      if (leavingRef.current) return;
+      arm();
+      guardFn(() => window.history.go(-2));
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [guardFn]);
+
+  // Closing or reloading the tab: browsers only allow their own generic
+  // prompt here (and iOS Safari shows none).
+  useEffect(() => {
+    if (!playerId) return;
+    const onBeforeUnload = (ev: BeforeUnloadEvent) => {
+      if (leavingRef.current) return;
+      ev.preventDefault();
+      ev.returnValue = "";
+    };
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => window.removeEventListener("beforeunload", onBeforeUnload);
+  }, [playerId]);
 
   const winners = useMemo(() => {
     if (!snap) return [];
