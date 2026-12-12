@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigationGuard } from "../context/NavigationGuardContext";
 import { useProfile } from "../context/ProfileContext";
 import { MascotAvatar } from "./MascotAvatar";
 import { ProfilePickerModal } from "./ProfilePickerModal";
@@ -18,6 +19,12 @@ import "./ProfileNav.css";
 export function ProfileBottomNav() {
   const { activeProfile } = useProfile();
   const [pickerOpen, setPickerOpen] = useState(false);
+  const { triggerGuard } = useNavigationGuard();
+  // Switching persona mid-game swaps who is seated, so it is an exit too.
+  const openPicker = () => {
+    const open = () => setPickerOpen(true);
+    if (!triggerGuard(open)) open();
+  };
 
   const avatarId = activeProfile?.avatarId ?? DEFAULT_AVATAR_ID;
   const name = activeProfile?.displayName ?? "Guest";
@@ -29,7 +36,7 @@ export function ProfileBottomNav() {
         <button
           type="button"
           className="profile-chip"
-          onClick={() => setPickerOpen(true)}
+          onClick={openPicker}
           aria-haspopup="dialog"
         >
           <MascotAvatar avatarId={avatarId} size={24} alt="" />

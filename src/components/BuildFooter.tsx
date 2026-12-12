@@ -1,4 +1,5 @@
 import { UiIcon } from "./UiIcon";
+import { useNavigationGuard } from "../context/NavigationGuardContext";
 import { formatRelativeTime } from "../lib/formatRelativeTime";
 
 /**
@@ -17,6 +18,7 @@ import { formatRelativeTime } from "../lib/formatRelativeTime";
  *                     as relative time for space efficiency.
  */
 export function BuildFooter() {
+  const { triggerGuard } = useNavigationGuard();
   const commit = __BUILD_COMMIT__;
   const builtAt = new Date(__BUILD_ISO__);
 
@@ -90,7 +92,10 @@ export function BuildFooter() {
       <button
         type="button"
         className="build-footer__refresh"
-        onClick={hardRefresh}
+        onClick={() => {
+          const refresh = () => void hardRefresh();
+          if (!triggerGuard(refresh)) refresh();
+        }}
         title="Hard refresh to get the latest version"
         aria-label="Refresh page"
       >
