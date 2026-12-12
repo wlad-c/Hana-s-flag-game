@@ -28,6 +28,7 @@ import {
   markBingoCell,
   maybeDrawNext,
   resetBingoLobby,
+  roomWinners,
   setBingoReady,
   startBingoGame,
   subscribeBingoRoom,
@@ -36,6 +37,12 @@ import {
   type BingoRoomSnapshot,
 } from "../lib/bingoRoom";
 import "./FlagBingoPage.css";
+
+function ordinal(n: number): string {
+  const tens = n % 100;
+  if (tens >= 11 && tens <= 13) return `${n}th`;
+  return `${n}${["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
+}
 
 function seatFromProfile(
   activeProfile: { displayName: string; avatarId: string } | null,
@@ -56,13 +63,11 @@ export default function FlagBingoPage() {
   const [error, setError] = useState<string | null>(null);
   const [joining, setJoining] = useState(true);
   const [inspectCode, setInspectCode] = useState<string | null>(null);
-  /** Interruptive win banner — shown to every seated player when someone wins. */
-  const [winNotice, setWinNotice] = useState<{
-    winnerId: string;
-    winnerName: string;
-  } | null>(null);
-  /** Once dismissed for this winner, don't re-open until the next match. */
-  const [dismissedWinFor, setDismissedWinFor] = useState<string | null>(null);
+  /**
+   * How many of this match's winners this device has acknowledged. A win
+   * notice opens whenever the room's finishing list grows past it.
+   */
+  const [seenWinCount, setSeenWinCount] = useState(0);
 
   const seat = useMemo(() => seatFromProfile(activeProfile), [activeProfile]);
   /** Bumped to re-join when this device's seat disappears from the lobby. */
@@ -149,38 +154,38 @@ export default function FlagBingoPage() {
     return () => window.removeEventListener("pagehide", leave);
   }, [playerId]);
 
+  const winners = useMemo(
+    () => (snap ? roomWinners(snap.room) : []),
+    [snap?.room.winners, snap?.room.winnerId, snap?.room.winnerName],
+  );
+  const winCount = winners.length;
+  // A new match (or Play again) clears the finishing list.
+  useEffect(() => {
+    if (winCount < seenWinCount) setSeenWinCount(winCount);
+  }, [winCount, seenWinCount]);
+  // Every seated client gets a notice for each player who completes a line.
+  const winNotice =
+    !!snap && snap.room.status !== "lobby" && winCount > seenWinCount
+      ? { winner: winners[winCount - 1]!, place: winCount }
+      : null;
+  const hasWinNotice = !!winNotice;
+  useEffect(() => {
+    if (hasWinNotice) setInspectCode(null);
+  }, [hasWinNotice]);
+
   // Close the inspect modal on Escape (not while the win notice is up).
   useEffect(() => {
-    if (!inspectCode || winNotice) return;
+    if (!inspectCode || hasWinNotice) return;
     const onKey = (ev: KeyboardEvent) => {
       if (ev.key === "Escape") setInspectCode(null);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [inspectCode, winNotice]);
-
-  // Every seated client gets a win notice when the match finishes.
-  useEffect(() => {
-    if (!snap) return;
-    if (snap.room.status === "finished" && snap.room.winnerId) {
-      if (dismissedWinFor === snap.room.winnerId) return;
-      setWinNotice({
-        winnerId: snap.room.winnerId,
-        winnerName: snap.room.winnerName?.trim() || "Someone",
-      });
-      setInspectCode(null);
-    } else {
-      setWinNotice(null);
-      if (snap.room.status !== "finished") setDismissedWinFor(null);
-    }
-  }, [
-    snap?.room.status,
-    snap?.room.winnerId,
-    snap?.room.winnerName,
-    dismissedWinFor,
-  ]);
+  }, [inspectCode, hasWinNotice]);
 
   const me: BingoPlayer | undefined = snap?.players.find((p) => p.id === playerId);
+  const myPlace = winners.findIndex((w) => w.id === playerId) + 1;
+  const iWon = myPlace > 0;
   const lastDrawn = snap?.room.drawnCodes[snap.room.drawnCodes.length - 1] ?? null;
   const myMarked = me?.marked ?? [];
   const marks =
@@ -199,10 +204,17 @@ export default function FlagBingoPage() {
       snap?.players.filter((p) => p.id === playerId || isSeatActive(p, now)) ?? [],
     [snap?.players, playerId, now],
   );
-  const readyCount = players.filter((p) => p.ready).length;
   const playerCount = players.length;
+  const placeById = useMemo(
+    () => new Map(winners.map((w, i) => [w.id, i + 1])),
+    [winners],
+  );
+  // Players who already have a line sit out; the draw waits only on the rest.
+  const contenders = players.filter((p) => !placeById.has(p.id));
+  const readyCount = contenders.filter((p) => p.ready).length;
+  const contenderCount = contenders.length;
   const everyoneReady =
-    snap?.room.status === "playing" && playerCount > 0 && readyCount === playerCount;
+    snap?.room.status === "playing" && playerCount > 0 && readyCount === contenderCount;
 
   // The draw normally happens inside the last player's ready transaction.
   // If a seat went stale while others waited, nobody would trigger it, so
@@ -328,6 +340,7 @@ export default function FlagBingoPage() {
     me?.board.length,
     playerCount,
     joinedMidGame,
+    iWon,
     snap?.room.drawnCodes.length,
     lastDrawn,
   ]);
@@ -537,7 +550,7 @@ export default function FlagBingoPage() {
                             <p className="bingo__draw-count">
                               Draw {snap.room.drawnCodes.length} of {matchPoolSize}
                               {" · "}
-                              Ready {readyCount}/{playerCount}
+                              Ready {readyCount}/{contenderCount}
                             </p>
                           </>
                         ) : (
@@ -545,36 +558,56 @@ export default function FlagBingoPage() {
                             <p className="bingo__draw-label">First draw</p>
                             <p className="bingo__draw-name">Everyone ready?</p>
                             <p className="bingo__draw-count">
-                              Ready {readyCount}/{playerCount}
+                              Ready {readyCount}/{contenderCount}
                             </p>
                           </>
                         )}
                       </div>
-                      <button
-                        type="button"
-                        className="bingo__btn bingo__btn--coral bingo__ready-btn"
-                        disabled={busy || !!me?.ready || !me}
-                        onClick={handleReady}
-                      >
-                        {me?.ready ? "Waiting…" : "Ready"}
-                      </button>
+                      {iWon ? (
+                        <span
+                          className="bingo__player-tag bingo__player-tag--won bingo__won-badge"
+                          role="status"
+                        >
+                          Bingo! {ordinal(myPlace)}
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          className="bingo__btn bingo__btn--coral bingo__ready-btn"
+                          disabled={busy || !!me?.ready || !me}
+                          onClick={handleReady}
+                        >
+                          {me?.ready ? "Waiting…" : "Ready"}
+                        </button>
+                      )}
                     </div>
+                    {iWon && (
+                      <p className="bingo__catchup-inline" aria-live="polite">
+                        You finished {ordinal(myPlace)} — the others are still
+                        playing. Watch the draws or tap Leave.
+                      </p>
+                    )}
                     <ul className="bingo__players bingo__players--compact">
-                      {players.map((p) => (
-                        <li key={p.id} className="bingo__player">
-                          <MascotAvatar avatarId={p.avatarId} size={24} alt="" />
-                          <span className="bingo__player-name">{p.displayName}</span>
-                          <span
-                            className={
-                              p.ready
-                                ? "bingo__player-tag bingo__player-tag--ready"
-                                : "bingo__player-tag"
-                            }
-                          >
-                            {p.ready ? "Ready" : "…"}
-                          </span>
-                        </li>
-                      ))}
+                      {players.map((p) => {
+                        const place = placeById.get(p.id);
+                        return (
+                          <li key={p.id} className="bingo__player">
+                            <MascotAvatar avatarId={p.avatarId} size={24} alt="" />
+                            <span className="bingo__player-name">{p.displayName}</span>
+                            <span
+                              className={
+                                place
+                                  ? "bingo__player-tag bingo__player-tag--won"
+                                  : p.ready
+                                    ? "bingo__player-tag bingo__player-tag--ready"
+                                    : "bingo__player-tag"
+                              }
+                            >
+                              {place ? `Bingo ${ordinal(place)}` : p.ready ? "Ready" : "…"}
+                            </span>
+                          </li>
+                        );
+                      })}
                     </ul>
                   </div>
 
@@ -593,7 +626,7 @@ export default function FlagBingoPage() {
                           // No "callable" styling — matching a drawn flag is the
                           // educational task; every unmarked cell looks the same.
                           const canTap =
-                            !marked && snap.room.status === "playing";
+                            !marked && snap.room.status === "playing" && !iWon;
                           const name = countryNameForCode(code);
                           const className = [
                             "bingo__cell",
@@ -711,6 +744,15 @@ export default function FlagBingoPage() {
                     ? "You won!"
                     : `${snap.room.winnerName ?? "Someone"} got Bingo!`}
                 </p>
+                {winners.length > 1 && (
+                  <ol className="bingo__finish-order" aria-label="Finishing order">
+                    {winners.map((w, i) => (
+                      <li key={w.id}>
+                        {ordinal(i + 1)} — {w.id === playerId ? "You" : w.name}
+                      </li>
+                    ))}
+                  </ol>
+                )}
                 {me?.board.length === BINGO_CELLS && (
                   <div
                     className="bingo__board"
@@ -875,38 +917,47 @@ export default function FlagBingoPage() {
             aria-labelledby="bingo-win-title"
             aria-describedby="bingo-win-desc"
           >
-            <p className="bingo__win-kicker">Game over</p>
+            <p className="bingo__win-kicker">
+              {snap?.room.status === "finished" ? "Game over" : "We have a winner"}
+            </p>
             <h2 id="bingo-win-title" className="bingo__modal-name">
               Bingo!
             </h2>
             <p id="bingo-win-desc" className="bingo__win-notice-text">
-              {winNotice.winnerId === playerId
-                ? "You completed a line first — you win!"
-                : `${winNotice.winnerName} completed a line first and wins this match.`}
+              {winNotice.winner.id === playerId
+                ? winNotice.place === 1
+                  ? "You completed a line first — you win!"
+                  : `You completed a line — you finished ${ordinal(winNotice.place)}!`
+                : winNotice.place === 1
+                  ? `${winNotice.winner.name} completed a line first and wins this match.`
+                  : `${winNotice.winner.name} completed a line and finished ${ordinal(winNotice.place)}.`}
+              {snap?.room.status === "playing" &&
+                (iWon
+                  ? " The others are still playing — you can watch the draws."
+                  : " Keep going — the draws continue for everyone still playing.")}
             </p>
             <div className="bingo__actions" style={{ justifyContent: "center" }}>
               <button
                 type="button"
                 className="bingo__btn bingo__btn--lime"
-                disabled={busy}
-                onClick={() => {
-                  setDismissedWinFor(winNotice.winnerId);
-                  setWinNotice(null);
-                  void handlePlayAgain();
-                }}
-              >
-                Play again
-              </button>
-              <button
-                type="button"
-                className="bingo__btn bingo__btn--ghost"
-                onClick={() => {
-                  setDismissedWinFor(winNotice.winnerId);
-                  setWinNotice(null);
-                }}
+                onClick={() => setSeenWinCount(winCount)}
               >
                 Continue
               </button>
+              {/* Resetting mid-match would end it for everyone still playing. */}
+              {snap?.room.status === "finished" && (
+                <button
+                  type="button"
+                  className="bingo__btn bingo__btn--ghost"
+                  disabled={busy}
+                  onClick={() => {
+                    setSeenWinCount(winCount);
+                    void handlePlayAgain();
+                  }}
+                >
+                  Play again
+                </button>
+              )}
             </div>
           </div>
         </div>
