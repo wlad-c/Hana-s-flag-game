@@ -8,6 +8,8 @@ import {
 } from "react";
 import { useNavigate } from "react-router-dom";
 import { MascotAvatar } from "../components/MascotAvatar";
+import { ProfilePickerModal } from "../components/ProfilePickerModal";
+import { useNavigationGuard } from "../context/NavigationGuardContext";
 import { useProfile } from "../context/ProfileContext";
 import { DEFAULT_AVATAR_ID } from "../lib/avatars";
 import {
@@ -28,6 +30,7 @@ import {
   markBingoCell,
   maybeDrawNext,
   isLegacyFinish,
+  persistBingoResume,
   repairLegacyFinish,
   resetBingoLobby,
   roomWinners,
@@ -46,18 +49,20 @@ function ordinal(n: number): string {
   return `${n}${["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
 }
 
-function seatFromProfile(
-  activeProfile: { displayName: string; avatarId: string } | null,
-): { displayName: string; avatarId: string } {
+function seatFromProfile(activeProfile: {
+  displayName: string;
+  avatarId: string;
+}): { displayName: string; avatarId: string } {
   return {
-    displayName: activeProfile?.displayName?.trim() || "Guest",
-    avatarId: activeProfile?.avatarId || DEFAULT_AVATAR_ID,
+    displayName: activeProfile.displayName.trim() || "Player",
+    avatarId: activeProfile.avatarId || DEFAULT_AVATAR_ID,
   };
 }
 
 export default function FlagBingoPage() {
   const navigate = useNavigate();
-  const { activeProfile } = useProfile();
+  const { activeProfile, isGuest } = useProfile();
+  const needsProfile = isGuest || !activeProfile;
 
   const [playerId, setPlayerId] = useState<string | null>(null);
   const [snap, setSnap] = useState<BingoRoomSnapshot | null>(null);
@@ -70,24 +75,52 @@ export default function FlagBingoPage() {
    * notice opens whenever the room's finishing list grows past it.
    */
   const [seenWinCount, setSeenWinCount] = useState(0);
+  /**
+   * Pending exit from Flag Bingo (Leave, finished Home, top-bar Home, or any
+   * other guarded navigation). Non-null opens the confirm dialog.
+   */
+  const [pendingNavigate, setPendingNavigate] = useState<(() => void) | null>(
+    null,
+  );
+  const leaveConfirmOpen = pendingNavigate !== null;
 
-  const seat = useMemo(() => seatFromProfile(activeProfile), [activeProfile]);
+  const { setGuard } = useNavigationGuard();
+  const seat = useMemo(
+    () => (activeProfile ? seatFromProfile(activeProfile) : null),
+    [activeProfile],
+  );
   /** Bumped to re-join when this device's seat disappears from the lobby. */
   const [rejoinKey, setRejoinKey] = useState(0);
   const [now, setNow] = useState(() => Date.now());
   /** True when this device arrived after the current match's first draw. */
   const [joinedLate, setJoinedLate] = useState(false);
+  /** Set when joinOpenBingoLobby restored this device's existing card. */
+  const [resumedMatch, setResumedMatch] = useState(false);
+  const [lateChecked, setLateChecked] = useState<string | null>(null);
 
-  // Auto-join the shared open lobby — no room code.
+  // Guests must pick a profile before joining — clear any prior seat state.
   useEffect(() => {
+    if (!needsProfile) return;
+    setPlayerId(null);
+    setSnap(null);
+    setJoining(false);
+    setError(null);
+  }, [needsProfile]);
+
+  // Auto-join the shared open lobby once a profile is selected.
+  useEffect(() => {
+    if (needsProfile || !seat) return;
     let cancelled = false;
     (async () => {
       setJoining(true);
       setError(null);
+      setLateChecked(null);
       try {
         const joined = await joinOpenBingoLobby(seat);
         if (cancelled) return;
         setPlayerId(joined.playerId);
+        setResumedMatch(!!joined.resumed);
+        if (joined.resumed) setJoinedLate(false);
       } catch (err) {
         if (!cancelled) {
           setError(err instanceof Error ? err.message : "Could not join the lobby");
@@ -100,7 +133,7 @@ export default function FlagBingoPage() {
       cancelled = true;
     };
     // Re-join when the active profile name/avatar changes so the seat updates.
-  }, [seat.displayName, seat.avatarId, rejoinKey]);
+  }, [needsProfile, seat?.displayName, seat?.avatarId, rejoinKey]);
 
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 5_000);
@@ -114,7 +147,7 @@ export default function FlagBingoPage() {
     if (!playerId) return;
     const beat = () => {
       touchBingoSeat(PUBLIC_BINGO_ROOM, playerId).catch((err: unknown) => {
-        // Seat was removed (left on pagehide, or pruned while suspended).
+        // Seat was removed (explicit leave elsewhere, or pruned while suspended).
         if ((err as { code?: string })?.code === "not-found") {
           setRejoinKey((k) => k + 1);
         }
@@ -138,23 +171,51 @@ export default function FlagBingoPage() {
     if (!playerId) return;
     const unsub = subscribeBingoRoom(
       PUBLIC_BINGO_ROOM,
-      (next) => setSnap(next),
+      (next) => {
+        setSnap(next);
+        // Keep a local resume snapshot so accidental navigation / refresh
+        // restores the same card, marks, and draw list.
+        persistBingoResume(playerId, next);
+      },
       (err) => setError(err.message || "Could not sync the lobby"),
     );
     return unsub;
   }, [playerId]);
 
-  // Leave only when the tab/page is actually going away — NOT on React
-  // unmount. Strict Mode remounts and seat re-joins were kicking players out
-  // of the shared online lobby, so two phones looked like separate matches.
+  // Do NOT leave the seat on document unload or React unmount. Accidental
+  // leaves (bottom-nav away, refresh, brief tab close) must restore the same
+  // board via heartbeat resume + sessionStorage. Confirmed Leave still calls
+  // leaveBingoRoom and clears the resume snapshot.
+
+  // Intercept every in-app exit (top-bar Home, Leave, finished Home, …).
+  const leaveAndProceed = useCallback(
+    async (proceed: () => void) => {
+      if (playerId) {
+        try {
+          await leaveBingoRoom(PUBLIC_BINGO_ROOM, playerId);
+        } catch {
+          /* leave is best-effort */
+        }
+      }
+      proceed();
+    },
+    [playerId],
+  );
+
+  const guardFn = useCallback(
+    (proceed: () => void) => {
+      setInspectCode(null);
+      setPendingNavigate(() => () => {
+        void leaveAndProceed(proceed);
+      });
+    },
+    [leaveAndProceed],
+  );
+
   useEffect(() => {
-    if (!playerId) return;
-    const leave = () => {
-      void leaveBingoRoom(PUBLIC_BINGO_ROOM, playerId).catch(() => {});
-    };
-    window.addEventListener("pagehide", leave);
-    return () => window.removeEventListener("pagehide", leave);
-  }, [playerId]);
+    setGuard(guardFn);
+    return () => setGuard(null);
+  }, [setGuard, guardFn]);
 
   const winners = useMemo(() => {
     if (!snap) return [];
@@ -187,15 +248,18 @@ export default function FlagBingoPage() {
     if (hasWinNotice) setInspectCode(null);
   }, [hasWinNotice]);
 
-  // Close the inspect modal on Escape (not while the win notice is up).
+  // Escape closes leave-confirm first, then the inspect modal (which is
+  // hidden while a win notice is up).
   useEffect(() => {
-    if (!inspectCode || hasWinNotice) return;
+    if (!leaveConfirmOpen && (!inspectCode || hasWinNotice)) return;
     const onKey = (ev: KeyboardEvent) => {
-      if (ev.key === "Escape") setInspectCode(null);
+      if (ev.key !== "Escape") return;
+      if (leaveConfirmOpen) setPendingNavigate(null);
+      else setInspectCode(null);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [inspectCode, hasWinNotice]);
+  }, [inspectCode, leaveConfirmOpen, hasWinNotice]);
 
   const me: BingoPlayer | undefined = snap?.players.find((p) => p.id === playerId);
   const myPlace = winners.findIndex((w) => w.id === playerId) + 1;
@@ -255,12 +319,16 @@ export default function FlagBingoPage() {
     if (!hasSnap) return;
     if (roomStatus !== "playing") setJoinedLate(false);
   }, [hasSnap, roomStatus]);
-  const [lateChecked, setLateChecked] = useState<string | null>(null);
   useEffect(() => {
     if (!hasSnap || !playerId || lateChecked === playerId) return;
     setLateChecked(playerId);
+    // Resuming our own card is not a mid-game join — skip the catch-up banner.
+    if (resumedMatch) {
+      setJoinedLate(false);
+      return;
+    }
     if (roomStatus === "playing" && drawnCount > 0) setJoinedLate(true);
-  }, [hasSnap, playerId, lateChecked, roomStatus, drawnCount]);
+  }, [hasSnap, playerId, lateChecked, roomStatus, drawnCount, resumedMatch]);
   const joinedMidGame =
     joinedLate &&
     snap?.room.status === "playing" &&
@@ -400,16 +468,19 @@ export default function FlagBingoPage() {
     }
   }, [playerId]);
 
-  const handleLeave = useCallback(async () => {
-    if (playerId) {
-      try {
-        await leaveBingoRoom(PUBLIC_BINGO_ROOM, playerId);
-      } catch {
-        /* leave is best-effort */
-      }
-    }
-    navigate("/");
-  }, [playerId, navigate]);
+  const requestLeave = useCallback(() => {
+    guardFn(() => navigate("/"));
+  }, [guardFn, navigate]);
+
+  const confirmLeave = useCallback(() => {
+    const proceed = pendingNavigate;
+    setPendingNavigate(null);
+    proceed?.();
+  }, [pendingNavigate]);
+
+  const cancelLeave = useCallback(() => {
+    setPendingNavigate(null);
+  }, []);
 
   const handleMarkCell = useCallback(
     async (countryCode: string) => {
@@ -434,7 +505,7 @@ export default function FlagBingoPage() {
           <button
             type="button"
             className="bingo__btn bingo__btn--ghost"
-            onClick={handleLeave}
+            onClick={requestLeave}
           >
             Leave
           </button>
@@ -453,13 +524,25 @@ export default function FlagBingoPage() {
           )}
         </header>
 
-        {joining && !snap && (
+        {needsProfile && (
+          <section className="bingo__panel" aria-labelledby="bingo-profile-title">
+            <h2 id="bingo-profile-title" className="bingo__panel-title">
+              Choose who is playing
+            </h2>
+            <p className="bingo__status-line">
+              Flag Bingo needs a named profile so everyone in the lobby can see
+              who is who. Pick an existing player or add a new one to join.
+            </p>
+          </section>
+        )}
+
+        {joining && !snap && !needsProfile && (
           <section className="bingo__panel">
             <p className="bingo__status-line">Joining the open lobby…</p>
           </section>
         )}
 
-        {snap && (
+        {snap && seat && (
           <>
             {!playing && (
               <section className="bingo__panel" aria-labelledby="bingo-players-title">
@@ -477,8 +560,7 @@ export default function FlagBingoPage() {
                       style={{ marginTop: 0 }}
                       role={snap.local ? "status" : undefined}
                     >
-                      Playing as <strong>{seat.displayName}</strong>
-                      {activeProfile ? "" : " (pick a profile below anytime)"}.{" "}
+                      Playing as <strong>{seat.displayName}</strong>.{" "}
                       {snap.local ? (
                         <>
                           <strong>Offline / local lobby</strong> — other phones
@@ -824,7 +906,7 @@ export default function FlagBingoPage() {
                   <button
                     type="button"
                     className="bingo__btn bingo__btn--ghost"
-                    onClick={handleLeave}
+                    onClick={requestLeave}
                   >
                     Home
                   </button>
@@ -834,11 +916,11 @@ export default function FlagBingoPage() {
           </>
         )}
 
-        {!joining && !snap && !error && (
+        {!joining && !snap && !error && !needsProfile && (
           <section className="bingo__panel">
             <h2 className="bingo__panel-title">How it works</h2>
             <ol className="bingo__rules">
-              <li>Open this page — you join the shared lobby automatically.</li>
+              <li>Pick a profile, then you join the shared lobby automatically.</li>
               <li>
                 Each match picks {BINGO_MATCH_POOL_SIZE} flags from the{" "}
                 {BINGO_UN_POOL_SIZE} UN countries; every player gets a board of
@@ -866,14 +948,18 @@ export default function FlagBingoPage() {
                 className="bingo__btn bingo__btn--coral"
                 disabled={joining || busy}
                 onClick={() => {
+                  if (!seat) return;
                   setError(null);
                   setSnap(null);
                   setPlayerId(null);
+                  setResumedMatch(false);
                   setJoining(true);
                   void (async () => {
                     try {
                       const joined = await joinOpenBingoLobby(seat);
                       setPlayerId(joined.playerId);
+                      setResumedMatch(!!joined.resumed);
+                      if (joined.resumed) setJoinedLate(false);
                     } catch (err) {
                       setError(
                         err instanceof Error
@@ -893,7 +979,49 @@ export default function FlagBingoPage() {
         )}
       </div>
 
-      {inspectCode && !winNotice && (
+      {leaveConfirmOpen && (
+        <div
+          className="bingo__modal-backdrop bingo__modal-backdrop--confirm"
+          role="presentation"
+          onClick={cancelLeave}
+        >
+          <div
+            className="bingo__modal bingo__modal--confirm"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="bingo-leave-title"
+            aria-describedby="bingo-leave-desc"
+            onClick={(ev) => ev.stopPropagation()}
+          >
+            <h2 id="bingo-leave-title" className="bingo__modal-name">
+              Leave Flag Bingo?
+            </h2>
+            <p id="bingo-leave-desc" className="bingo__win-notice-text">
+              Are you sure you want to leave?
+            </p>
+            <div className="bingo__actions" style={{ justifyContent: "center" }}>
+              <button
+                type="button"
+                className="bingo__btn bingo__btn--lime"
+                autoFocus
+                onClick={cancelLeave}
+              >
+                No
+              </button>
+              <button
+                type="button"
+                className="bingo__btn bingo__btn--ghost"
+                disabled={busy}
+                onClick={confirmLeave}
+              >
+                Yes
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {inspectCode && !winNotice && !leaveConfirmOpen && (
         <div
           className="bingo__modal-backdrop"
           role="presentation"
@@ -961,6 +1089,7 @@ export default function FlagBingoPage() {
               <button
                 type="button"
                 className="bingo__btn bingo__btn--lime"
+                autoFocus
                 onClick={() => setSeenWinCount(winCount)}
               >
                 Continue
@@ -982,6 +1111,16 @@ export default function FlagBingoPage() {
             </div>
           </div>
         </div>
+      )}
+
+      {needsProfile && (
+        <ProfilePickerModal
+          requireProfile
+          onClose={() => {
+            /* Profile selection unmounts this gate via activeProfile. */
+          }}
+          onDismiss={() => requestLeave()}
+        />
       )}
     </div>
   );

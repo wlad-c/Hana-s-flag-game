@@ -14,6 +14,20 @@ import { blurActiveElementThenRun } from "../lib/dismissKeyboard";
 
 type View = "list" | "add" | "edit" | "confirmDelete";
 
+type ProfilePickerModalProps = {
+  onClose: () => void;
+  /**
+   * When true, guest play is unavailable and the dialog cannot be dismissed
+   * until a profile is selected or created. Used by Flag Bingo.
+   */
+  requireProfile?: boolean;
+  /**
+   * Called when `requireProfile` is set and the user tries to close without
+   * picking anyone (backdrop / close). Callers typically leave the gated page.
+   */
+  onDismiss?: () => void;
+};
+
 /**
  * "Who's playing?" — the persona picker, opened from the bottom nav.
  *
@@ -23,7 +37,11 @@ type View = "list" | "add" | "edit" | "confirmDelete";
  * profile or delete one — deletion is guarded by a confirmation screen because
  * it removes the profile for everyone.
  */
-export function ProfilePickerModal({ onClose }: { onClose: () => void }) {
+export function ProfilePickerModal({
+  onClose,
+  requireProfile = false,
+  onDismiss,
+}: ProfilePickerModalProps) {
   const {
     allProfiles,
     deviceProfiles,
@@ -61,6 +79,14 @@ export function ProfilePickerModal({ onClose }: { onClose: () => void }) {
   // or leaves the add/edit view must go through one of these two helpers
   // instead of calling onClose()/setView() directly.
   const closeAndBlur = () => blurActiveElementThenRun(onClose);
+
+  const attemptDismiss = () => {
+    if (requireProfile) {
+      blurActiveElementThenRun(() => onDismiss?.());
+      return;
+    }
+    closeAndBlur();
+  };
 
   const switchTo = async (id: string) => {
     setBusy(true);
@@ -232,7 +258,7 @@ export function ProfilePickerModal({ onClose }: { onClose: () => void }) {
       aria-modal="true"
       aria-labelledby="profile-modal-title"
       onClick={(e) => {
-        if (e.target === e.currentTarget) closeAndBlur();
+        if (e.target === e.currentTarget) attemptDismiss();
       }}
     >
       <div className="profile-modal">
@@ -244,13 +270,15 @@ export function ProfilePickerModal({ onClose }: { onClose: () => void }) {
                 ? "Edit profile"
                 : view === "confirmDelete"
                   ? "Delete profile?"
-                  : "Who's playing?"}
+                  : requireProfile
+                    ? "Who is playing Flag Bingo?"
+                    : "Who's playing?"}
           </h2>
           <button
             type="button"
             className="profile-modal__close"
-            onClick={closeAndBlur}
-            aria-label="Close"
+            onClick={attemptDismiss}
+            aria-label={requireProfile ? "Leave Flag Bingo" : "Close"}
           >
             <UiIcon name="close" />
           </button>
@@ -261,6 +289,12 @@ export function ProfilePickerModal({ onClose }: { onClose: () => void }) {
 
           {view === "list" && (
             <>
+              {requireProfile && (
+                <p className="profile-form__hint" style={{ marginTop: 0 }}>
+                  Pick an existing profile or add a new one to join the lobby.
+                  Guests can&apos;t play Flag Bingo.
+                </p>
+              )}
               <p className={"profile-sync profile-sync--" + syncState}>
                 {syncState === "loading" && "Connecting…"}
                 {syncState === "synced" && "☁️ Synced across devices"}
@@ -328,15 +362,17 @@ export function ProfilePickerModal({ onClose }: { onClose: () => void }) {
                 </li>
               </ul>
 
-              <div className="profile-modal__actions">
-                <button
-                  type="button"
-                  className="profile-btn profile-btn--ghost"
-                  onClick={playAsGuest}
-                >
-                  Play as guest
-                </button>
-              </div>
+              {!requireProfile && (
+                <div className="profile-modal__actions">
+                  <button
+                    type="button"
+                    className="profile-btn profile-btn--ghost"
+                    onClick={playAsGuest}
+                  >
+                    Play as guest
+                  </button>
+                </div>
+              )}
             </>
           )}
 

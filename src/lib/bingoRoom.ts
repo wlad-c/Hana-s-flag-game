@@ -29,6 +29,14 @@ import {
   PUBLIC_BINGO_ROOM,
   selectMatchPool,
 } from "./flagBingo";
+import {
+  clearBingoResume,
+  loadBingoResume,
+  resumeBoardForPool,
+  sameBingoPool,
+  saveBingoResume,
+  type BingoResumeState,
+} from "./bingoSession";
 import { DEFAULT_AVATAR_ID } from "./avatars";
 
 export { PUBLIC_BINGO_ROOM };
@@ -395,30 +403,59 @@ export async function joinOpenBingoLobby(seat: BingoSeat): Promise<{
   code: string;
   playerId: string;
   local: boolean;
+  /** True when this join restored an existing mid-match card (not a late deal). */
+  resumed: boolean;
 }> {
   const code = PUBLIC_BINGO_ROOM;
   const { id: playerId, local } = await resolvePlayerId();
   const now = Date.now();
+  const cached = loadBingoResume(playerId, code);
+  let resumed = false;
 
   const buildPlayer = (
     status: BingoRoomStatus,
     poolCodes: readonly string[] = [],
+    resume: { board: string[]; marked: string[] } | null = null,
   ): BingoPlayer => ({
     id: playerId,
     displayName: seat.displayName.slice(0, 48) || "Player",
     avatarId: seat.avatarId || DEFAULT_AVATAR_ID,
-    // Mid-game joiners get a board from THIS match's 64-flag pool.
+    // Resume the same card when returning mid-match; otherwise deal fresh.
     board:
-      status === "playing" && poolCodes.length > 0
-        ? generateBingoBoard(poolCodes)
-        : [],
-    marked: [],
+      status === "playing" && resume
+        ? resume.board
+        : status === "playing" && poolCodes.length > 0
+          ? generateBingoBoard(poolCodes)
+          : [],
+    marked: status === "playing" && resume ? resume.marked : [],
     ready: false,
     joinedAt: now,
     lastSeen: now,
   });
 
   const ensureLocal = () => {
+    // Tab refresh wipes the in-memory local room — restore the in-progress
+    // match from sessionStorage so the same card / draws come back.
+    if (!localRooms.has(code) && cached?.status === "playing") {
+      const room = emptyRoom(code, playerId, [playerId], now);
+      room.status = "playing";
+      room.poolCodes = [...cached.poolCodes];
+      room.drawnCodes = [...cached.drawnCodes];
+      const player = buildPlayer(
+        "playing",
+        cached.poolCodes,
+        { board: cached.board, marked: cached.marked },
+      );
+      player.joinedAt = cached.updatedAt || now;
+      localRooms.set(code, {
+        room,
+        players: new Map([[playerId, player]]),
+      });
+      getLocalChannel();
+      broadcastLocal(code);
+      return { code, playerId, local: true as const, resumed: true };
+    }
+
     if (!localRooms.has(code)) {
       localRooms.set(code, {
         room: emptyRoom(code, playerId, [], now),
@@ -430,19 +467,55 @@ export async function joinOpenBingoLobby(seat: BingoSeat): Promise<{
       if (!s.players.has(playerId) && s.room.playerIds.length >= MAX_PLAYERS) {
         throw new Error(`This lobby is full (${MAX_PLAYERS} players max)`);
       }
-      const status =
+      let status: BingoRoomStatus =
         s.room.status === "finished" ? "lobby" : s.room.status;
-      const player = buildPlayer(status, s.room.poolCodes ?? []);
+      let pool = Array.isArray(s.room.poolCodes) ? s.room.poolCodes : [];
+      let drawnCodes = Array.isArray(s.room.drawnCodes) ? s.room.drawnCodes : [];
+
+      const prev = s.players.get(playerId);
+      const resume =
+        status === "playing" ? resumeBoardForPool(pool, prev, cached) : null;
+      if (resume) resumed = true;
+      // Solo return to a still-running match: keep the room, don't lobby-reset.
+      const canResumeAlone =
+        status === "playing" &&
+        (!!resume ||
+          (cached?.status === "playing" &&
+            sameBingoPool(cached.poolCodes, pool)));
+      if (
+        status !== "lobby" &&
+        s.room.playerIds.every((id) => id === playerId || !isSeatActive(s.players.get(id), now)) &&
+        !canResumeAlone
+      ) {
+        status = "lobby";
+        pool = [];
+        drawnCodes = [];
+        s.room.status = "lobby";
+        s.room.poolCodes = [];
+        s.room.drawnCodes = [];
+        s.room.winnerId = null;
+        s.room.winnerName = null;
+        s.room.winners = [];
+      } else if (status === "playing" && cached && sameBingoPool(cached.poolCodes, pool)) {
+        // Prefer the longer drawn list (room may be empty after a refresh).
+        if (drawnCodes.length < cached.drawnCodes.length) {
+          drawnCodes = [...cached.drawnCodes];
+          s.room.drawnCodes = drawnCodes;
+        }
+      }
+
+      const player = buildPlayer(status, pool, resume);
       // Finished open lobby: late arrivals wait for the next round.
       if (s.room.status === "finished") {
         player.board = [];
+        player.marked = [];
       }
       const isNew = !s.players.has(playerId);
       if (isNew) {
         s.players.set(playerId, player);
         s.room.playerIds = [...s.room.playerIds, playerId];
         if (!s.room.hostId) s.room.hostId = playerId;
-        if (s.room.status === "playing") {
+        if (status === "playing") {
           for (const id of s.room.playerIds) {
             const p = s.players.get(id);
             if (!p) continue;
@@ -450,21 +523,21 @@ export async function joinOpenBingoLobby(seat: BingoSeat): Promise<{
           }
         }
       } else {
-        const prev = s.players.get(playerId)!;
+        const existing = s.players.get(playerId)!;
         s.players.set(playerId, {
-          ...prev,
+          ...existing,
           displayName: player.displayName,
           avatarId: player.avatarId,
           lastSeen: now,
-          board:
-            prev.board.length === 25
-              ? prev.board
-              : player.board,
+          board: resume?.board ?? (existing.board.length === 25 ? existing.board : player.board),
+          marked:
+            resume?.marked ??
+            (Array.isArray(existing.marked) ? existing.marked : []),
         });
       }
     });
     broadcastLocal(code);
-    return { code, playerId, local: true as const };
+    return { code, playerId, local: true as const, resumed };
   };
 
   // No Firebase identity → truly offline. Same-browser tabs can still play
@@ -483,6 +556,23 @@ export async function joinOpenBingoLobby(seat: BingoSeat): Promise<{
         const playerRef = doc(db, COLLECTION, code, "players", playerId);
 
         if (!roomSnap.exists()) {
+          // Empty Firestore room: resume a local mid-game snapshot if we have one.
+          if (cached?.status === "playing" && cached.poolCodes.length > 0) {
+            const room = emptyRoom(code, playerId, [playerId], now);
+            room.status = "playing";
+            room.poolCodes = [...cached.poolCodes];
+            room.drawnCodes = [...cached.drawnCodes];
+            tx.set(roomRef, room);
+            tx.set(
+              playerRef,
+              buildPlayer("playing", cached.poolCodes, {
+                board: cached.board,
+                marked: cached.marked,
+              }),
+            );
+            resumed = true;
+            return;
+          }
           const room = emptyRoom(code, playerId, [playerId], now);
           tx.set(roomRef, room);
           tx.set(playerRef, buildPlayer("lobby"));
@@ -509,39 +599,66 @@ export async function joinOpenBingoLobby(seat: BingoSeat): Promise<{
           throw new Error(`This lobby is full (${MAX_PLAYERS} players max)`);
         }
 
-        // Nobody else is really here: a match left "playing" by abandoned
-        // tabs can never progress, so start fresh in the lobby.
         let status: BingoRoomStatus = room.status;
         let pool = Array.isArray(room.poolCodes) ? room.poolCodes : [];
         let drawnCodes = Array.isArray(room.drawnCodes) ? room.drawnCodes : [];
-        const resetRoom = activeOthers.length === 0 && status !== "lobby";
+        const prev = existingPlayer.exists()
+          ? (existingPlayer.data() as BingoPlayer)
+          : null;
+
+        // Nobody else is really here. Reset abandoned matches — but NOT when
+        // this same player is coming back to their in-progress card.
+        const canResumeAlone =
+          status === "playing" &&
+          (pool.length > 0
+            ? !!resumeBoardForPool(pool, prev, cached)
+            : !!(
+                cached?.status === "playing" &&
+                cached.poolCodes.length > 0 &&
+                activeOthers.length === 0
+              ));
+        const resetRoom =
+          activeOthers.length === 0 && status !== "lobby" && !canResumeAlone;
         if (resetRoom) {
           status = "lobby";
           pool = [];
           drawnCodes = [];
+        } else if (
+          status === "playing" &&
+          pool.length === 0 &&
+          cached?.status === "playing" &&
+          cached.poolCodes.length > 0
+        ) {
+          pool = [...cached.poolCodes];
+          drawnCodes = [...cached.drawnCodes];
+        } else if (
+          status === "playing" &&
+          cached?.status === "playing" &&
+          sameBingoPool(cached.poolCodes, pool) &&
+          drawnCodes.length < cached.drawnCodes.length
+        ) {
+          drawnCodes = [...cached.drawnCodes];
         }
         const recoverPool = status === "playing" && pool.length === 0;
         if (recoverPool) pool = selectMatchPool();
 
-        const prev = existingPlayer.exists()
-          ? (existingPlayer.data() as BingoPlayer)
-          : null;
-        const poolSet = new Set(pool);
-        const keepBoard =
-          !!prev &&
-          status === "playing" &&
-          Array.isArray(prev.board) &&
-          prev.board.length === 25 &&
-          prev.board.every((c) => poolSet.has(c));
-        const wasSeated = !!prev && roomIds.includes(playerId) && isSeatActive(prev, t);
+        const resume =
+          status === "playing" ? resumeBoardForPool(pool, prev, cached) : null;
+        if (resume) resumed = true;
+        const wasSeated =
+          !!prev && roomIds.includes(playerId) && isSeatActive(prev, t);
 
-        const fresh = buildPlayer(status === "playing" ? "playing" : "lobby", pool);
+        const fresh = buildPlayer(
+          status === "playing" ? "playing" : "lobby",
+          pool,
+          resume,
+        );
         const player: BingoPlayer = {
           ...fresh,
           joinedAt: prev?.joinedAt ?? fresh.joinedAt,
-          board: keepBoard ? prev!.board : fresh.board,
-          marked: keepBoard && Array.isArray(prev!.marked) ? prev!.marked : [],
-          ready: keepBoard && wasSeated ? !!prev!.ready : false,
+          board: resume ? resume.board : fresh.board,
+          marked: resume ? resume.marked : [],
+          ready: !!resume && wasSeated ? !!prev?.ready : false,
           lastSeen: t,
         };
         tx.set(playerRef, player);
@@ -562,7 +679,7 @@ export async function joinOpenBingoLobby(seat: BingoSeat): Promise<{
           if (ps.exists()) tx.delete(ps.ref);
         }
       });
-      return { code, playerId, local: false };
+      return { code, playerId, local: false, resumed };
     } catch (err) {
       lastErr = err;
       // Lobby-full is final; don't retry.
@@ -825,6 +942,7 @@ export async function touchBingoSeat(code: string, playerId: string): Promise<vo
 /** Reset a finished (or stuck) open lobby back to waiting for the next round. */
 export async function resetBingoLobby(code: string, playerId: string): Promise<void> {
   const normalized = normalizeRoomCode(code);
+  clearBingoResume();
 
   if (useLocalStore(normalized)) {
     mutateLocal(normalized, (s) => {
@@ -989,7 +1107,8 @@ export async function maybeDrawNext(code: string, playerId: string): Promise<voi
 
 /**
  * Player confirms a drawn flag on their board. Only codes that appear both
- * on the board and in drawnCodes may be marked. Completing a line wins.
+ * on the board and in drawnCodes may be marked. Completing a line records the
+ * first winner but leaves the match playing so others keep the same cards.
  */
 export async function markBingoCell(
   code: string,
@@ -1126,6 +1245,8 @@ export async function repairLegacyFinish(code: string): Promise<void> {
 
 export async function leaveBingoRoom(code: string, playerId: string): Promise<void> {
   const normalized = normalizeRoomCode(code);
+  // Explicit leave (or intentional exit) — do not resume this card later.
+  clearBingoResume();
 
   if (useLocalStore(normalized)) {
     mutateLocal(normalized, (s) => {
@@ -1157,4 +1278,30 @@ export async function leaveBingoRoom(code: string, playerId: string): Promise<vo
   });
 }
 
-export { MAX_PLAYERS as BINGO_MAX_PLAYERS };
+/** Persist the live match so an accidental leave can restore the same card. */
+export function persistBingoResume(
+  playerId: string,
+  snap: BingoRoomSnapshot | null | undefined,
+): void {
+  if (!playerId || !snap) return;
+  const status = snap.room.status;
+  if (status !== "playing" && status !== "finished") {
+    return;
+  }
+  const me = snap.players.find((p) => p.id === playerId);
+  const pool = Array.isArray(snap.room.poolCodes) ? snap.room.poolCodes : [];
+  if (!me || me.board.length !== 25 || pool.length === 0) return;
+  const state: BingoResumeState = {
+    playerId,
+    code: normalizeRoomCode(snap.room.code) || PUBLIC_BINGO_ROOM,
+    status,
+    poolCodes: pool,
+    drawnCodes: Array.isArray(snap.room.drawnCodes) ? snap.room.drawnCodes : [],
+    board: me.board,
+    marked: Array.isArray(me.marked) ? me.marked : [],
+    updatedAt: Date.now(),
+  };
+  saveBingoResume(state);
+}
+
+export { MAX_PLAYERS as BINGO_MAX_PLAYERS, clearBingoResume };

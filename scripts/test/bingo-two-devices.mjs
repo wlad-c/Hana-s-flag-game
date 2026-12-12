@@ -165,6 +165,7 @@ check(true, "draw continued with a stale seat present");
 //    keeps going for B instead of freezing on a finished screen.
 const aBoard = () => wa.snap.players.find((p) => p.id === a.playerId).board;
 const winnerIds = (s) => (s.room.winners ?? []).map((w) => w.id);
+const bBoardBefore = wb.snap.players.find((p) => p.id === b.playerId).board.slice();
 let n = 5;
 while (!winnerIds(wa.snap).includes(a.playerId) && n < 64) {
   for (const code of wa.snap.room.drawnCodes) {
@@ -180,12 +181,21 @@ check(wb.snap.room.winnerId === a.playerId && wb.snap.room.winnerName === "iPad"
 check(wb.snap.room.status === "playing", "match keeps playing for B after A's bingo");
 const bSeat = wb.snap.players.find((p) => p.id === b.playerId);
 check((bSeat.marked ?? []).length === 0, "B's board was not auto-marked");
+check(
+  JSON.stringify(bSeat.board) === JSON.stringify(bBoardBefore),
+  "B kept the same board after someone else won",
+);
 
 // 7. B continues alone: only B's ready is needed for the next draw.
 const drawnAtWin = wb.snap.room.drawnCodes.length;
 await B.setBingoReady("PUBLIC", b.playerId, true);
 await until(() => wb.snap.room.drawnCodes.length === drawnAtWin + 1, "B draws a new flag without A readying");
 check(wb.snap.room.drawnCodes.length === drawnAtWin + 1, "new flag drawn for the remaining player");
+check(
+  JSON.stringify(wb.snap.players.find((p) => p.id === b.playerId).board) ===
+    JSON.stringify(bBoardBefore),
+  "B's board still unchanged after the next draw",
+);
 
 const bBoard = () => wb.snap.players.find((p) => p.id === b.playerId).board;
 while (wb.snap.room.status === "playing" && wb.snap.room.drawnCodes.length < 64) {
