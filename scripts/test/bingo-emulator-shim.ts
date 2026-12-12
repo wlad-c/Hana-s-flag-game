@@ -16,8 +16,11 @@ connectFirestoreEmulator(db, "127.0.0.1", 8080);
 export const auth = getAuth(app);
 connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
 
+// Shared so concurrent callers (the app calls this from several places at
+// boot) don't each create a different anonymous user.
+let signIn: Promise<string> | null = null;
 export async function ensureAnonymousAuth(): Promise<string | null> {
   if (auth.currentUser) return auth.currentUser.uid;
-  const cred = await signInAnonymously(auth);
-  return cred.user.uid;
+  signIn ??= signInAnonymously(auth).then((cred) => cred.user.uid);
+  return signIn;
 }

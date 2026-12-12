@@ -75,6 +75,27 @@ export function isSeatActive(
   return !!p && typeof p.lastSeen === "number" && p.lastSeen >= now - STALE_SEAT_MS;
 }
 
+const ABANDONED_SEAT_MS = 5 * 60_000;
+
+/**
+ * Whether a seat still holds a place in the match for deciding when it ENDS.
+ * Much longer than `isSeatActive`: a phone that locks for a minute must not
+ * have its game ended by someone else's win, even though the draws stopped
+ * waiting for it after 40 s.
+ */
+function isSeatInMatch(
+  p: Pick<BingoPlayer, "lastSeen" | "board"> | undefined,
+  now: number,
+): boolean {
+  return (
+    !!p &&
+    Array.isArray(p.board) &&
+    p.board.length === 25 &&
+    typeof p.lastSeen === "number" &&
+    p.lastSeen >= now - ABANDONED_SEAT_MS
+  );
+}
+
 export type BingoRoom = {
   code: string;
   status: BingoRoomStatus;
@@ -86,11 +107,50 @@ export type BingoRoom = {
    */
   poolCodes: string[];
   drawnCodes: string[];
+  /** First player to complete a line (kept alongside `winners` for older clients). */
   winnerId: string | null;
   winnerName: string | null;
+  /**
+   * Everyone who has completed a line this match, in finishing order. The
+   * match keeps drawing for the rest and only becomes "finished" once every
+   * present seat is in this list. Missing on rooms written by older builds.
+   */
+  winners?: BingoWinner[];
   createdAt: number;
   updatedAt: number;
 };
+
+export type BingoWinner = { id: string; name: string };
+
+type SeatLookup = (id: string) => Pick<BingoPlayer, "board" | "marked"> | undefined;
+
+/**
+ * Finishing order for the CURRENT match. Tabs still running a build from
+ * before `winners` existed neither write nor clear it (their Start / Play
+ * again leave the previous match's list behind), so each entry only counts
+ * while that player's board really has a line. A winner whose seat is gone
+ * cannot be checked and is kept.
+ */
+export function roomWinners(
+  room: Pick<BingoRoom, "winners" | "winnerId" | "winnerName">,
+  seat: SeatLookup,
+): BingoWinner[] {
+  const listed = Array.isArray(room.winners)
+    ? room.winners
+    : room.winnerId
+      ? [{ id: room.winnerId, name: room.winnerName ?? "Someone" }]
+      : [];
+  return listed.filter((w) => {
+    const p = seat(w.id);
+    return !p || hasBingo(p.board ?? [], p.marked ?? []);
+  });
+}
+
+function seatsLookup(seats: readonly { id: string; exists(): boolean; data(): unknown }[]): SeatLookup {
+  const byId = new Map<string, BingoPlayer>();
+  for (const ps of seats) if (ps.exists()) byId.set(ps.id, ps.data() as BingoPlayer);
+  return (id) => byId.get(id);
+}
 
 function emptyRoom(
   code: string,
@@ -107,6 +167,7 @@ function emptyRoom(
     drawnCodes: [],
     winnerId: null,
     winnerName: null,
+    winners: [],
     createdAt: now,
     updatedAt: now,
   };
@@ -434,6 +495,7 @@ export async function joinOpenBingoLobby(seat: BingoSeat): Promise<{
         s.room.drawnCodes = [];
         s.room.winnerId = null;
         s.room.winnerName = null;
+        s.room.winners = [];
       } else if (status === "playing" && cached && sameBingoPool(cached.poolCodes, pool)) {
         // Prefer the longer drawn list (room may be empty after a refresh).
         if (drawnCodes.length < cached.drawnCodes.length) {
@@ -610,7 +672,7 @@ export async function joinOpenBingoLobby(seat: BingoSeat): Promise<{
           status,
           poolCodes: pool,
           drawnCodes,
-          ...(resetRoom ? { winnerId: null, winnerName: null } : {}),
+          ...(resetRoom ? { winnerId: null, winnerName: null, winners: [] } : {}),
           updatedAt: t,
         });
         for (const ps of staleOthers) {
@@ -795,6 +857,7 @@ export async function startBingoGame(code: string, playerId: string): Promise<vo
       s.room.drawnCodes = [];
       s.room.winnerId = null;
       s.room.winnerName = null;
+      s.room.winners = [];
       for (const id of s.room.playerIds) {
         const p = s.players.get(id);
         if (!p) continue;
@@ -835,6 +898,7 @@ export async function startBingoGame(code: string, playerId: string): Promise<vo
       drawnCodes: [],
       winnerId: null,
       winnerName: null,
+      winners: [],
       playerIds,
       hostId: playerIds.includes(room.hostId) ? room.hostId : playerId,
       updatedAt: t,
@@ -888,6 +952,7 @@ export async function resetBingoLobby(code: string, playerId: string): Promise<v
       s.room.drawnCodes = [];
       s.room.winnerId = null;
       s.room.winnerName = null;
+      s.room.winners = [];
       for (const id of s.room.playerIds) {
         const p = s.players.get(id);
         if (!p) continue;
@@ -911,6 +976,7 @@ export async function resetBingoLobby(code: string, playerId: string): Promise<v
       drawnCodes: [],
       winnerId: null,
       winnerName: null,
+      winners: [],
       playerIds: seats.filter((ps) => ps.exists()).map((ps) => ps.id),
       updatedAt: Date.now(),
     });
@@ -941,10 +1007,20 @@ export async function setBingoReady(
 
       if (!ready) return;
       const t = Date.now();
-      const allReady = s.room.playerIds.every((id) => {
-        const p = s.players.get(id);
-        return id === playerId || !isSeatActive(p, t) || p?.ready;
-      });
+      const wonIds = new Set(roomWinners(s.room, (id) => s.players.get(id)).map((w) => w.id));
+      const contenders = s.room.playerIds.filter(
+        (id) => !wonIds.has(id) && (id === playerId || isSeatActive(s.players.get(id), t)),
+      );
+      if (contenders.length === 0) {
+        const someoneAway = s.room.playerIds.some(
+          (id) => !wonIds.has(id) && isSeatInMatch(s.players.get(id), t),
+        );
+        if (wonIds.size > 0 && !someoneAway) s.room.status = "finished";
+        return;
+      }
+      const allReady = contenders.every(
+        (id) => id === playerId || s.players.get(id)?.ready,
+      );
       if (!allReady) return;
 
       const pool =
@@ -975,10 +1051,11 @@ export async function setBingoReady(
 }
 
 /**
- * Draw the next flag once every PRESENT seat is ready. Seats that stopped
- * heartbeating are ignored, so a closed tab cannot stall the match. On
- * contention the loser retries, sees the ready flags already cleared by the
- * winner's draw, and exits without drawing a second flag.
+ * Draw the next flag once every PRESENT seat that has not yet won is ready.
+ * Seats that stopped heartbeating are ignored, so a closed tab cannot stall
+ * the match, and players who already have a line sit out so the rest can
+ * keep playing. On contention the loser retries, sees the ready flags already
+ * cleared by the winner's draw, and exits without drawing a second flag.
  */
 export async function maybeDrawNext(code: string, playerId: string): Promise<void> {
   const normalized = normalizeRoomCode(code);
@@ -999,7 +1076,20 @@ export async function maybeDrawNext(code: string, playerId: string): Promise<voi
       (ps) => ps.exists() && (ps.id === playerId || isSeatActive(ps.data() as BingoPlayer, t)),
     );
     if (active.length === 0) return;
-    if (!active.every((ps) => (ps.data() as BingoPlayer).ready)) return;
+    const wonIds = new Set(roomWinners(room, seatsLookup(seats)).map((w) => w.id));
+    const contenders = active.filter((ps) => !wonIds.has(ps.id));
+    if (contenders.length === 0) {
+      // Everyone present has a line. End only once nobody without one is
+      // merely away (locked phone) rather than gone.
+      const someoneAway = seats.some(
+        (ps) => ps.exists() && !wonIds.has(ps.id) && isSeatInMatch(ps.data() as BingoPlayer, t),
+      );
+      if (wonIds.size > 0 && !someoneAway) {
+        tx.update(roomRef, { status: "finished", updatedAt: t });
+      }
+      return;
+    }
+    if (!contenders.every((ps) => (ps.data() as BingoPlayer).ready)) return;
 
     const pool = existingPool.length > 0 ? existingPool : selectMatchPool();
     const next = pickNextDraw(drawn, pool);
@@ -1040,13 +1130,22 @@ export async function markBingoCell(
       const marked = me.marked ?? [];
       if (marked.includes(cc)) return;
       const nextMarked = [...marked, cc];
-      s.players.set(playerId, { ...me, marked: nextMarked });
-      // First Bingo is announced, but the match stays playable so everyone
-      // else can keep the same cards and continue marking / drawing.
-      if (hasBingo(me.board, nextMarked) && !s.room.winnerId) {
-        s.room.winnerId = me.id;
-        s.room.winnerName = me.displayName;
+      if (hasBingo(me.board, marked) || !hasBingo(me.board, nextMarked)) {
+        s.players.set(playerId, { ...me, marked: nextMarked });
+        return;
       }
+      const winners = roomWinners(s.room, (id) => s.players.get(id)).filter((w) => w.id !== me.id);
+      s.players.set(playerId, { ...me, marked: nextMarked });
+      const nextWinners = [...winners, { id: me.id, name: me.displayName }];
+      s.room.winners = nextWinners;
+      s.room.winnerId = nextWinners[0]!.id;
+      s.room.winnerName = nextWinners[0]!.name;
+      const t = Date.now();
+      const wonIds = new Set(nextWinners.map((w) => w.id));
+      const stillPlaying = s.room.playerIds.some(
+        (id) => !wonIds.has(id) && isSeatInMatch(s.players.get(id), t),
+      );
+      if (!stillPlaying) s.room.status = "finished";
     });
     return;
   }
@@ -1070,14 +1169,77 @@ export async function markBingoCell(
     const marked = me.marked ?? [];
     if (marked.includes(cc)) return;
     const nextMarked = [...marked, cc];
-    tx.update(playerRef, { marked: nextMarked, lastSeen: Date.now() });
-    if (hasBingo(me.board, nextMarked) && !room.winnerId) {
-      tx.update(roomRef, {
-        winnerId: me.id,
-        winnerName: me.displayName,
-        updatedAt: Date.now(),
-      });
-    }
+    // This mark is the one that completes a line (marking more after a win is a no-op).
+    const wins = !hasBingo(me.board, marked) && hasBingo(me.board, nextMarked);
+
+    // All reads before writes (Firestore transaction rule).
+    const otherSeats = wins
+      ? await readSeats(tx, normalized, room.playerIds.filter((id) => id !== playerId))
+      : [];
+
+    const t = Date.now();
+    tx.update(playerRef, { marked: nextMarked, lastSeen: t });
+    if (!wins) return;
+
+    const winners = roomWinners(room, seatsLookup(otherSeats)).filter((w) => w.id !== me.id);
+    const nextWinners = [...winners, { id: me.id, name: me.displayName }];
+    const wonIds = new Set(nextWinners.map((w) => w.id));
+    const stillPlaying = otherSeats.some(
+      (ps) => ps.exists() && !wonIds.has(ps.id) && isSeatInMatch(ps.data() as BingoPlayer, t),
+    );
+    tx.update(roomRef, {
+      winners: nextWinners,
+      winnerId: nextWinners[0]!.id,
+      winnerName: nextWinners[0]!.name,
+      ...(stillPlaying ? {} : { status: "finished" }),
+      updatedAt: t,
+    });
+  });
+}
+
+/**
+ * A tab still running a build from before `winners` existed ends the whole
+ * match on its own player's win: it sets `status: "finished"` and overwrites
+ * `winnerId` without adding to `winners`. That signature is unambiguous, so
+ * updated clients record the win properly and resume the match while anyone
+ * without a line is still seated.
+ */
+export function isLegacyFinish(room: BingoRoom, seat: SeatLookup): boolean {
+  if (room.status !== "finished" || !room.winnerId) return false;
+  if ((room.winners ?? []).some((w) => w.id === room.winnerId)) return false;
+  const p = seat(room.winnerId);
+  return !!p && hasBingo(p.board ?? [], p.marked ?? []);
+}
+
+export async function repairLegacyFinish(code: string): Promise<void> {
+  const normalized = normalizeRoomCode(code);
+  if (useLocalStore(normalized)) return;
+  const roomRef = doc(db, COLLECTION, normalized);
+  await runTransaction(db, async (tx) => {
+    const roomSnap = await tx.get(roomRef);
+    if (!roomSnap.exists()) return;
+    const room = roomSnap.data() as BingoRoom;
+    if (room.status !== "finished" || !room.winnerId) return;
+    const seats = await readSeats(tx, normalized, room.playerIds);
+    const lookup = seatsLookup(seats);
+    if (!isLegacyFinish(room, lookup)) return;
+
+    const winners = [
+      ...roomWinners({ winners: room.winners ?? [], winnerId: null, winnerName: null }, lookup),
+      { id: room.winnerId, name: room.winnerName ?? "Someone" },
+    ];
+    const wonIds = new Set(winners.map((w) => w.id));
+    const t = Date.now();
+    const stillPlaying = seats.some(
+      (ps) => ps.exists() && !wonIds.has(ps.id) && isSeatInMatch(ps.data() as BingoPlayer, t),
+    );
+    tx.update(roomRef, {
+      winners,
+      winnerId: winners[0]!.id,
+      winnerName: winners[0]!.name,
+      ...(stillPlaying ? { status: "playing" } : {}),
+      updatedAt: t,
+    });
   });
 }
 

@@ -137,7 +137,7 @@ check(JSON.stringify(me.marked) === JSON.stringify(marked), "restored marked cel
 await mod2.leaveBingoRoom("PUBLIC", rejoined.playerId);
 check(store.get("flagBingo.resume") == null, "explicit leave clears resume");
 
-// Fresh match: Bingo announces a winner but keeps the same board playable.
+// Fresh solo match: the last (only) player's Bingo ends it, on the same board.
 store.clear();
 const mod3 = await import(pathToFileURL(outfile).href + "?reload=2");
 const joined3 = await mod3.joinOpenBingoLobby(seat);
@@ -165,23 +165,16 @@ while (!snap3.room.winnerId) {
   if (snap3.room.drawnCodes.length >= 64) break;
 }
 check(!!snap3.room.winnerId, "Bingo recorded a winner");
-check(snap3.room.status === "playing", "match stays playing after Bingo");
+check(
+  JSON.stringify((snap3.room.winners ?? []).map((w) => w.id)) ===
+    JSON.stringify([joined3.playerId]),
+  "winner listed in the finishing order",
+);
+check(snap3.room.status === "finished", "solo match ends once its only player has Bingo");
 check(
   JSON.stringify(snap3.players.find((p) => p.id === joined3.playerId).board) ===
     JSON.stringify(board3),
   "board unchanged after Bingo",
-);
-const drawsAfterWin = snap3.room.drawnCodes.length;
-await mod3.setBingoReady("PUBLIC", joined3.playerId, true);
-await new Promise((r) => setTimeout(r, 20));
-check(
-  snap3.room.drawnCodes.length === drawsAfterWin + 1,
-  "next draw still works after Bingo on the same cards",
-);
-check(
-  JSON.stringify(snap3.players.find((p) => p.id === joined3.playerId).board) ===
-    JSON.stringify(board3),
-  "board still unchanged after the next draw",
 );
 
 console.log(failures ? `\n${failures} failure(s)` : "\nall resume checks passed");

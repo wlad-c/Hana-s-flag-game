@@ -155,27 +155,30 @@ const cSeat = wc.snap.players.find((p) => p.id === c.playerId);
 check(wc.snap.room.drawnCodes.length === 4, "late joiner sees the 4 drawn flags");
 check(cSeat.board.length === 25 && cSeat.board.every((x) => pool.has(x)), "late joiner board from the same pool");
 
-// 5. C closes the tab without leaving (stops heartbeating). Draws must not stall.
-await ownerSet(`bingoRooms/PUBLIC/players/${c.playerId}?updateMask.fieldPaths=lastSeen`, { lastSeen: Date.now() - 120_000 });
+// 5. C closed the tab long ago without leaving (stopped heartbeating). Draws
+//    must not stall, and the match must not wait for C to finish.
+await ownerSet(`bingoRooms/PUBLIC/players/${c.playerId}?updateMask.fieldPaths=lastSeen`, { lastSeen: Date.now() - 10 * 60_000 });
 await round(5);
 check(true, "draw continued with a stale seat present");
 
-// 6. Manual marking + win, notice reaches the other device — match stays playable.
+// 6. Manual marking + win, notice reaches the other device — but the match
+//    keeps going for B instead of freezing on a finished screen.
 const aBoard = () => wa.snap.players.find((p) => p.id === a.playerId).board;
+const winnerIds = (s) => (s.room.winners ?? []).map((w) => w.id);
 const bBoardBefore = wb.snap.players.find((p) => p.id === b.playerId).board.slice();
 let n = 5;
-while (!wa.snap.room.winnerId && n < 64) {
+while (!winnerIds(wa.snap).includes(a.playerId) && n < 64) {
   for (const code of wa.snap.room.drawnCodes) {
     if (aBoard().includes(code)) await A.markBingoCell("PUBLIC", a.playerId, code).catch(() => {});
   }
   await sleep(150);
-  if (wa.snap.room.winnerId) break;
+  if (winnerIds(wa.snap).includes(a.playerId)) break;
   n++;
   await round(n);
 }
-await until(() => wb.snap.room.winnerId === a.playerId, "B sees iPad won");
-check(wb.snap.room.status === "playing", "match stays playing after a Bingo");
-check(wb.snap.room.winnerName === "iPad", "B is told iPad won");
+await until(() => winnerIds(wb.snap).includes(a.playerId), "B sees A in the winners list");
+check(wb.snap.room.winnerId === a.playerId && wb.snap.room.winnerName === "iPad", "B is told iPad won");
+check(wb.snap.room.status === "playing", "match keeps playing for B after A's bingo");
 const bSeat = wb.snap.players.find((p) => p.id === b.playerId);
 check((bSeat.marked ?? []).length === 0, "B's board was not auto-marked");
 check(
@@ -183,23 +186,39 @@ check(
   "B kept the same board after someone else won",
 );
 
-// 7. Remaining player can still ready/draw on the same cards.
-const drawsBefore = wa.snap.room.drawnCodes.length;
-await round(drawsBefore + 1);
-check(
-  wa.snap.room.drawnCodes.length === drawsBefore + 1 &&
-    wb.snap.room.drawnCodes.length === drawsBefore + 1,
-  "draws continue after a Bingo without a new deal",
-);
+// 7. B continues alone: only B's ready is needed for the next draw.
+const drawnAtWin = wb.snap.room.drawnCodes.length;
+await B.setBingoReady("PUBLIC", b.playerId, true);
+await until(() => wb.snap.room.drawnCodes.length === drawnAtWin + 1, "B draws a new flag without A readying");
+check(wb.snap.room.drawnCodes.length === drawnAtWin + 1, "new flag drawn for the remaining player");
 check(
   JSON.stringify(wb.snap.players.find((p) => p.id === b.playerId).board) ===
     JSON.stringify(bBoardBefore),
   "B's board still unchanged after the next draw",
 );
 
+const bBoard = () => wb.snap.players.find((p) => p.id === b.playerId).board;
+while (wb.snap.room.status === "playing" && wb.snap.room.drawnCodes.length < 64) {
+  for (const code of wb.snap.room.drawnCodes) {
+    if (bBoard().includes(code)) await B.markBingoCell("PUBLIC", b.playerId, code).catch(() => {});
+  }
+  await sleep(150);
+  if (wb.snap.room.status !== "playing") break;
+  const before = wb.snap.room.drawnCodes.length;
+  await B.setBingoReady("PUBLIC", b.playerId, true);
+  await until(() => wb.snap.room.drawnCodes.length === before + 1, `B solo draw ${before + 1}`);
+}
+await until(() => wa.snap.room.status === "finished", "A sees finished once B also has bingo");
+check(
+  JSON.stringify(winnerIds(wa.snap)) === JSON.stringify([a.playerId, b.playerId]),
+  "finishing order is A then B",
+);
+check(wa.snap.room.winnerId === a.playerId, "first winner is still A");
+
 // 8. Play again resets both.
 await B.resetBingoLobby("PUBLIC", b.playerId);
 await until(() => wa.snap.room.status === "lobby", "A sees lobby after play again");
+check((wa.snap.room.winners ?? []).length === 0, "winners cleared for the next match");
 
 check(!wa.err && !wb.err && !wc.err, `no subscription errors ${wa.err ?? ""}${wb.err ?? ""}${wc.err ?? ""}`);
 console.log(failures ? `\n${failures} failure(s)` : "\nall two-device checks passed");

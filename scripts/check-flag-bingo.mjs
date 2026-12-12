@@ -71,22 +71,24 @@ assert.match(pageSrc, /BINGO_MATCH_POOL_SIZE/);
 assert.match(pageSrc, /Joined mid-game/);
 assert.match(pageSrc, /winNotice/);
 assert.match(pageSrc, /alertdialog/);
-assert.match(pageSrc, /bingo__winner-banner/);
-assert.match(pageSrc, /Everyone can keep playing on the same cards/);
-assert.match(bingoRoomSrc, /First Bingo is announced|match stays playable/);
+// Play continues until the LAST player finishes: every win is announced and
+// the match only ends once no non-winner is still in it.
+assert.match(bingoRoomSrc, /export function roomWinners/);
+assert.match(pageSrc, /roomWinners\(/);
+assert.match(pageSrc, /seenWinCount/);
 {
   const markStart = bingoRoomSrc.indexOf("export async function markBingoCell");
   const markEnd = bingoRoomSrc.indexOf("export async function leaveBingoRoom", markStart);
   const markSrc = bingoRoomSrc.slice(markStart, markEnd === -1 ? undefined : markEnd);
-  assert.equal(
-    /finished/.test(markSrc),
-    false,
-    "markBingoCell must not set status finished — remaining players keep the same cards",
+  assert.match(
+    markSrc,
+    /isSeatInMatch/,
+    "markBingoCell may only finish the match once nobody without a line is still playing",
   );
 }
 assert.match(
   pageSrc,
-  /bingo__btn--lime[\s\S]*?>\s*Continue\s*<[\s\S]*?bingo__btn--ghost[\s\S]*?>\s*Play again\s*</,
+  /bingo__btn--lime[\s\S]*?>\s*Continue\s*<[\s\S]*?status === "finished"[\s\S]*?bingo__btn--ghost[\s\S]*?>\s*Play again\s*</,
 );
 assert.match(pageSrc, /leaveConfirmOpen/);
 assert.match(pageSrc, /Are you sure you want to leave\?/);
@@ -116,7 +118,6 @@ assert.match(
   /bingo__btn--lime[\s\S]*?>\s*No\s*<[\s\S]*?bingo__btn--ghost[\s\S]*?>\s*Yes\s*</,
 );
 assert.match(pageCss, /bingo__modal-backdrop--confirm/);
-assert.match(pageCss, /bingo__winner-banner/);
 assert.match(pageCss, /bingo__cell-tick/);
 assert.match(pageCss, /grayscale/);
 assert.match(pageCss, /bingo__modal/);
