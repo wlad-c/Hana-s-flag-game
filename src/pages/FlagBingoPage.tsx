@@ -27,6 +27,8 @@ import {
   leaveBingoRoom,
   markBingoCell,
   maybeDrawNext,
+  isLegacyFinish,
+  repairLegacyFinish,
   resetBingoLobby,
   roomWinners,
   setBingoReady,
@@ -154,10 +156,22 @@ export default function FlagBingoPage() {
     return () => window.removeEventListener("pagehide", leave);
   }, [playerId]);
 
-  const winners = useMemo(
-    () => (snap ? roomWinners(snap.room) : []),
-    [snap?.room.winners, snap?.room.winnerId, snap?.room.winnerName],
-  );
+  const winners = useMemo(() => {
+    if (!snap) return [];
+    const seats = new Map(snap.players.map((p) => [p.id, p]));
+    return roomWinners(snap.room, (id) => seats.get(id));
+  }, [snap]);
+
+  // A tab on an older build ended the match on its own win; resume it for
+  // everyone still playing.
+  const legacyFinish =
+    !!snap &&
+    !snap.local &&
+    isLegacyFinish(snap.room, (id) => snap.players.find((p) => p.id === id));
+  useEffect(() => {
+    if (!legacyFinish) return;
+    repairLegacyFinish(PUBLIC_BINGO_ROOM).catch(() => {});
+  }, [legacyFinish]);
   const winCount = winners.length;
   // A new match (or Play again) clears the finishing list.
   useEffect(() => {
@@ -199,6 +213,7 @@ export default function FlagBingoPage() {
     snap?.room.poolCodes?.length && snap.room.poolCodes.length > 0
       ? snap.room.poolCodes.length
       : BINGO_MATCH_POOL_SIZE;
+  const allDrawn = (snap?.room.drawnCodes.length ?? 0) >= matchPoolSize;
   const players = useMemo(
     () =>
       snap?.players.filter((p) => p.id === playerId || isSeatActive(p, now)) ?? [],
@@ -341,6 +356,7 @@ export default function FlagBingoPage() {
     playerCount,
     joinedMidGame,
     iWon,
+    allDrawn,
     snap?.room.drawnCodes.length,
     lastDrawn,
   ]);
@@ -517,6 +533,12 @@ export default function FlagBingoPage() {
                   className="bingo__play-stage bingo__board-wrap"
                 >
                   <div className="bingo__play-chrome">
+                    {allDrawn && !iWon && (
+                      <p className="bingo__catchup-inline" aria-live="polite">
+                        Every flag has been drawn — tap the ones on your board
+                        you haven&apos;t marked yet.
+                      </p>
+                    )}
                     {joinedMidGame && (
                       <p className="bingo__catchup-inline" aria-live="polite">
                         Joined mid-game — {snap.room.drawnCodes.length} flag
@@ -574,10 +596,10 @@ export default function FlagBingoPage() {
                         <button
                           type="button"
                           className="bingo__btn bingo__btn--coral bingo__ready-btn"
-                          disabled={busy || !!me?.ready || !me}
+                          disabled={busy || !!me?.ready || !me || allDrawn}
                           onClick={handleReady}
                         >
-                          {me?.ready ? "Waiting…" : "Ready"}
+                          {allDrawn ? "All drawn" : me?.ready ? "Waiting…" : "Ready"}
                         </button>
                       )}
                     </div>

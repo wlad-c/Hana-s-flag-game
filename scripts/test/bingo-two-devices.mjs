@@ -155,8 +155,9 @@ const cSeat = wc.snap.players.find((p) => p.id === c.playerId);
 check(wc.snap.room.drawnCodes.length === 4, "late joiner sees the 4 drawn flags");
 check(cSeat.board.length === 25 && cSeat.board.every((x) => pool.has(x)), "late joiner board from the same pool");
 
-// 5. C closes the tab without leaving (stops heartbeating). Draws must not stall.
-await ownerSet(`bingoRooms/PUBLIC/players/${c.playerId}?updateMask.fieldPaths=lastSeen`, { lastSeen: Date.now() - 120_000 });
+// 5. C closed the tab long ago without leaving (stopped heartbeating). Draws
+//    must not stall, and the match must not wait for C to finish.
+await ownerSet(`bingoRooms/PUBLIC/players/${c.playerId}?updateMask.fieldPaths=lastSeen`, { lastSeen: Date.now() - 10 * 60_000 });
 await round(5);
 check(true, "draw continued with a stale seat present");
 
