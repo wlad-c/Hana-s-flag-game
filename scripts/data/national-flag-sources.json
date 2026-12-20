@@ -3089,22 +3089,30 @@
         {
           "id": "bb-colonial",
           "category": "historical",
-          "name": "Flag of the Colony of Barbados",
+          "name": "Flag of the Governor of Barbados",
           "from": 1870,
           "to": 1966,
           "sovereign": "the United Kingdom",
           "commons": "Flag of the Governor of Barbados (1870–1966).svg",
           "file": "bb/barbados-colonial.svg",
-          "design": "A British Blue Ensign defaced with the colony's badge, Britannia in a chariot.",
-          "source": "https://en.wikipedia.org/wiki/List_of_Barbadian_flags",
+          "design": "The Union Flag with the colonial badge of Barbados in the centre, inside a wreath.",
+          "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Governor_of_Barbados_(1870%E2%80%931966).svg",
           "sha256": "19d7d057465e62ab46d83759bd95ece48a0c7b9c9a3de442c49b2d6da9166710",
           "fetched": "2026-08-11",
           "meaning": {
-            "description": "Flown from 1870 until independence in 1966, this Blue Ensign was defaced with Barbados's colonial badge: Britannia riding a conch-shell chariot drawn by sea horses, trident raised to signify British rule over the waves. The trident later resurfaced in Barbados's own coat of arms, broken into three pieces to represent the country's break from its colonial past.",
+            "description": "This is the flag of the Governor of Barbados: the Union Flag with the colonial badge in the centre, showing Britannia in a shell chariot and holding a trident. The Government of Barbados describes the earlier colonial seal as the British sovereign in a shell chariot drawn by sea horses. After independence the trident passed to the national flag, where the shaft is broken to mark the break with colonial rule. The coat of arms adopted in 1966 shows the bearded fig tree, Pride of Barbados flowers, a dolphin and a pelican.",
             "sources": [
               {
-                "title": "Flag of Barbados — Wikipedia",
-                "url": "https://en.wikipedia.org/wiki/Flag_of_Barbados"
+                "title": "List of Barbadian flags — Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/List_of_Barbadian_flags"
+              },
+              {
+                "title": "Independence — Parliament of Barbados",
+                "url": "https://www.barbadosparliament.com/main_page_content/show_content/14"
+              },
+              {
+                "title": "Coat of Arms — Government of Barbados",
+                "url": "https://www.gov.bb/Visit-Barbados/coat-of-arms"
               }
             ]
           }
@@ -6054,12 +6062,12 @@
           "to": 9999,
           "commons": "Civil Ensign of the Bahamas.svg",
           "file": "bs/bahamas-civil-ensign.svg",
-          "design": "A red ensign with the national flag in the canton.",
+          "design": "A red ensign with a white cross and the national flag of the Bahamas in the canton.",
           "source": "https://en.wikipedia.org/wiki/List_of_Bahamian_flags",
           "sha256": "7e7f1c8616a5d043cd3629d00a5c133e90ba32502531e219e0a284abee52f844",
           "fetched": "2026-08-11",
           "meaning": {
-            "description": "The civil ensign of the Bahamas, adopted in 1973, is a red field with the national flag in the canton, following the British Ensign system introduced in 1864 in which the Red Ensign marked a merchant vessel, distinct from the White Ensign flown by warships and the Blue Ensign flown by government service ships. The Bahamas retained this colour-coded convention after independence, keeping its merchant fleet flying red while replacing the Union Flag in the canton with the national flag.",
+            "description": "The civil ensign shown here is a red field divided by a white cross, with the national flag of the Bahamas in the canton. The national flag's black triangle, gold stripe and aquamarine stripe remain visible in that canton. The red field follows the British merchant-ensign convention; the white cross is part of this ensign's own design.",
             "sources": [
               {
                 "title": "Flags of the World — Bahamas: Ensigns",
@@ -6106,14 +6114,14 @@
           "to": 9999,
           "commons": "Coat of arms of the Bahamas.svg",
           "file": "bs/bahamas-arms.svg",
-          "design": "Columbus's ship the Santa María beneath a sun, on a shield held by a marlin and a flamingo, crested with a conch shell and palm fronds, over the motto Pirates Expelled, Commerce Restored.",
+          "design": "Columbus's ship the Santa María beneath a sun, on a shield held by a marlin and a flamingo, crested with a conch shell and palm fronds, over the motto Forward Upward Onward Together.",
           "source": "https://en.wikipedia.org/wiki/Coat_of_arms_of_the_Bahamas",
           "meaning": {
-            "description": "The shield shows Columbus's flagship the Santa María sailing under a rising golden sun — the islands were his first American landfall in 1492, and the sun is their light and future. The supporters are the country's own creatures: a blue marlin and a flamingo, the national bird. The crest above is a conch shell before a spray of palm fronds — the conch a staple food of the islands. The motto beneath, EXPULSIS PIRATIS – RESTITUTA COMMERCIA, means \"Pirates Expelled, Commerce Restored\", recalling the early 18th century when the Bahamas were a pirate haven — the Flying Gang of Nassau — until the Crown drove them out.",
+            "description": "The shield shows the Santa María, flagship of Christopher Columbus, under a radiant sun, with blue waves for the waters of the Bahamas. A blue marlin and a flamingo, the national bird, support the shield. The crest is a conch shell in front of palm fronds. The motto on the ribbon is Forward Upward Onward Together. The Government of the Bahamas says the motto points to the direction and manner in which the nation should move. It was chosen in a competition won by two eleven-year-old schoolchildren.",
             "sources": [
               {
-                "title": "Coat of arms of the Bahamas — Wikipedia",
-                "url": "https://en.wikipedia.org/wiki/Coat_of_arms_of_the_Bahamas"
+                "title": "Coat of Arms — Government of The Bahamas",
+                "url": "https://bahamas.gov.bs/coat-of-arms"
               }
             ]
           },
@@ -6133,7 +6141,7 @@
           "sha256": "41491650a947f14b458da1911bbac75194fadae692262e977df487dc139b5d20",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "Unlike several of its CARICOM neighbours, the Bahamas does not use the shared CARICOM cover design: its navy-blue passport carries no CARICOM branding, reading instead \"COMMONWEALTH OF THE BAHAMAS\" above the national coat of arms, asserting the country's own Commonwealth-realm identity rather than the regional community's.",
+            "description": "This navy-blue cover reads PASSPORT above the coat of arms, and COMMONWEALTH OF THE BAHAMAS below it. The arms on the cover show the Santa María, the sun, the marlin, the flamingo, the conch and the motto Forward Upward Onward Together. The cover carries no CARICOM emblem.",
             "sources": [
               {
                 "title": "Bahamian passport — Wikipedia",
@@ -6449,11 +6457,11 @@
           "design": "The national arms, granted in 1966.",
           "source": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Botswana",
           "meaning": {
-            "description": "The shield is a Batswana ox-hide shield. Across its centre three cogwheels stand for industry; below them three wavy blue bands stand for water — the country's scarcest and most prized resource, the same idea the motto names. The bull's head at the foot is for the cattle on which Botswana's economy was built. Two zebras support the shield — their black-and-white a quiet emblem of racial harmony — one holding a head of sorghum for agriculture, the other an elephant's tusk for the country's wildlife and ivory. The single word on the ribbon, Pula, means “rain” (and “blessings,” and is the name of the currency): in a country three-quarters desert, rain is the highest blessing.",
+            "description": "Three cogwheels sit in the upper part of the shield, and the Embassy of Botswana says they represent industry. Below them, three wavy blue bands stand for the country's reliance on water. A bull's head at the foot stands for the cattle industry. Two zebras support the shield: one holds an elephant's tusk, for the country's fauna, and the other a head of sorghum, for agriculture. The motto PULA means “let there be rain”.",
             "sources": [
               {
-                "title": "Coat of arms of Botswana — Wikipedia",
-                "url": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Botswana"
+                "title": "Botswana’s National Symbols — Embassy of Botswana in Germany",
+                "url": "https://embassyofbotswana.de/en/facts-about-botswana/"
               }
             ]
           },
@@ -6473,7 +6481,7 @@
           "sha256": "439e997a93cf153c0cf78422d6cdb07136c315e7f312f8500cf574e1655882c5",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "Botswana's blue passport bears the national coat of arms, adopted in 1966: a shield flanked by two zebras — deliberately chosen because the animal belongs to no single tribe's totem, making it politically neutral, and because its black-and-white stripes were read as symbolising the unity of the country's people as one nation, an idea the national flag repeats. Three cogwheels above the shield represent industry, three wavy blue bands stand for water — echoing the national motto \"Pula\", meaning \"rain\" — and a bull's head marks the importance of cattle herding to Botswana's economy.",
+            "description": "This cover reads REPUBLIC OF BOTSWANA above the coat of arms and PASSPORT / PASSEPORT below it. On the arms, three cogwheels sit inside the upper part of the shield, three wavy bands cross the middle, and a bull's head is at the foot. Two zebras flank the shield. The ribbon reads PULA.",
             "sources": [
               {
                 "title": "Coat of arms of Botswana — Wikipedia",
@@ -15279,14 +15287,14 @@
           "name": "Coat of arms of Grenada",
           "commons": "Coat of arms of Grenada.svg",
           "file": "gd/gd-arms.svg",
-          "design": "A cross of golden lions around Columbus's ship, held by an armadillo and a dove.",
+          "design": "A gold cross dividing the shield, with a lion in two quarters and a lily on a crescent in the other two, Columbus's ship at the centre, held by an armadillo and a dove.",
           "source": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Grenada",
           "meaning": {
-            "description": "A cross divides the shield, a golden lion of England in each quarter, with the Santa María — the ship of Columbus, who sighted the island — at the centre. The crest is a garland of bougainvillea holding seven golden roses for the seven parishes. An armadillo with a nutmeg branch and a Grenada dove support the shield before Mount St Catherine, a lake and a banana tree. The motto reads “Ever Conscious of God We Aspire, Build and Advance as One People.”",
+            "description": "A gold cross divides the shield. A lion stands in the first quarter and again in the fourth; the other two quarters show a Madonna lily resting between the horns of a crescent. The Santa María is at the centre. The crest is seven roses, for the seven parishes, between sprays of bougainvillea. On this drawing the roses are red. An armadillo supports the shield on the left, beside maize, and the Grenada Dove supports it on the right, beside a banana tree. The motto reads “Ever conscious of God, we aspire, build and advance as one people.”",
             "sources": [
               {
-                "title": "Coat of arms of Grenada — Wikipedia",
-                "url": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Grenada"
+                "title": "National Symbols — Government of Grenada",
+                "url": "https://www.gov.gd/national-symbols"
               }
             ]
           },
@@ -21193,16 +21201,16 @@
           "to": 9999,
           "commons": "Flag of the Governor-General of Jamaica.svg",
           "file": "jm/jamaica-governor-general.svg",
-          "design": "A blue field with the royal crest and the country's name.",
+          "design": "A dark blue field with a gold lion standing on a crown, and JAMAICA on a scroll beneath.",
           "source": "https://en.wikipedia.org/wiki/List_of_Jamaican_flags",
           "sha256": "66e548c3aa4a59890ea5834c5fa9665d57f8c20b112fa2f108758e6a2a232d00",
           "fetched": "2026-08-08",
           "meaning": {
-            "description": "A blue field bears the crest from Jamaica's coat of arms: a Jamaican crocodile — a species native to the island — mounted on the royal helmet of the British monarchy, above the country's name; the crocodile stands alongside the coat of arms' other native species, the pineapple, as a mark of Jamaica's indigenous flora and fauna, on a flag that identifies the monarch's own representative on the island.",
+            "description": "The Governor-General's flag is a dark blue field. King's House protocol describes it as the Tudor Crown, surmounted by a lion in gold, with Jamaica written beneath in scarlet. The flag shown here matches that description. Jamaica's coat of arms uses a different crest, a crocodile on a royal helmet.",
             "sources": [
               {
-                "title": "Coat of arms of Jamaica — Wikipedia",
-                "url": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Jamaica"
+                "title": "Official protocol relating to the Governor-General — King's House (archived 17 February 2012)",
+                "url": "https://web.archive.org/web/20120217001506/http://kingshouse.gov.jm/protocol"
               }
             ]
           }
@@ -24725,19 +24733,19 @@
         {
           "id": "lc-arms",
           "category": "coatofarms",
-          "from": 1967,
+          "from": 1979,
           "to": 9999,
           "name": "Coat of arms of Saint Lucia",
           "commons": "Coat of arms of Saint Lucia.svg",
           "file": "lc/lc-arms.svg",
-          "design": "A black shield with a rose, a fleur-de-lys and an African stool, held by two parrots.",
+          "design": "A blue shield with a bamboo cross, two roses, two fleurs-de-lis and an African stool, held by two parrots.",
           "source": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Saint_Lucia",
           "meaning": {
-            "description": "On a black shield, two stalks of bamboo form a cross around a Tudor rose and a fleur-de-lys — the rose for Britain and the lily for France, the two powers that fought over the island — with an African stool at the centre for the islanders' heritage. Two Saint Lucia parrots, the national bird, support the shield, and a hand holding a torch crowns it. The motto reads “The Land, The People, The Light.”",
+            "description": "The shield is blue. Two bamboo stalks form a cross, with a gold African stool of authority at the centre. A rose stands for England and a fleur-de-lis for France; the grant places a rose and a fleur-de-lis in opposite quarters, so each appears twice. Two Saint Lucia parrots support the shield, and a hand holding a torch forms the crest. The motto reads “The Land, The People, The Light.” The royal warrant granting these arms is dated 8 January 1979.",
             "sources": [
               {
-                "title": "Coat of arms of Saint Lucia — Wikipedia",
-                "url": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Saint_Lucia"
+                "title": "The Coat of Arms of Saint Lucia — Government of Saint Lucia (archived)",
+                "url": "https://archive.stlucia.gov.lc/saint_lucia/the_coat_of_arms_of_saint_lucia.htm"
               }
             ]
           },
@@ -24757,7 +24765,7 @@
           "sha256": "cde97db1609464de809d98b85a41350a1323a88cb76aad9cea7e3e41e60e19e9",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "Saint Lucia's passport bears the national coat of arms, designed in 1967: a rose for the island's period under British administration and a fleur-de-lis for the French rule that preceded it — Saint Lucia changed hands between the two powers some fourteen times — alongside an African spearhead recalling the ancestors brought to the island during the transatlantic slave trade, and a torch held aloft to light the nation's way forward. The shield is supported by two Saint Lucia parrots (Amazona versicolor), the island's national bird, found nowhere else in the world.",
+            "description": "This navy cover reads SAINT LUCIA PASSPORT above the arms and CARIBBEAN COMMUNITY below them. The arms are drawn in gold, so the shield's blue field is not shown in colour. The device at the centre of the bamboo cross is an African stool, the charge the government blazon names, and the quarters show roses and fleurs-de-lis. Two parrots support the shield, and a hand holds a torch above it.",
             "sources": [
               {
                 "title": "Coat of arms of Saint Lucia — Wikipedia",
@@ -29326,11 +29334,11 @@
           "design": "A quartered shield with a ship, palm trees, a key and a star, held by a dodo and a deer.",
           "source": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Mauritius",
           "meaning": {
-            "description": "The quartered shield shows a ship for the island's discovery and trade, three palm trees, a golden key, and a five-pointed star. The key and star give the motto, Stella Clavisque Maris Indici — “the Star and Key of the Indian Ocean,” Mauritius's place on the ocean routes. A dodo, the flightless bird found only here, and a sambar deer support the shield, each holding a stalk of sugarcane, the island's great crop.",
+            "description": "The shield is quartered blue and gold. The government blazon places a gold ship in the first quarter, three green palm trees in the second, a red key in the third, and a white star above a white pile in the fourth. The ship on this drawing is gold; the key is red. A dodo and a sambar deer support the shield, each holding a sugar cane. The motto is Stella Clavisque Maris Indici.",
             "sources": [
               {
-                "title": "Coat of arms of Mauritius — Wikipedia",
-                "url": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Mauritius"
+                "title": "Coat of Arms — Government of Mauritius",
+                "url": "https://govmu.org/EN/Pages/Coat-of-Arms.aspx"
               }
             ]
           },
@@ -41237,11 +41245,11 @@
           "sha256": "ca361d91a6182f75be3ab13eb967226a1ddb71b653117f7280520e38046c54a5",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "Eswatini's passport bears the national coat of arms: a lion, representing the King, and an elephant, representing the Queen Mother, supporting a traditional Nguni shield for protection, framed by palm leaves recalling the traditional Swazi crown. Above the shield sits the lidlabe, the king's feathered headdress worn during the Incwala harvest festival, beneath the national motto \"Siyinqaba\" — \"We are the fortress\".",
+            "description": "This cover is an earlier series. It reads Kingdom of Swaziland and Royaume de Swaziland, the name used before the country was renamed Eswatini. A lion and an elephant support a shield, a feathered headdress sits above the shield, and the motto SIYINQABA is on the ribbon below. The Government of Eswatini says the lion represents the King and the elephant the Queen Mother, and that the feathers are the King's crown worn during the Incwala ceremony.",
             "sources": [
               {
-                "title": "Coat of arms of Eswatini — Wikipedia",
-                "url": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Eswatini"
+                "title": "National Symbols — Government of Eswatini",
+                "url": "https://www.gov.sz/index.php/national-symbols"
               }
             ]
           }
@@ -46532,7 +46540,7 @@
           "design": "Two women representing Peace and Justice before an altar, with a cotton plant.",
           "source": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Saint_Vincent_and_the_Grenadines",
           "meaning": {
-            "description": "Two women in classical Roman dress stand for the country's ideals — Peace, holding an olive branch, and Justice, kneeling with golden scales before an altar. The green shield between them bears a cotton plant, a mainstay of the old island economy. The motto reads Pax et Justitia — “Peace and Justice.”",
+            "description": "The shield shows two women in classical dress. One stands holding an olive branch, for Peace; the other kneels with the scales of justice before an altar. The cotton plant is the crest above the shield. The motto below reads Pax et Justitia — “Peace and Justice.”",
             "sources": [
               {
                 "title": "Coat of arms of Saint Vincent and the Grenadines — Wikipedia",
@@ -46556,7 +46564,7 @@
           "sha256": "9dc48f34446a1acd3a5b12731242fc2046fbed03d8c150ca8c94c4dfc93cd01a",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "Saint Vincent and the Grenadines' passport bears the national coat of arms, adopted in 1979 and based on a colonial badge used since 1907: two women in classical dress flank a gold altar, one holding an olive branch for peace, the other kneeling with the scales of justice, beneath the Latin motto \"Pax et Justitia\" — \"Peace and Justice\". A cotton plant crowns the design, marking the crop that was once central to the islands' economy.",
+            "description": "This cover reads CARIBBEAN COMMUNITY at the top. The device below is a reduced form of the arms: two women and an altar inside a shield, with the motto PAX ET JUSTITIA on a ribbon beneath them. The cotton-plant crest of the full coat of arms is not on this cover. The country name and PASSPORT are printed below the motto.",
             "sources": [
               {
                 "title": "Coat of arms of Saint Vincent and the Grenadines — Wikipedia",
@@ -48466,20 +48474,16 @@
           "name": "Presidential standard of Zambia",
           "commons": "Flag of the President of Zambia.svg",
           "file": "zm/zm-president.svg",
-          "design": "The standard of the President of Zambia.",
+          "design": "An orange field bearing Zambia's armorial ensigns.",
           "source": "https://en.wikipedia.org/wiki/Flag_of_Zambia",
           "sha256": "0c557e0beb2206ac29a44084c5c8dba6cf3997813989c80a67087ec941b4ec6e",
           "fetched": "2026-08-11",
           "meaning": {
-            "description": "The presidential standard, flown since Zambian independence in 1964, is a green field bearing an orange fish eagle in flight over the same block of red-black-orange vertical stripes carried on the national flag. The eagle stands for the freedom of the Zambian people and their ability to rise above the challenges facing the nation, while the block's colours repeat the national flag's own meaning: red for the struggle for freedom, black for the people, and orange for the country's mineral wealth.",
+            "description": "The President's Standard is a Spectrum Orange flag bearing Zambia's armorial ensigns. The National Flag and Armorial Ensigns Act describes the national flag separately, as green with an orange eagle over red, black and orange stripes. On the standard shown here, a man and a woman support a shield of black and white waves, an eagle rises above a hoe and a pick, and the motto reads ONE ZAMBIA ONE NATION.",
             "sources": [
               {
-                "title": "Wikipedia — Flag of Zambia",
-                "url": "https://en.wikipedia.org/wiki/Flag_of_Zambia"
-              },
-              {
-                "title": "Parliament of Zambia — National Flag and Armorial Ensigns Act",
-                "url": "https://www.parliament.gov.zm/sites/default/files/documents/acts/National%20Flag%20and%20Armorial%20Ensigns%20Act.pdf"
+                "title": "National Flag and Armorial Ensigns Act, 1965 — ZambiaLII",
+                "url": "https://zambialii.org/akn/zm/act/1965/23/eng@1996-12-31"
               }
             ]
           }
@@ -48519,7 +48523,7 @@
           "sha256": "55d99d2c8ec13f802f3ca0797dd5e10fb1a8dbc152d9f490e5212c5b2dfaaffd",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "Zambia's passport bears the national coat of arms, whose shield depicts Victoria Falls — white cascading water over black rock — beneath supporters that include an African fish eagle, standing for the country's hard-won freedom and hopes for the future, and tools such as a hoe and pickaxe representing agriculture and mining, the twin pillars of Zambia's economy.",
+            "description": "This cover reads Republic of ZAMBIA above the arms and PASSPORT below. The shield shows black and white waves. A man and a woman are the supporters. Above the shield, an eagle rises from a crossed hoe and pick. The ribbon reads ONE ZAMBIA ONE NATION.",
             "sources": [
               {
                 "title": "Coat of arms of Zambia — Wikipedia",

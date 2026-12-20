@@ -265,7 +265,7 @@ export const NATIONAL_FLAGS: Readonly<Record<string, readonly NationalFlag[]>> =
   "BB": [
     { id: "bb-official-national", category: "official", name: "Flag of Barbados", from: 1966, to: 9999, primary: true, path: "flags/bb.svg", design: "The national flag of Barbados, in the form adopted in 1966.", source: "https://en.wikipedia.org/wiki/Flag_of_Barbados" },
     { id: "bb-west-indies", category: "historical", name: "Flag of the West Indies Federation", from: 1958, to: 1962, priorPolity: "the West Indies Federation", path: "national-flags/bb/barbados-west-indies.svg", design: "The blue flag with wavy white lines and a gold sun, of the short-lived federation of British Caribbean colonies Barbados belonged to.", source: "https://en.wikipedia.org/wiki/List_of_Barbadian_flags" },
-    { id: "bb-colonial", category: "historical", name: "Flag of the Colony of Barbados", from: 1870, to: 1966, sovereign: "the United Kingdom", path: "national-flags/bb/barbados-colonial.svg", design: "A British Blue Ensign defaced with the colony's badge, Britannia in a chariot.", source: "https://en.wikipedia.org/wiki/List_of_Barbadian_flags" },
+    { id: "bb-colonial", category: "historical", name: "Flag of the Governor of Barbados", from: 1870, to: 1966, sovereign: "the United Kingdom", path: "national-flags/bb/barbados-colonial.svg", design: "The Union Flag with the colonial badge of Barbados in the centre, inside a wreath.", source: "https://commons.wikimedia.org/wiki/File:Flag_of_the_Governor_of_Barbados_(1870%E2%80%931966).svg" },
     { id: "bb-president", category: "standard", name: "Standard of the President of Barbados", from: 2021, to: 9999, path: "national-flags/bb/barbados-president.svg", design: "The presidential standard, adopted when Barbados became a republic in 2021.", source: "https://en.wikipedia.org/wiki/List_of_Barbadian_flags" },
     { id: "bb-arms", category: "coatofarms", name: "Coat of arms of Barbados", from: 1966, to: 9999, path: "national-flags/bb/barbados-arms.svg", design: "A bearded fig tree between two Pride of Barbados flowers on gold, held by a dolphinfish and a pelican, crested with an arm holding two sugar canes, over the motto Pride and Industry.", source: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Barbados" },
     { id: "bb-passport", category: "passport", name: "Passport of Barbados", path: "national-flags/bb/bb-passport.webp", design: "The cover of the Barbados passport.", source: "https://gicg.net/passport/bb/" },
@@ -412,10 +412,10 @@ export const NATIONAL_FLAGS: Readonly<Record<string, readonly NationalFlag[]>> =
   "BS": [
     { id: "bs-official-national", category: "official", name: "Flag of Bahamas", from: 1973, to: 9999, primary: true, path: "flags/bs.svg", design: "The national flag of Bahamas, in the form adopted in 1973.", source: "https://en.wikipedia.org/wiki/Flag_of_Bahamas" },
     { id: "bs-colonial", category: "historical", name: "Flag of the Colony of the Bahamas", from: 1869, to: 1904, sovereign: "the United Kingdom", path: "national-flags/bs/bahamas-colonial.svg", design: "A British Blue Ensign defaced with the colony's badge, a ship pursuing pirates.", source: "https://en.wikipedia.org/wiki/List_of_Bahamian_flags" },
-    { id: "bs-civil-ensign", category: "maritime", name: "Civil Ensign of the Bahamas", from: 1973, to: 9999, path: "national-flags/bs/bahamas-civil-ensign.svg", design: "A red ensign with the national flag in the canton.", source: "https://en.wikipedia.org/wiki/List_of_Bahamian_flags" },
+    { id: "bs-civil-ensign", category: "maritime", name: "Civil Ensign of the Bahamas", from: 1973, to: 9999, path: "national-flags/bs/bahamas-civil-ensign.svg", design: "A red ensign with a white cross and the national flag of the Bahamas in the canton.", source: "https://en.wikipedia.org/wiki/List_of_Bahamian_flags" },
     { id: "bs-naval-ensign", category: "maritime", name: "Naval Ensign of the Bahamas", from: 1973, to: 9999, path: "national-flags/bs/bahamas-naval-ensign.svg", design: "A white ensign with the national flag in the canton.", source: "https://en.wikipedia.org/wiki/List_of_Bahamian_flags" },
     { id: "bs-governor-general", category: "standard", name: "Flag of the Governor-General of the Bahamas", from: 1973, to: 9999, path: "national-flags/bs/bahamas-governor-general.svg", design: "A blue field with the royal crest and the country's name.", source: "https://en.wikipedia.org/wiki/List_of_Bahamian_flags" },
-    { id: "bs-arms", category: "coatofarms", name: "Coat of arms of the Bahamas", from: 1971, to: 9999, path: "national-flags/bs/bahamas-arms.svg", design: "Columbus's ship the Santa María beneath a sun, on a shield held by a marlin and a flamingo, crested with a conch shell and palm fronds, over the motto Pirates Expelled, Commerce Restored.", source: "https://en.wikipedia.org/wiki/Coat_of_arms_of_the_Bahamas" },
+    { id: "bs-arms", category: "coatofarms", name: "Coat of arms of the Bahamas", from: 1971, to: 9999, path: "national-flags/bs/bahamas-arms.svg", design: "Columbus's ship the Santa María beneath a sun, on a shield held by a marlin and a flamingo, crested with a conch shell and palm fronds, over the motto Forward Upward Onward Together.", source: "https://en.wikipedia.org/wiki/Coat_of_arms_of_the_Bahamas" },
     { id: "bs-passport", category: "passport", name: "Passport of Bahamas", path: "national-flags/bs/bs-passport.webp", design: "The cover of the Bahamas passport.", source: "https://gicg.net/passport/bs/" },
     { id: "bs-football-crest", category: "footballcrest", name: "Crest of the Bahamas national football team", path: "national-flags/bs/bs-football-crest.png", design: "A circular badge reading \"BFA\" and \"BAHAMAS FOOTBALL ASSOC.\", with a football wreathed by yellow flowers.", source: "https://en.wikipedia.org/wiki/Bahamas_national_football_team" },
     { id: "bs-olympic-committee", category: "olympiccommittee", name: "Logo of the Bahamas Olympic Committee", path: "national-flags/bs/bs-olympic-committee.svg", stats: [{ label: "NOC founded", value: "1952" }, { label: "Summer Games participated", value: "18" }, { label: "Winter Games participated", value: "0" }, { label: "Summer Olympic medals (G–S–B)", value: "8–2–6 (16 total)" }, { label: "Winter Olympic medals (G–S–B)", value: "N/A — never competed" }, { label: "Athletes at Paris 2024 (Summer)", value: "18" }, { label: "Athletes at Milano Cortina 2026 (Winter)", value: "0 — did not compete" }], design: "The Bahamas Olympic Committee's mark: a shield in the Bahamian flag's aquamarine, gold and black, above the Olympic rings, ringed by the words “BAHAMAS OLYMPIC COMMITTEE.”", source: "https://en.wikipedia.org/wiki/Bahamas_Olympic_Committee" },
@@ -887,7 +887,7 @@ export const NATIONAL_FLAGS: Readonly<Record<string, readonly NationalFlag[]>> =
   "GD": [
     { id: "gd-official-national", category: "official", name: "Flag of Grenada", from: 1974, to: 9999, primary: true, path: "flags/gd.svg", design: "The national flag, adopted at independence in 1974.", source: "https://en.wikipedia.org/wiki/Flag_of_Grenada" },
     { id: "gd-uk", category: "historical", name: "Flag of the United Kingdom", from: 1763, to: 1974, sovereign: "the United Kingdom", path: "national-flags/gd/gd-uk.svg", design: "The Union Flag, flown while Grenada was a British colony.", source: "https://en.wikipedia.org/wiki/British_Windward_Islands" },
-    { id: "gd-arms", category: "coatofarms", name: "Coat of arms of Grenada", from: 1974, to: 9999, path: "national-flags/gd/gd-arms.svg", design: "A cross of golden lions around Columbus's ship, held by an armadillo and a dove.", source: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Grenada" },
+    { id: "gd-arms", category: "coatofarms", name: "Coat of arms of Grenada", from: 1974, to: 9999, path: "national-flags/gd/gd-arms.svg", design: "A gold cross dividing the shield, with a lion in two quarters and a lily on a crescent in the other two, Columbus's ship at the centre, held by an armadillo and a dove.", source: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Grenada" },
     { id: "gd-passport", category: "passport", name: "Passport of Grenada", path: "national-flags/gd/gd-passport.webp", design: "The cover of the Grenada passport.", source: "https://gicg.net/passport/gd/" },
     { id: "gd-football-crest", category: "footballcrest", name: "Crest of the Grenada national football team", path: "national-flags/gd/gd-football-crest.svg", design: "A shield reading \"GRENADA F.A.\" and \"Est. 1924\", in green and gold with sun rays, a red disc at the centre, gold stars around the border, and a football at the base.", source: "https://en.wikipedia.org/wiki/Grenada_Football_Association" },
     { id: "gd-olympic-committee", category: "olympiccommittee", name: "Logo of the Grenada Olympic Committee", path: "national-flags/gd/gd-olympic-committee.png", stats: [{ label: "NOC founded", value: "1984" }, { label: "Summer Games participated", value: "11" }, { label: "Winter Games participated", value: "0" }, { label: "Summer Olympic medals (G–S–B)", value: "1–1–3 (5 total)" }, { label: "Winter Olympic medals (G–S–B)", value: "N/A — never competed" }, { label: "Athletes at Paris 2024 (Summer)", value: "6" }, { label: "Athletes at Milano Cortina 2026 (Winter)", value: "0 — did not compete" }], design: "The Grenada Olympic Committee's mark: a circular badge showing green leaves around a nutmeg — Grenada's “Isle of Spice” emblem — ringed by the words “Grenada Olympic Committee,” above the Olympic rings.", source: "https://en.wikipedia.org/wiki/Grenada_Olympic_Committee" },
@@ -1201,7 +1201,7 @@ export const NATIONAL_FLAGS: Readonly<Record<string, readonly NationalFlag[]>> =
     { id: "jm-spain", category: "historical", name: "Flag of New Spain", from: 1516, to: 1655, sovereign: "Spain", path: "historical-flags/spain-burgundy.png", design: "The Cross of Burgundy, flown over the island from the Spanish settlement until the English conquest of 1655.", source: "https://en.wikipedia.org/wiki/List_of_Jamaican_flags" },
     { id: "jm-defence-force", category: "military", name: "Flag of the Jamaica Defence Force", from: 1962, to: 9999, path: "national-flags/jm/jamaica-defence-force.svg", design: "The defence force's flag.", source: "https://en.wikipedia.org/wiki/List_of_Jamaican_flags" },
     { id: "jm-naval-ensign", category: "maritime", name: "Naval Ensign of Jamaica", from: 1962, to: 9999, path: "national-flags/jm/jamaica-naval-ensign.svg", design: "A white ensign with the national flag in the canton.", source: "https://en.wikipedia.org/wiki/List_of_Jamaican_flags" },
-    { id: "jm-governor-general", category: "standard", name: "Flag of the Governor-General of Jamaica", from: 1962, to: 9999, path: "national-flags/jm/jamaica-governor-general.svg", design: "A blue field with the royal crest and the country's name.", source: "https://en.wikipedia.org/wiki/List_of_Jamaican_flags" },
+    { id: "jm-governor-general", category: "standard", name: "Flag of the Governor-General of Jamaica", from: 1962, to: 9999, path: "national-flags/jm/jamaica-governor-general.svg", design: "A dark blue field with a gold lion standing on a crown, and JAMAICA on a scroll beneath.", source: "https://en.wikipedia.org/wiki/List_of_Jamaican_flags" },
     { id: "jm-pm", category: "standard", name: "Standard of the Prime Minister of Jamaica", from: 1962, to: 9999, path: "national-flags/jm/jamaica-pm.svg", design: "The prime minister's standard.", source: "https://en.wikipedia.org/wiki/List_of_Jamaican_flags" },
     { id: "jm-arms", category: "coatofarms", name: "Coat of arms of Jamaica", from: 1962, to: 9999, path: "national-flags/jm/jamaica-arms.svg", design: "A white shield with a red cross bearing five pineapples, crested with a crocodile on a log, supported by a Taíno man and woman.", source: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Jamaica" },
     { id: "jm-passport", category: "passport", name: "Passport of Jamaica", path: "national-flags/jm/jm-passport.webp", design: "The cover of the Jamaica passport.", source: "https://gicg.net/passport/jm/" },
@@ -1377,7 +1377,7 @@ export const NATIONAL_FLAGS: Readonly<Record<string, readonly NationalFlag[]>> =
   "LC": [
     { id: "lc-official-national", category: "official", name: "Flag of Saint Lucia", from: 1967, to: 9999, primary: true, path: "flags/lc.svg", design: "The national flag, adopted in 1967.", source: "https://en.wikipedia.org/wiki/Flag_of_Saint_Lucia" },
     { id: "lc-uk", category: "historical", name: "Flag of the United Kingdom", from: 1814, to: 1979, sovereign: "the United Kingdom", path: "national-flags/lc/lc-uk.svg", design: "The Union Flag — Saint Lucia changed hands between Britain and France fourteen times before becoming a British colony in 1814.", source: "https://en.wikipedia.org/wiki/History_of_Saint_Lucia" },
-    { id: "lc-arms", category: "coatofarms", name: "Coat of arms of Saint Lucia", from: 1967, to: 9999, path: "national-flags/lc/lc-arms.svg", design: "A black shield with a rose, a fleur-de-lys and an African stool, held by two parrots.", source: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Saint_Lucia" },
+    { id: "lc-arms", category: "coatofarms", name: "Coat of arms of Saint Lucia", from: 1979, to: 9999, path: "national-flags/lc/lc-arms.svg", design: "A blue shield with a bamboo cross, two roses, two fleurs-de-lis and an African stool, held by two parrots.", source: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Saint_Lucia" },
     { id: "lc-passport", category: "passport", name: "Passport of Saint Lucia", path: "national-flags/lc/lc-passport.webp", design: "The cover of the Saint Lucia passport.", source: "https://gicg.net/passport/lc/" },
     { id: "lc-football-crest", category: "footballcrest", name: "Crest of the Saint Lucia national football team", path: "national-flags/lc/lc-football-crest.png", design: "A circular badge reading \"SAINT LUCIA FOOTBALL ASSOCIATION\", with a grey silhouette of the island — showing its twin-peaked southern coastline — set on a football.", source: "https://en.wikipedia.org/wiki/Saint_Lucia_Football_Association" },
     { id: "lc-olympic-committee", category: "olympiccommittee", name: "Logo of the Saint Lucia Olympic Committee", path: "national-flags/lc/lc-olympic-committee.png", stats: [{ label: "NOC founded", value: "1987" }, { label: "Summer Games participated", value: "8" }, { label: "Winter Games participated", value: "0" }, { label: "Summer Olympic medals (G–S–B)", value: "1–1–0 (2 total)" }, { label: "Winter Olympic medals (G–S–B)", value: "N/A — never competed" }, { label: "Athletes at Paris 2024 (Summer)", value: "4" }, { label: "Athletes at Milano Cortina 2026 (Winter)", value: "0 — did not compete" }], design: "The Saint Lucia Olympic Committee's mark: Saint Lucia's national flag — a black-and-white triangle on a blue field — above the words “ST. LUCIA” and the Olympic rings.", source: "https://en.wikipedia.org/wiki/Saint_Lucia_Olympic_Committee" },
@@ -2595,7 +2595,7 @@ export const NATIONAL_FLAGS: Readonly<Record<string, readonly NationalFlag[]>> =
   "ZM": [
     { id: "zm-official-national", category: "official", name: "Flag of Zambia", from: 1964, to: 9999, primary: true, path: "flags/zm.svg", design: "The national flag of Zambia, adopted at independence in 1964 (the green shade was standardised in 1996).", source: "https://en.wikipedia.org/wiki/Flag_of_Zambia" },
     { id: "zm-northern-rhodesia", category: "historical", name: "Flag of Northern Rhodesia", from: 1939, to: 1964, sovereign: "the United Kingdom", path: "national-flags/zm/zm-nr.svg", design: "A British Blue Ensign defaced with the colony's badge, flown over the Northern Rhodesia protectorate.", source: "https://en.wikipedia.org/wiki/Northern_Rhodesia" },
-    { id: "zm-president", category: "standard", name: "Presidential standard of Zambia", from: 1964, to: 9999, path: "national-flags/zm/zm-president.svg", design: "The standard of the President of Zambia.", source: "https://en.wikipedia.org/wiki/Flag_of_Zambia" },
+    { id: "zm-president", category: "standard", name: "Presidential standard of Zambia", from: 1964, to: 9999, path: "national-flags/zm/zm-president.svg", design: "An orange field bearing Zambia's armorial ensigns.", source: "https://en.wikipedia.org/wiki/Flag_of_Zambia" },
     { id: "zm-arms", category: "coatofarms", name: "Coat of arms of Zambia", from: 1964, to: 9999, path: "national-flags/zm/zm-arms.svg", design: "A fish eagle above a shield of black and white waves, held by a man and a woman.", source: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Zambia" },
     { id: "zm-passport", category: "passport", name: "Passport of Zambia", path: "national-flags/zm/zm-passport.webp", design: "The cover of the Zambia passport.", source: "https://gicg.net/passport/zm/" },
     { id: "zm-football-crest", category: "footballcrest", name: "Crest of the Zambia national football team", path: "national-flags/zm/zm-football-crest.png", design: "The crest of the Football Association of Zambia — an orange African fish eagle above a football, ringed by “Football Association of Zambia” and a banner lettered “Zambia”.", source: "https://en.wikipedia.org/wiki/Football_Association_of_Zambia" },
@@ -3396,9 +3396,11 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "bb-colonial": {
-    description: "Flown from 1870 until independence in 1966, this Blue Ensign was defaced with Barbados's colonial badge: Britannia riding a conch-shell chariot drawn by sea horses, trident raised to signify British rule over the waves. The trident later resurfaced in Barbados's own coat of arms, broken into three pieces to represent the country's break from its colonial past.",
+    description: "This is the flag of the Governor of Barbados: the Union Flag with the colonial badge in the centre, showing Britannia in a shell chariot and holding a trident. The Government of Barbados describes the earlier colonial seal as the British sovereign in a shell chariot drawn by sea horses. After independence the trident passed to the national flag, where the shaft is broken to mark the break with colonial rule. The coat of arms adopted in 1966 shows the bearded fig tree, Pride of Barbados flowers, a dolphin and a pelican.",
     sources: [
-      { title: "Flag of Barbados — Wikipedia", url: "https://en.wikipedia.org/wiki/Flag_of_Barbados" },
+      { title: "List of Barbadian flags — Wikipedia", url: "https://en.wikipedia.org/wiki/List_of_Barbadian_flags" },
+      { title: "Independence — Parliament of Barbados", url: "https://www.barbadosparliament.com/main_page_content/show_content/14" },
+      { title: "Coat of Arms — Government of Barbados", url: "https://www.gov.bb/Visit-Barbados/coat-of-arms" },
     ],
   },
   "bb-president": {
@@ -3997,7 +3999,7 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "bs-civil-ensign": {
-    description: "The civil ensign of the Bahamas, adopted in 1973, is a red field with the national flag in the canton, following the British Ensign system introduced in 1864 in which the Red Ensign marked a merchant vessel, distinct from the White Ensign flown by warships and the Blue Ensign flown by government service ships. The Bahamas retained this colour-coded convention after independence, keeping its merchant fleet flying red while replacing the Union Flag in the canton with the national flag.",
+    description: "The civil ensign shown here is a red field divided by a white cross, with the national flag of the Bahamas in the canton. The national flag's black triangle, gold stripe and aquamarine stripe remain visible in that canton. The red field follows the British merchant-ensign convention; the white cross is part of this ensign's own design.",
     sources: [
       { title: "Flags of the World — Bahamas: Ensigns", url: "https://www.crwflags.com/fotw/flags/bs~.html" },
       { title: "Wikipedia — Red Ensign", url: "https://en.wikipedia.org/wiki/Red_Ensign" },
@@ -4017,13 +4019,13 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "bs-arms": {
-    description: "The shield shows Columbus's flagship the Santa María sailing under a rising golden sun — the islands were his first American landfall in 1492, and the sun is their light and future. The supporters are the country's own creatures: a blue marlin and a flamingo, the national bird. The crest above is a conch shell before a spray of palm fronds — the conch a staple food of the islands. The motto beneath, EXPULSIS PIRATIS – RESTITUTA COMMERCIA, means \"Pirates Expelled, Commerce Restored\", recalling the early 18th century when the Bahamas were a pirate haven — the Flying Gang of Nassau — until the Crown drove them out.",
+    description: "The shield shows the Santa María, flagship of Christopher Columbus, under a radiant sun, with blue waves for the waters of the Bahamas. A blue marlin and a flamingo, the national bird, support the shield. The crest is a conch shell in front of palm fronds. The motto on the ribbon is Forward Upward Onward Together. The Government of the Bahamas says the motto points to the direction and manner in which the nation should move. It was chosen in a competition won by two eleven-year-old schoolchildren.",
     sources: [
-      { title: "Coat of arms of the Bahamas — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_the_Bahamas" },
+      { title: "Coat of Arms — Government of The Bahamas", url: "https://bahamas.gov.bs/coat-of-arms" },
     ],
   },
   "bs-passport": {
-    description: "Unlike several of its CARICOM neighbours, the Bahamas does not use the shared CARICOM cover design: its navy-blue passport carries no CARICOM branding, reading instead \"COMMONWEALTH OF THE BAHAMAS\" above the national coat of arms, asserting the country's own Commonwealth-realm identity rather than the regional community's.",
+    description: "This navy-blue cover reads PASSPORT above the coat of arms, and COMMONWEALTH OF THE BAHAMAS below it. The arms on the cover show the Santa María, the sun, the marlin, the flamingo, the conch and the motto Forward Upward Onward Together. The cover carries no CARICOM emblem.",
     sources: [
       { title: "Bahamian passport — Wikipedia", url: "https://en.wikipedia.org/wiki/Bahamian_passport" },
     ],
@@ -4078,13 +4080,13 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "bw-arms": {
-    description: "The shield is a Batswana ox-hide shield. Across its centre three cogwheels stand for industry; below them three wavy blue bands stand for water — the country's scarcest and most prized resource, the same idea the motto names. The bull's head at the foot is for the cattle on which Botswana's economy was built. Two zebras support the shield — their black-and-white a quiet emblem of racial harmony — one holding a head of sorghum for agriculture, the other an elephant's tusk for the country's wildlife and ivory. The single word on the ribbon, Pula, means “rain” (and “blessings,” and is the name of the currency): in a country three-quarters desert, rain is the highest blessing.",
+    description: "Three cogwheels sit in the upper part of the shield, and the Embassy of Botswana says they represent industry. Below them, three wavy blue bands stand for the country's reliance on water. A bull's head at the foot stands for the cattle industry. Two zebras support the shield: one holds an elephant's tusk, for the country's fauna, and the other a head of sorghum, for agriculture. The motto PULA means “let there be rain”.",
     sources: [
-      { title: "Coat of arms of Botswana — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Botswana" },
+      { title: "Botswana’s National Symbols — Embassy of Botswana in Germany", url: "https://embassyofbotswana.de/en/facts-about-botswana/" },
     ],
   },
   "bw-passport": {
-    description: "Botswana's blue passport bears the national coat of arms, adopted in 1966: a shield flanked by two zebras — deliberately chosen because the animal belongs to no single tribe's totem, making it politically neutral, and because its black-and-white stripes were read as symbolising the unity of the country's people as one nation, an idea the national flag repeats. Three cogwheels above the shield represent industry, three wavy blue bands stand for water — echoing the national motto \"Pula\", meaning \"rain\" — and a bull's head marks the importance of cattle herding to Botswana's economy.",
+    description: "This cover reads REPUBLIC OF BOTSWANA above the coat of arms and PASSPORT / PASSEPORT below it. On the arms, three cogwheels sit inside the upper part of the shield, three wavy bands cross the middle, and a bull's head is at the foot. Two zebras flank the shield. The ribbon reads PULA.",
     sources: [
       { title: "Coat of arms of Botswana — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Botswana" },
     ],
@@ -5901,9 +5903,9 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "gd-arms": {
-    description: "A cross divides the shield, a golden lion of England in each quarter, with the Santa María — the ship of Columbus, who sighted the island — at the centre. The crest is a garland of bougainvillea holding seven golden roses for the seven parishes. An armadillo with a nutmeg branch and a Grenada dove support the shield before Mount St Catherine, a lake and a banana tree. The motto reads “Ever Conscious of God We Aspire, Build and Advance as One People.”",
+    description: "A gold cross divides the shield. A lion stands in the first quarter and again in the fourth; the other two quarters show a Madonna lily resting between the horns of a crescent. The Santa María is at the centre. The crest is seven roses, for the seven parishes, between sprays of bougainvillea. On this drawing the roses are red. An armadillo supports the shield on the left, beside maize, and the Grenada Dove supports it on the right, beside a banana tree. The motto reads “Ever conscious of God, we aspire, build and advance as one people.”",
     sources: [
-      { title: "Coat of arms of Grenada — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Grenada" },
+      { title: "National Symbols — Government of Grenada", url: "https://www.gov.gd/national-symbols" },
     ],
   },
   "gd-passport": {
@@ -7126,9 +7128,9 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "jm-governor-general": {
-    description: "A blue field bears the crest from Jamaica's coat of arms: a Jamaican crocodile — a species native to the island — mounted on the royal helmet of the British monarchy, above the country's name; the crocodile stands alongside the coat of arms' other native species, the pineapple, as a mark of Jamaica's indigenous flora and fauna, on a flag that identifies the monarch's own representative on the island.",
+    description: "The Governor-General's flag is a dark blue field. King's House protocol describes it as the Tudor Crown, surmounted by a lion in gold, with Jamaica written beneath in scarlet. The flag shown here matches that description. Jamaica's coat of arms uses a different crest, a crocodile on a royal helmet.",
     sources: [
-      { title: "Coat of arms of Jamaica — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Jamaica" },
+      { title: "Official protocol relating to the Governor-General — King's House (archived 17 February 2012)", url: "https://web.archive.org/web/20120217001506/http://kingshouse.gov.jm/protocol" },
     ],
   },
   "jm-pm": {
@@ -7814,13 +7816,13 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "lc-arms": {
-    description: "On a black shield, two stalks of bamboo form a cross around a Tudor rose and a fleur-de-lys — the rose for Britain and the lily for France, the two powers that fought over the island — with an African stool at the centre for the islanders' heritage. Two Saint Lucia parrots, the national bird, support the shield, and a hand holding a torch crowns it. The motto reads “The Land, The People, The Light.”",
+    description: "The shield is blue. Two bamboo stalks form a cross, with a gold African stool of authority at the centre. A rose stands for England and a fleur-de-lis for France; the grant places a rose and a fleur-de-lis in opposite quarters, so each appears twice. Two Saint Lucia parrots support the shield, and a hand holding a torch forms the crest. The motto reads “The Land, The People, The Light.” The royal warrant granting these arms is dated 8 January 1979.",
     sources: [
-      { title: "Coat of arms of Saint Lucia — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Saint_Lucia" },
+      { title: "The Coat of Arms of Saint Lucia — Government of Saint Lucia (archived)", url: "https://archive.stlucia.gov.lc/saint_lucia/the_coat_of_arms_of_saint_lucia.htm" },
     ],
   },
   "lc-passport": {
-    description: "Saint Lucia's passport bears the national coat of arms, designed in 1967: a rose for the island's period under British administration and a fleur-de-lis for the French rule that preceded it — Saint Lucia changed hands between the two powers some fourteen times — alongside an African spearhead recalling the ancestors brought to the island during the transatlantic slave trade, and a torch held aloft to light the nation's way forward. The shield is supported by two Saint Lucia parrots (Amazona versicolor), the island's national bird, found nowhere else in the world.",
+    description: "This navy cover reads SAINT LUCIA PASSPORT above the arms and CARIBBEAN COMMUNITY below them. The arms are drawn in gold, so the shield's blue field is not shown in colour. The device at the centre of the bamboo cross is an African stool, the charge the government blazon names, and the quarters show roses and fleurs-de-lis. Two parrots support the shield, and a hand holds a torch above it.",
     sources: [
       { title: "Coat of arms of Saint Lucia — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Saint_Lucia" },
     ],
@@ -8704,9 +8706,9 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "mu-arms": {
-    description: "The quartered shield shows a ship for the island's discovery and trade, three palm trees, a golden key, and a five-pointed star. The key and star give the motto, Stella Clavisque Maris Indici — “the Star and Key of the Indian Ocean,” Mauritius's place on the ocean routes. A dodo, the flightless bird found only here, and a sambar deer support the shield, each holding a stalk of sugarcane, the island's great crop.",
+    description: "The shield is quartered blue and gold. The government blazon places a gold ship in the first quarter, three green palm trees in the second, a red key in the third, and a white star above a white pile in the fourth. The ship on this drawing is gold; the key is red. A dodo and a sambar deer support the shield, each holding a sugar cane. The motto is Stella Clavisque Maris Indici.",
     sources: [
-      { title: "Coat of arms of Mauritius — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Mauritius" },
+      { title: "Coat of Arms — Government of Mauritius", url: "https://govmu.org/EN/Pages/Coat-of-Arms.aspx" },
     ],
   },
   "mu-passport": {
@@ -11166,9 +11168,9 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "sz-passport": {
-    description: "Eswatini's passport bears the national coat of arms: a lion, representing the King, and an elephant, representing the Queen Mother, supporting a traditional Nguni shield for protection, framed by palm leaves recalling the traditional Swazi crown. Above the shield sits the lidlabe, the king's feathered headdress worn during the Incwala harvest festival, beneath the national motto \"Siyinqaba\" — \"We are the fortress\".",
+    description: "This cover is an earlier series. It reads Kingdom of Swaziland and Royaume de Swaziland, the name used before the country was renamed Eswatini. A lion and an elephant support a shield, a feathered headdress sits above the shield, and the motto SIYINQABA is on the ribbon below. The Government of Eswatini says the lion represents the King and the elephant the Queen Mother, and that the feathers are the King's crown worn during the Incwala ceremony.",
     sources: [
-      { title: "Coat of arms of Eswatini — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Eswatini" },
+      { title: "National Symbols — Government of Eswatini", url: "https://www.gov.sz/index.php/national-symbols" },
     ],
   },
   "sz-football-crest": {
@@ -12296,13 +12298,13 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "vc-arms": {
-    description: "Two women in classical Roman dress stand for the country's ideals — Peace, holding an olive branch, and Justice, kneeling with golden scales before an altar. The green shield between them bears a cotton plant, a mainstay of the old island economy. The motto reads Pax et Justitia — “Peace and Justice.”",
+    description: "The shield shows two women in classical dress. One stands holding an olive branch, for Peace; the other kneels with the scales of justice before an altar. The cotton plant is the crest above the shield. The motto below reads Pax et Justitia — “Peace and Justice.”",
     sources: [
       { title: "Coat of arms of Saint Vincent and the Grenadines — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Saint_Vincent_and_the_Grenadines" },
     ],
   },
   "vc-passport": {
-    description: "Saint Vincent and the Grenadines' passport bears the national coat of arms, adopted in 1979 and based on a colonial badge used since 1907: two women in classical dress flank a gold altar, one holding an olive branch for peace, the other kneeling with the scales of justice, beneath the Latin motto \"Pax et Justitia\" — \"Peace and Justice\". A cotton plant crowns the design, marking the crop that was once central to the islands' economy.",
+    description: "This cover reads CARIBBEAN COMMUNITY at the top. The device below is a reduced form of the arms: two women and an altar inside a shield, with the motto PAX ET JUSTITIA on a ribbon beneath them. The cotton-plant crest of the full coat of arms is not on this cover. The country name and PASSPORT are printed below the motto.",
     sources: [
       { title: "Coat of arms of Saint Vincent and the Grenadines — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Saint_Vincent_and_the_Grenadines" },
     ],
@@ -12667,10 +12669,9 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "zm-president": {
-    description: "The presidential standard, flown since Zambian independence in 1964, is a green field bearing an orange fish eagle in flight over the same block of red-black-orange vertical stripes carried on the national flag. The eagle stands for the freedom of the Zambian people and their ability to rise above the challenges facing the nation, while the block's colours repeat the national flag's own meaning: red for the struggle for freedom, black for the people, and orange for the country's mineral wealth.",
+    description: "The President's Standard is a Spectrum Orange flag bearing Zambia's armorial ensigns. The National Flag and Armorial Ensigns Act describes the national flag separately, as green with an orange eagle over red, black and orange stripes. On the standard shown here, a man and a woman support a shield of black and white waves, an eagle rises above a hoe and a pick, and the motto reads ONE ZAMBIA ONE NATION.",
     sources: [
-      { title: "Wikipedia — Flag of Zambia", url: "https://en.wikipedia.org/wiki/Flag_of_Zambia" },
-      { title: "Parliament of Zambia — National Flag and Armorial Ensigns Act", url: "https://www.parliament.gov.zm/sites/default/files/documents/acts/National%20Flag%20and%20Armorial%20Ensigns%20Act.pdf" },
+      { title: "National Flag and Armorial Ensigns Act, 1965 — ZambiaLII", url: "https://zambialii.org/akn/zm/act/1965/23/eng@1996-12-31" },
     ],
   },
   "zm-arms": {
@@ -12680,7 +12681,7 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "zm-passport": {
-    description: "Zambia's passport bears the national coat of arms, whose shield depicts Victoria Falls — white cascading water over black rock — beneath supporters that include an African fish eagle, standing for the country's hard-won freedom and hopes for the future, and tools such as a hoe and pickaxe representing agriculture and mining, the twin pillars of Zambia's economy.",
+    description: "This cover reads Republic of ZAMBIA above the arms and PASSPORT below. The shield shows black and white waves. A man and a woman are the supporters. Above the shield, an eagle rises from a crossed hoe and pick. The ribbon reads ONE ZAMBIA ONE NATION.",
     sources: [
       { title: "Coat of arms of Zambia — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Zambia" },
     ],
