@@ -19970,7 +19970,7 @@
           "to": 2025,
           "commons": "Flag of the British Indian Ocean Territory 1990.svg",
           "file": "io/io-1990.svg",
-          "design": "The territory's flag as granted in 1990: the same wavy stripes, Union Flag and palm tree, with Queen Elizabeth II's St Edward's Crown, lined in red velvet and set with jewels.",
+          "design": "The territory's flag as granted in 1990: the same wavy stripes, Union Flag and palm tree, with Queen Elizabeth II's St Edward's Crown, its arches dipping at the centre, drawn in gold.",
           "source": "https://www.biot.gov.io/governance/flag-and-crest/",
           "sha256": "7c3b6a1b1551bed08f7862c2fbfff81b371533bee2c7a6d2b94f2834da176f36",
           "fetched": "2026-10-01"
@@ -29064,11 +29064,15 @@
           "sha256": "ecde3ca0c1d0c044cb2e9f4f218e3e56bc40919b013209d64b7f2ecf383e6dea",
           "fetched": "2026-08-11",
           "meaning": {
-            "description": "By royal warrant of 28 December 1943, Malta's colonial Blue Ensign was defaced with a shield bearing the George Cross — the decoration King George VI had awarded that April to the entire island and its people, not any individual, for their endurance under the Axis siege of Malta during the Second World War, the first such collective award in the medal's history. It flew until Malta's 1964 independence, when the George Cross was carried onto the new national flag's white canton without the blue ensign field around it.",
+            "description": "King George VI awarded the George Cross to the island of Malta on 15 April 1942, for the fortitude of its people under sustained bombardment. A royal warrant of 28 December 1943 directed that the Cross be borne on Malta's seals, shields and banners; on the colonial Blue Ensign it appears on a shield in the fly. The ensign flew until independence in 1964, when the George Cross was placed in the white canton of the national flag.",
             "sources": [
               {
-                "title": "The Malta flag and the George Cross — Malta Uncovered",
-                "url": "https://www.maltauncovered.com/malta-history/malta-flag/"
+                "title": "Collective George Cross awards, Malta 1942 — The Royal Family",
+                "url": "https://www.royal.uk/queen-awards-george-cross-uks-national-health-services"
+              },
+              {
+                "title": "80 years of the George Cross on the Maltese flag — Times of Malta, 31 December 2023",
+                "url": "https://timesofmalta.com/article/80-years-george-cross-maltese-flag.1074951"
               }
             ]
           }
@@ -29081,16 +29085,24 @@
           "to": 9999,
           "commons": "Flag of the President of Malta.svg",
           "file": "mt/malta-president.svg",
-          "design": "A blue field bearing the coat of arms.",
+          "design": "A blue field bearing the coat of arms, with a gold Maltese cross in each corner.",
           "source": "https://en.wikipedia.org/wiki/List_of_flags_of_Malta",
           "sha256": "7ecea7d115dc57a7928a04ebac864b0f952c47e4049894c4ed9faccab00e173c",
           "fetched": "2026-08-11",
           "meaning": {
-            "description": "The presidential standard bears Malta's full coat of arms: a shield showing the national flag itself — white and red, with the George Cross awarded to the whole island by King George VI in 1942 for its resilience under WWII siege — beneath a mural crown (a sally port and five turrets, marking Malta a republic), flanked by an olive branch for peace and a palm branch for endurance, tied with a ribbon bearing the country's name in Maltese.",
+            "description": "The presidential standard is a blue flag with Malta's emblem in the centre and a gold Maltese cross in each corner. The emblem's shield shows the national flag — white and red, with the George Cross awarded to the island by King George VI on 15 April 1942. Above the shield is a gold mural crown with a sally port and five visible turrets, which the Emblem and Public Seal of Malta Act says represents Malta's fortifications and denotes a City State. An olive branch and a palm branch frame the shield; the Act names both as symbols of peace, traditionally associated with Malta. A white ribbon backed red reads REPUBBLIKA TA' MALTA.",
             "sources": [
               {
-                "title": "Coat of arms of Malta — Wikipedia",
-                "url": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Malta"
+                "title": "Emblem and Public Seal of Malta Act, Cap. 253",
+                "url": "https://legislation.mt/eli/cap/253/eng/pdf"
+              },
+              {
+                "title": "Flags, Symbols and their uses — Government of Malta (archived 29 June 2015)",
+                "url": "https://web.archive.org/web/20150629143728/https://www.gov.mt/en/About%20Malta/Pages/Flags-Symbols-and-their-use.aspx"
+              },
+              {
+                "title": "Collective George Cross awards, Malta 1942 — The Royal Family",
+                "url": "https://www.royal.uk/queen-awards-george-cross-uks-national-health-services"
               }
             ]
           }
@@ -29121,16 +29133,20 @@
           "name": "Naval Jack of Malta",
           "commons": "Naval Jack of Malta.svg",
           "file": "mt/malta-naval-jack.svg",
-          "design": "A George Cross on a blue field within a red border.",
-          "source": "https://en.wikipedia.org/wiki/List_of_flags_of_Malta",
+          "design": "A square red flag with a George Cross, edged in red, on a white central square, and a white Maltese cross in each corner.",
+          "source": "https://web.archive.org/web/20150629143728/https://www.gov.mt/en/About%20Malta/Pages/Flags-Symbols-and-their-use.aspx",
           "sha256": "77714d13f420201534546bdf81bf272104847f140634d2bbec94ac3a0e293d0c",
           "fetched": "2026-08-11",
           "meaning": {
-            "description": "A George Cross within a red border on blue: the George Cross was awarded to the whole island of Malta by King George VI in April 1942 in recognition of the Maltese people's resilience through the WWII Siege of Malta — a bombardment so sustained (1940–1943, some 6,700 tons of bombs over 154 days) that it cost roughly 7,000 civilian and Allied lives; the medal has been carried on Malta's national flag since 1943 and, on this jack, marks it as a distinctly Maltese naval device.",
+            "description": "Maltese military vessels may fly this square jack: a George Cross in its proper colours, edged in red, in the centre of a white square, set within a red square, with a white Maltese cross in each corner. The George Cross itself was awarded to the island of Malta by King George VI on 15 April 1942.",
             "sources": [
               {
-                "title": "Award of the George Cross to Malta — Wikipedia",
-                "url": "https://en.wikipedia.org/wiki/Award_of_the_George_Cross_to_Malta"
+                "title": "Flags, Symbols and their uses — Government of Malta (archived 29 June 2015)",
+                "url": "https://web.archive.org/web/20150629143728/https://www.gov.mt/en/About%20Malta/Pages/Flags-Symbols-and-their-use.aspx"
+              },
+              {
+                "title": "Collective George Cross awards, Malta 1942 — The Royal Family",
+                "url": "https://www.royal.uk/queen-awards-george-cross-uks-national-health-services"
               }
             ]
           }
@@ -29146,11 +29162,19 @@
           "design": "A shield of the national flag beneath a mural crown, framed by an olive branch and a palm branch over a scroll reading Repubblika ta' Malta.",
           "source": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Malta",
           "meaning": {
-            "description": "The shield is simply the national flag — white and red with the George Cross that the United Kingdom awarded to the whole island in 1942 for its endurance under siege. Above it a golden mural crown with a sally port and five turrets stands for the fortifications of Malta and the city walls, the crown of a fortress rather than a monarch. The olive branch and palm branch framing the shield are peace and, by the palm, the endurance of the islanders; the scroll beneath reads Repubblika ta' Malta. The arms were adopted in 1988, replacing a 1975 emblem — Prime Minister Dom Mintoff had earlier objected to the 1964 arms because he took the mural crown for a royal one, which it is not.",
+            "description": "The shield is a heraldic representation of the national flag: white and red, with the George Cross awarded to Malta on 15 April 1942. Above it a gold mural crown has a sally port and eight turrets, five of them visible; the Emblem and Public Seal of Malta Act says the crown represents Malta's fortifications and denotes a City State. Around the shield are an olive branch and a palm branch, which the Act names as symbols of peace and traditionally associated with Malta, tied with a white ribbon backed red and lettered REPUBBLIKA TA' MALTA. These arms replaced the emblem adopted on 11 July 1975, a circular landscape of sun, sea, a Maltese boat, tools and a prickly-pear shrub, which did not carry the George Cross.",
             "sources": [
               {
-                "title": "Coat of arms of Malta — Wikipedia",
-                "url": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Malta"
+                "title": "Emblem and Public Seal of Malta Act, Cap. 253",
+                "url": "https://legislation.mt/eli/cap/253/eng/pdf"
+              },
+              {
+                "title": "Malta’s National Emblem Through Time — Parliament of Malta periodical, April 2019",
+                "url": "https://www.parlament.mt/media/101291/periodical-no-22.pdf"
+              },
+              {
+                "title": "Collective George Cross awards, Malta 1942 — The Royal Family",
+                "url": "https://www.royal.uk/queen-awards-george-cross-uks-national-health-services"
               }
             ]
           },
@@ -29170,11 +29194,19 @@
           "sha256": "ea86a583a3c1020acd7149f549d5efd9afb571a321a918272d0ed8e5a0df2236",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "Malta's burgundy EU passport bears the country's coat of arms, whose shield shows the national flag's own white-and-red halves charged with the George Cross — awarded to the island by King George VI in 1942 for its people's resistance under siege in the Second World War, and kept on the flag and arms ever since as a permanent mark that \"Malta does not break\". A mural crown of five towers above the shield represents the island's fortress walls, flanked by an olive branch for peace and a palm branch for victory and honour.",
+            "description": "This burgundy cover reads UNJONI EWROPEA above MALTA and PASSAĠĠORT below the emblem. The cover device is Malta's present emblem, restored in 1988: a shield of the national flag with the George Cross, a gold mural crown with five visible turrets, and olive and palm branches that the Emblem and Public Seal of Malta Act names as symbols of peace. The George Cross was awarded to the island on 15 April 1942 and remains on the national flag. It was not on the national emblem throughout the years since: the emblem adopted on 11 July 1975 was a landscape without the Cross, and the traditional arms returned in 1988.",
             "sources": [
               {
-                "title": "The Hidden Power Behind the Coat of Arms of Malta — Cultural Malta",
-                "url": "https://culturalmalta.org/coat-of-arms-of-malta/"
+                "title": "Emblem and Public Seal of Malta Act, Cap. 253",
+                "url": "https://legislation.mt/eli/cap/253/eng/pdf"
+              },
+              {
+                "title": "Malta’s National Emblem Through Time — Parliament of Malta periodical, April 2019",
+                "url": "https://www.parlament.mt/media/101291/periodical-no-22.pdf"
+              },
+              {
+                "title": "Collective George Cross awards, Malta 1942 — The Royal Family",
+                "url": "https://www.royal.uk/queen-awards-george-cross-uks-national-health-services"
               }
             ]
           }
@@ -32839,11 +32871,11 @@
         {
           "id": "nz-official-national",
           "category": "official",
-          "from": 1903,
+          "from": 1902,
           "to": 9999,
           "name": "Flag of New Zealand",
           "reuse": "flags/nz.svg",
-          "design": "The national flag of New Zealand, in the form adopted in 1903.",
+          "design": "The national flag of New Zealand, in the form adopted in 1902.",
           "source": "https://en.wikipedia.org/wiki/Flag_of_New_Zealand"
         },
         {
@@ -32874,17 +32906,21 @@
           "category": "historical",
           "name": "Union Flag",
           "from": 1840,
-          "to": 1867,
+          "to": 1902,
           "sovereign": "the United Kingdom",
           "reuse": "flags/gb.svg",
-          "design": "The Union Flag, which served as New Zealand’s flag from the Treaty of Waitangi until a distinct colonial ensign was granted.",
-          "source": "https://en.wikipedia.org/wiki/List_of_New_Zealand_flags",
+          "design": "The Union Flag, which served as New Zealand’s flag on land from the Treaty of Waitangi in 1840 until the present flag was made the national flag in 1902.",
+          "source": "https://nzhistory.govt.nz/politics/flags-of-new-zealand/union-jack",
           "meaning": {
             "description": "The Union Flag superimposes the crosses of three patron saints: Saint George's red cross on white for England, Saint Andrew's white saltire on blue for Scotland, and Saint Patrick's red saltire on white for Ireland. Combined in its current form in 1801 to mark the union of Great Britain and Ireland, it represents the political union of the United Kingdom's constituent nations.",
             "sources": [
               {
                 "title": "Flag of the United Kingdom — Britannica",
                 "url": "https://www.britannica.com/topic/flag-of-the-United-Kingdom"
+              },
+              {
+                "title": "Union Jack — NZ History (Ministry for Culture and Heritage)",
+                "url": "https://nzhistory.govt.nz/politics/flags-of-new-zealand/union-jack"
               }
             ]
           }
@@ -32902,7 +32938,7 @@
           "sha256": "62bcdeeb6bbcc0ca485096a330005e3386cde074f93e579b63a9322829d41ad9",
           "fetched": "2026-08-08",
           "meaning": {
-            "description": "A banner of the New Zealand coat of arms' shield — the four stars of the Southern Cross, a ship for maritime trade, a fleece for farming, a wheat sheaf for agriculture and crossed hammers for mining, with two fern leaves (the native silver fern) beneath — defaced with a blue disc bearing a crowned gold letter 'E' within a garland of roses: Queen Elizabeth II's own royal cypher. Approved in 1962 for the Queen's use while in New Zealand as its head of state, the flag went out of use on her death in September 2022.",
+            "description": "A banner of the New Zealand coat of arms' shield — the four stars of the Southern Cross, ships for sea trade, a fleece for farming, a wheat sheaf for agriculture and crossed hammers for mining — defaced with a blue disc bearing a crowned gold letter 'E' within a garland of roses: Queen Elizabeth II's own royal cypher. Approved in 1962 for the Queen's use while in New Zealand as its head of state, the flag went out of use on her death in September 2022.",
             "sources": [
               {
                 "title": "Personal Flag of Queen Elizabeth II — Museum of New Zealand Te Papa Tongarewa",
@@ -32925,11 +32961,15 @@
           "sha256": "f6d00197df06601326fbfee57fd4415c1cffd35eea99df6686b9111ded458559",
           "fetched": "2026-08-08",
           "meaning": {
-            "description": "Chosen by a gathering of Māori chiefs at Waitangi on 20 March 1834 — the design that won a vote among several submitted flags — the United Tribes flag combined a red St George's cross with a smaller blue-and-black-bordered cross bearing four white eight-pointed stars. It was adopted so New Zealand-built ships would not be seized for lacking a flag of registry, but its deeper significance was that Britain's recognition of it acknowledged Māori chiefs' mana and marked the first act of collective Māori nationhood, uniting previously separate tribes under one flag.",
+            "description": "Chosen by a gathering of Māori chiefs at Waitangi on 20 March 1834 — the design that won a vote among several submitted flags — the United Tribes flag combined a red St George's cross with a smaller red cross on a blue canton bearing four white eight-pointed stars. The flag is shown as it was officially adopted, with a white border around the smaller cross; on the original 1834 flag that border was black. It was adopted so New Zealand-built ships would not be seized for lacking a flag of registry, but its deeper significance to northern Māori was that Britain's recognition of it acknowledged New Zealand as an independent nation and the mana of their chiefs.",
             "sources": [
               {
                 "title": "United Tribes flag — NZ History (Ministry for Culture and Heritage)",
                 "url": "https://nzhistory.govt.nz/politics/flags-of-new-zealand/united-tribes-flag"
+              },
+              {
+                "title": "United Tribes flag, as reproduced in a book of flags, 1845 — NZ History (Ministry for Culture and Heritage)",
+                "url": "https://nzhistory.govt.nz/media/photo/united-tribes-flag"
               }
             ]
           }
@@ -32986,13 +33026,21 @@
           "file": "nz/nz-passport.webp",
           "drawnRaster": "A drawn cover rendering, not a photograph of a booklet — no lighting, perspective or wear, which is the distinction this category cares about. No vector cover is bundled from Wikimedia Commons.",
           "licenceNote": "Taken from gicg.net, whose footer reads \"Copyright © 2026 Global. All rights reserved.\" and which states no reuse licence; included at the repository owner's explicit direction after the copyright position was raised. Replace it with a freely-licensed cover if one appears on Wikimedia Commons.",
-          "design": "The cover of the New Zealand passport.",
+          "design": "The cover of the New Zealand passport in the earlier series, with the English wording above the Māori.",
           "source": "https://gicg.net/passport/nz/",
           "sha256": "b5afa466fc286bb85f8fc02340d3d176d5c90325534617818931a7e1f75fc102",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "New Zealand's passport bears the national coat of arms: a shield showing the four stars of the Southern Cross, three ships for maritime trade, a fleece and a sheaf of wheat for farming, and crossed hammers for mining, crowned to mark the country's status as a constitutional monarchy. The shield is flanked by two supporters — a Māori rangatira (chief) holding a taiaha and a European woman holding the New Zealand flag — representing the country's two founding peoples, with fern branches, a native plant and a longstanding national emblem, framing the base.",
+            "description": "New Zealand's passport bears the national coat of arms: a shield showing the four stars of the Southern Cross, three ships for maritime trade, a fleece and a sheaf of wheat for farming, and crossed hammers for mining, crowned to mark the country's status as a constitutional monarchy. The shield is flanked by two supporters — a Māori rangatira (chief) holding a taiaha and a European woman holding the New Zealand flag — representing the country's two founding peoples, with fern branches, a native plant and a longstanding national emblem, framing the base. A large silver fern frond runs down the edge of the black cover. This is the earlier cover, which reads “New Zealand Passport” above “Uruwhenua Aotearoa”. On the updated passport, first issued in April 2021, the Māori wording comes first, while the silver fern and the coat of arms remain. Passports with the earlier cover stay valid until they expire.",
             "sources": [
+              {
+                "title": "New passports being phased in (3 May 2021) — Te Tari Taiwhenua Department of Internal Affairs",
+                "url": "https://www.dia.govt.nz/press.nsf/d77da9b523f12931cc256ac5000d19b6/a6ec02445c0c97bfcc2586ca0000b198!OpenDocument"
+              },
+              {
+                "title": "New Zealand passport, first issued 15 April 2021 — Council of the European Union, PRADO",
+                "url": "https://www.consilium.europa.eu/prado/en/NZL-AO-04001/index.html"
+              },
               {
                 "title": "Coat of arms of New Zealand — Wikipedia",
                 "url": "https://en.wikipedia.org/wiki/Coat_of_arms_of_New_Zealand"
@@ -33015,8 +33063,16 @@
           "design": "A black upper field and red lower field divided by a white koru.",
           "source": "https://en.wikipedia.org/wiki/Tino_Rangatiratanga_flag",
           "meaning": {
-            "description": "Designed by Hiraina Marsden in 1990 and recognised in 2009 as the national Māori flag, its colours follow the Māori creation account: black for Te Korekore, the realm of potential being; red for Te Whai Ao, the coming into being; and white for Te Ao Mārama, the world of light. The white koru — an unfurling fern frond — stands for renewal and hope, and the white also evokes Aotearoa, the “land of the long white cloud.”",
+            "description": "Designed in 1989 by Hiraina Marsden, Jan Dobson Smith and Linda Munn and unveiled at Waitangi on 6 February 1990, it was recognised by Cabinet on 14 December 2009 as the preferred national Māori flag — one that complements the New Zealand flag without having official status. Its colours follow the Māori creation account: black for Te Korekore, the realm of potential being; red for Te Whai Ao, the coming into being; and white for Te Ao Mārama, the world of light. The white koru — an unfurling fern frond — stands for renewal and hope, and the white also evokes Aotearoa, the “land of the long white cloud.”",
             "sources": [
+              {
+                "title": "Tino rangatiratanga flag — Manatū Taonga Ministry for Culture and Heritage",
+                "url": "https://www.mch.govt.nz/our-work/flags-anthems-and-emblems/new-zealand-flag/tino-rangatiratanga-flag"
+              },
+              {
+                "title": "Tino rangatiratanga flag — Te Ara Encyclopedia of New Zealand",
+                "url": "https://teara.govt.nz/en/photograph/32152/tino-rangatiratanga-flag"
+              },
               {
                 "title": "Tino Rangatiratanga flag — Wikipedia",
                 "url": "https://en.wikipedia.org/wiki/Tino_Rangatiratanga_flag"

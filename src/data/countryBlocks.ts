@@ -486,13 +486,13 @@ export const COUNTRY_BLOCKS: readonly CountryBlock[] = [
     codes: [
       "AG", "AR", "BS", "BB", "BZ", "BO", "BR", "CA", "CL", "CO",
       "CR", "CU", "DM", "DO", "EC", "SV", "GD", "GT", "GY", "HT",
-      "HN", "JM", "MX", "NI", "PA", "PY", "PE", "KN", "LC", "VC",
+      "HN", "JM", "MX", "PA", "PY", "PE", "KN", "LC", "VC",
       "SR", "TT", "US", "UY", "VE",
     ],
     founded: 1948,
     summary: "A continental organisation of the Americas that promotes democracy, human rights, security and development.",
     joined: {
-      AR:1948, BO:1948, BR:1948, CL:1948, CO:1948, CR:1948, CU:1948, DO:1948, EC:1948, GT:1948, HN:1948, HT:1948, MX:1948, NI:1948, PA:1948, PE:1948, PY:1948, SV:1948, US:1948, UY:1948, VE:1948,
+      AR:1948, BO:1948, BR:1948, CL:1948, CO:1948, CR:1948, CU:1948, DO:1948, EC:1948, GT:1948, HN:1948, HT:1948, MX:1948, PA:1948, PE:1948, PY:1948, SV:1948, US:1948, UY:1948, VE:1948,
       BB:1967, TT:1967,
       JM:1969,
       GD:1975,
@@ -504,8 +504,8 @@ export const COUNTRY_BLOCKS: readonly CountryBlock[] = [
       CA:1990,
       BZ:1991, GY:1991,
     },
-    source: "https://en.wikipedia.org/wiki/Organization_of_American_States",
-    note: "Independent OAS states that are UN members in this game (35).",
+    source: "https://www.oas.org/ext/en/main/oas/member-states",
+    note: "34 member states on the OAS roster, fetched 21 December 2026. Nicaragua's denunciation of the OAS Charter took effect on 19 November 2023.",
   },
   {
     id: "arab-league",
