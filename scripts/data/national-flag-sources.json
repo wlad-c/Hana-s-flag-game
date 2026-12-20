@@ -923,11 +923,15 @@
           "sha256": "ba517b9484eaa1ed1e82781008395cde2a9ef163f82cc1272b5e83287cf4562a",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "Albania's biometric passport, introduced in 2009, adopted a burgundy cover specifically to align with the European Union's own passport-colour guidelines — a deliberate signal of the country's EU-candidate status, worn on the cover even though Albania is not yet a member. The document is produced to ICAO standard by the French security firm Sagem Sécurité.",
+            "description": "This burgundy cover reads REPUBLIKA E SHQIPËRISË and REPUBLIC OF ALBANIA above the double-headed eagle, with PASAPORTË and PASSPORT below. The EU General Affairs Council granted Albania candidate status on 24 June 2014, subject to approval by the European Council. IdentiTek, a wholly state-owned company under Albania's Ministry of Interior, says it is the only company in Albania that produces and distributes biometric documents for Albanian citizens.",
             "sources": [
               {
-                "title": "Albanian passport — Wikipedia",
-                "url": "https://en.wikipedia.org/wiki/Albanian_passport"
+                "title": "General Affairs Council, 24 June 2014 — Council of the EU",
+                "url": "https://www.consilium.europa.eu/en/meetings/gac/2014/06/24/"
+              },
+              {
+                "title": "About IdentiTek",
+                "url": "https://identitek.al/identitek"
               }
             ]
           }
@@ -1139,11 +1143,11 @@
           "sha256": "da365aca62aa41acf3e816b8ec9b61ccb84fc553f7f428069d2b4b1e540b8cef",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "Armenia's passport was redesigned to a dark red cover from the previous blue, and — not being an EU member — carries no bloc heading, reading only \"Republic of Armenia\" in Armenian and English around the state coat of arms in gold. The redesign's interior pages carry an unusually explicit heritage brief: depictions of Hayk Nahapet, Armenia's legendary founding patriarch; petroglyphs from the Geghama Mountains and Ukhtasar; the cuneiform inscription marking Yerevan's founding; boundary stones from the ancient Artaxiad kingdom; the Mother See of Holy Etchmiadzin; and regional traditions such as lavash bread-baking and the deer of Jermuk — a passport designed as a compact tour of Armenian history and culture.",
+            "description": "This blue cover is an earlier series. It shows the country name in Armenian above the coat of arms, and ԱՆՁՆԱԳԻՐ, REPUBLIC OF ARMENIA and PASSPORT below. The Ministry of Internal Affairs presented a new biometric passport at a ceremony on 31 October 2026. This image is the earlier blue cover, not that later passport.",
             "sources": [
               {
-                "title": "Armenian passport — Wikipedia",
-                "url": "https://en.wikipedia.org/wiki/Armenian_passport"
+                "title": "New biometric passport presentation — Ministry of Internal Affairs of Armenia, 1 November 2026",
+                "url": "https://mia.gov.am/articles/news/presentation"
               }
             ]
           }
@@ -3959,11 +3963,19 @@
           "sha256": "e5244243113c7cb6a6340252a968026844be499b3b149044758b3e4a9547edb9",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "Burkina Faso's passport has changed its regional heading twice in quick succession, tracking the country's own shifting alliances: it formerly carried the ECOWAS (Economic Community of West African States) name and logo as a member state, then dropped that heading after withdrawing from ECOWAS alongside Mali and Niger, and a February 2025 redesign added the logo and name of the new bloc those three states formed instead — the Alliance of Sahel States (AES).",
+            "description": "This green cover is the ECOWAS series. It reads COMMUNAUTE ECONOMIQUE DES ETATS DE L'AFRIQUE DE L'OUEST above BURKINA FASO and shows the national coat of arms, with PASSEPORT and PASSPORT below. The Office National d'Identification records the official launch of a new Burkina Faso e-passport on 3 September 2024. ECOWAS says the withdrawal of Burkina Faso, Mali and Niger took effect on 29 January 2025. The Government of Burkina Faso says the AES passport entered into force on 29 January 2025, and that a passport bearing the CEDEAO logo remains valid until it expires. This image is the earlier ECOWAS cover.",
             "sources": [
               {
-                "title": "Burkinabe passport — Wikipedia",
-                "url": "https://en.wikipedia.org/wiki/Burkinabe_passport"
+                "title": "Nouveau passeport du Burkina Faso — Office National d'Identification",
+                "url": "https://oni.bf/nouveau-passeport-du-burkina-faso/"
+              },
+              {
+                "title": "Press statement on the withdrawal of Burkina Faso, Mali and Niger — ECOWAS, 29 January 2025",
+                "url": "https://www.ecowas.int/press-statement-2/"
+              },
+              {
+                "title": "Espace AES : le Président du Faso tient son passeport biométrique — Government of Burkina Faso, 29 January 2025",
+                "url": "https://gouvernement.gov.bf/a-e-s/espace-aes-le-president-du-faso-tient-son-passeport-biometrique/"
               }
             ]
           }
@@ -4324,7 +4336,7 @@
           "sha256": "1171489890742dbe089a4ea0b88199d1b5be3331ca0fd5eb664437eb68529ff1",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "Bahrain's green passport bears the national coat of arms, originally designed in 1932: a red shield topped by a white serrated band of five points, matching the toothed line that divides red and white on the national flag. Red recalls the blood of Bahrain's ancestors in their struggle for sovereignty, while white's five points are read as the Five Pillars of Islam. A palm tree, Bahrain's national tree, stands behind the shield, symbolising the prosperity date cultivation has brought to the arid archipelago.",
+            "description": "This red cover reads مملكة البحرين and KINGDOM OF BAHRAIN above the coat of arms, with جواز سفر and PASSPORT below. The arms on this cover are a shield with a serrated chief, set in ornamental mantling. There is no palm tree behind the shield.",
             "sources": [
               {
                 "title": "Coat of arms of Bahrain — Wikipedia",
@@ -4519,7 +4531,7 @@
           "sha256": "1cf76c4dad6f62c9073376c9f01104a22544dfc5639eb4a71a933992b9f204e4",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "Burundi's passport cover is blue, stamped in gold leaf with the state coat of arms, and printed with \"East African Community\" beneath the country's name — a regional heading rather than the ECOWAS/CEMAC bloc names used further west, since Burundi belongs to the East African Community instead. The interior's first page repeats the country's name in Kirundi, French and English alongside an outline map of Burundi.",
+            "description": "This blue cover reads EAST AFRICAN COMMUNITY above REPUBLIC OF BURUNDI. The coat of arms is below the country name, and PASSPORT is at the foot. The ribbon on the arms reads UNITE · TRAVAIL · PROGRES.",
             "sources": [
               {
                 "title": "Burundian passport — Wikipedia",
@@ -5890,13 +5902,13 @@
           "file": "br/brazil-passport.webp",
           "drawnRaster": "A drawn cover rendering, not a photograph of a booklet — no lighting, perspective or wear, which is the distinction this category cares about. No vector equivalent exists on Wikimedia Commons.",
           "licenceNote": "Taken from gicg.net, whose footer reads \"Copyright © 2026 Global. All rights reserved.\" and which states no reuse licence; included at the repository owner's explicit direction after the copyright position was raised. Replace it with a freely-licensed cover if one appears on Wikimedia Commons.",
-          "design": "A blue Mercosur cover: MERCOSUL/MERCOSUR across the top, REPÚBLICA FEDERATIVA DO BRASIL, the national arms in gold, and PASSAPORTE beneath.",
+          "design": "A blue cover reading MERCOSUL, REPÚBLICA FEDERATIVA DO BRASIL, the national arms, and PASSAPORTE.",
           "meaning": {
-            "description": "The cover states two memberships at once. Above the country’s own name runs MERCOSUL/MERCOSUR, in Portuguese and Spanish, because Mercosur members adopted a common passport colour and heading — which is why Brazil’s passport is blue like Argentina’s and Uruguay’s rather than the green of its flag. Below the arms sits the state’s full name, and at the foot the chip symbol that marks it as an e-passport.",
+            "description": "The Federal Police says the cover legends are MERCOSUL, REPÚBLICA FEDERATIVA DO BRASIL and PASSAPORTE, printed in gold foil, with the arms of the Republic in the centre and the e-passport symbol. On this cover MERCOSUL is at the top, the country name is above the arms, and PASSAPORTE is below them.",
             "sources": [
               {
-                "title": "Brazilian passport — Wikipedia",
-                "url": "https://en.wikipedia.org/wiki/Brazilian_passport"
+                "title": "Passaporte Eletrônico: o que é? — Polícia Federal",
+                "url": "https://www.gov.br/pf/pt-br/assuntos/passaporte/ajuda/duvidas_/caderneta/caderneta-passaporte-eletronico-o-que"
               }
             ]
           },
@@ -8680,11 +8692,11 @@
           "sha256": "4fc9776996f4b6134ba55bdc0a6dcfe47026a986ebf2e5e531e82144e2e50601",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "Chile's current passport (launched December 2024) uses a royal-blue cover matching the national flag's own blue, with \"República de Chile\" in copper-coloured lettering above the national coat of arms. Though several of Chile's South American neighbours issue the shared Andean Community passport, Chile itself does not — it is only an associate member of the Andean Community, not a full one, so its passport remains its own distinct design rather than the bloc's common bordeaux format.",
+            "description": "This burgundy cover is the earlier series. It reads REPÚBLICA DE CHILE above the coat of arms, with PASAPORTE and PASSPORT below. The Chilean consular service says that from 16 December 2024 a new passport has been issued with a dark-blue cover, and that documents issued before that date remain valid until they expire. This image is the earlier burgundy cover.",
             "sources": [
               {
-                "title": "Andean passport — Wikipedia",
-                "url": "https://en.wikipedia.org/wiki/Andean_passport"
+                "title": "Registro Civil: Conoce los nuevos documentos de identificación — Consulado de Chile, 3 December 2024",
+                "url": "https://www.consulado.gob.cl/registro-civil-conoce-los-nuevos-documentos-de-identificacion"
               }
             ]
           }
@@ -9591,7 +9603,7 @@
           "sha256": "9c87fdb631bce4d5cd9382f3ce6962ed3f0d07059b77da10c69c7475ebd6a4c3",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "As a full Andean Community member, Colombia issues the bloc's shared bordeaux passport, reading \"COMUNIDAD ANDINA\" above the national coat of arms. That shield is divided into three: a pomegranate flanked by cornucopias of coins and tropical fruit at the top, recalling the colonial Viceroyalty of New Granada and its wealth; a Phrygian cap for liberty in the centre; and two ships below, representing the Isthmus of Panama (once part of Colombia) and, today, the country's coastlines on both the Atlantic and Pacific. An Andean condor perches above the shield holding an olive crown, beneath the motto \"Libertad y Orden\" — Liberty and Order.",
+            "description": "This cover shows the coat of arms above REPÚBLICA DE COLOMBIA, with PASAPORTE, PASSPORT and PASSEPORT below. The words COMUNIDAD ANDINA do not appear on this cover. The arms show a condor above a shield, with a ribbon beneath the shield.",
             "sources": [
               {
                 "title": "Andean passport — Wikipedia",
@@ -10088,11 +10100,11 @@
           "sha256": "3b40a2cd05ca6413f4c0dcd063c80cc844b461a2000922e0980690fe97d6f030",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "Cuba's passport bears the national coat of arms, adopted 24 April 1906: a golden key set across a blue sea between two coastal cliffs, representing Cuba's position between Florida and the Yucatán Peninsula as \"the key to the Gulf of Mexico\". The shield sits before a bundle of rods crossed with red rope, symbolising the union of all Cubans, crowned by a red Phrygian cap bearing a white star — the same liberty symbol used across Latin American independence movements — and flanked by an oak branch and a royal palm, the characteristic Cuban tree read as an emblem of the Cuban people's upright, unbending character.",
+            "description": "This cover reads REPUBLICA DE CUBA above the coat of arms and PASAPORTE below. Cuba's official tourism portal describes the arms as a shield with a gold key, a royal palm inside the landscape of the shield, a bundle of rods behind it, and a Phrygian cap with a star above. The same portal places an oak branch on the right of the shield and a laurel branch on the left. On this cover the branches frame the outside of the shield, and the palm stands inside it.",
             "sources": [
               {
-                "title": "Coat of arms of Cuba — Wikipedia",
-                "url": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Cuba"
+                "title": "Sociedad Cubana — Cuba Travel",
+                "url": "https://www.cuba.travel/sobre-cuba/sociedad-de-cuba"
               }
             ]
           }
@@ -10259,11 +10271,11 @@
           "sha256": "a97975df433c688a9df821bc5112b980d7ae9cc2dd55c3d7b411847cc24db373",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "Cape Verde's passport bears the national emblem, adopted in 1992 alongside the current flag: a blue triangle within a circle of ten five-pointed stars — one for each of the country's main islands — flanked by a torch for liberty, a plumb line for moral uprightness and justice, and broken chain links for emancipation.",
+            "description": "This cover reads CABO VERDE and PASSAPORTE above the emblem. The Government of Cabo Verde describes the arms as including a plumb line, a triangle, a torch, the sea, palm branches and stars for the ten islands. On this cover the torch is inside the triangle, the plumb line is above the triangle, palm branches flank the lower sides, and a broken chain is at the bottom.",
             "sources": [
               {
-                "title": "National emblem of Cape Verde — Wikipedia",
-                "url": "https://en.wikipedia.org/wiki/National_emblem_of_Cape_Verde"
+                "title": "Armas da República — Governo de Cabo Verde",
+                "url": "https://www.governo.cv/o-arquipelago/simbolos/armas-da-republica/"
               }
             ]
           }
@@ -11519,7 +11531,7 @@
           "sha256": "d1429d88f3e3dfe2da62f59fecbb50bb8350a1dbfe713759cd92e90b651061d4",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "Dominica's passport bears the national coat of arms, adopted 21 July 1961: two Sisserou parrots — Dominica's endangered national bird, found nowhere else on Earth — supporting a shield divided into a cross, referencing the island's own name (sighted and named for a Sunday landing). The quarters show the island's black volcanic soil bearing a coconut tree and a banana stem heavy with fruit, reflecting the agriculture-based economy, beneath the Creole motto \"Après Bondie C'est La Ter\" — \"After God, the Earth\".",
+            "description": "This cover reads Caribbean Community above the coat of arms, and COMMONWEALTH OF DOMINICA and PASSPORT below. Two parrots stand beside the shield. The motto APRES BONDIE C'EST LA TER is on the ribbon below the shield and the parrots.",
             "sources": [
               {
                 "title": "Coat of arms of Dominica — Wikipedia",
@@ -11668,7 +11680,7 @@
           "sha256": "a71add7b6a5f589022279f01f947f4c7d6a54895e4273f9930d196f4569106ef",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "The Dominican Republic's passport bears the national coat of arms, adopted 6 November 1844: a Bible opened to John 8:31–32 (\"the truth shall make you free\"), topped with a small gold cross, symbolising faith, truth and freedom, at the centre of a shield in the flag's own blue, red and white. Laurel and palm branches frame the shield for immortality and liberty, bound by a ribbon reading the national motto \"Dios, Patria, Libertad\" — \"God, Homeland, Liberty\".",
+            "description": "This cover reads PASAPORTE and PASSPORT above the coat of arms, and REPÚBLICA DOMINICANA below. The upper ribbon reads DIOS PATRIA LIBERTAD. The lower ribbon reads REPUBLICA DOMINICANA. The shield shows an open book and a cross, with branches on either side.",
             "sources": [
               {
                 "title": "Coat of arms of the Dominican Republic — Wikipedia",
@@ -11911,7 +11923,7 @@
           "sha256": "ef78ae98d767125ca2ab0582d0fe091f9ec77532944d7312d2a8ba02c46c0c11",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "Algeria's passport bears the national emblem: a star and crescent for Islam, echoing the national flag, above the Hand of Fatima — a traditional North African protective symbol associated with the five pillars of Islam — grasping an olive branch for peace, set before the Atlas Mountains with a rising sun for a new era. An electoral urn crowned with corn cobs and oak leaves represents democracy and agriculture on one side; an olive branch, palm and industrial rooftops, chimneys and oil derricks represent Algeria's agricultural and industrial development on the other.",
+            "description": "This cover reads the country name in Arabic, French and English above the national emblem. On the emblem shown here, the Hand is in the centre, a rising sun is above the Hand, and the crescent and star are below it.",
             "sources": [
               {
                 "title": "Emblem of Algeria — Wikipedia",
@@ -12192,7 +12204,7 @@
           "sha256": "dd9740b91d7b81201dffc1c9e47056aea63c17c6b3963f9e8f6f734162142847",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "As a full Andean Community member, Ecuador issues the bloc's shared bordeaux passport: \"COMUNIDAD ANDINA\" in gold above the national seal and the country's own name below. Ecuador's coat of arms itself carries a distinctly Andean design — a condor with wings spread above a sun bearing the zodiac signs of March through June (the months of the 1845 revolution), rising behind Mount Chimborazo, with a steamship in the foreground whose mast is topped by a caduceus, representing trade and navigation.",
+            "description": "This cover reads COMUNIDAD ANDINA above REPUBLICA DEL ECUADOR. The coat of arms is below the country name, and PASAPORTE, PASSPORT and PASSEPORT are below the arms. The arms show a condor above a landscape with a sun, a mountain and a ship.",
             "sources": [
               {
                 "title": "Andean passport — Wikipedia",
@@ -14064,7 +14076,7 @@
           "sha256": "976c8242308f2ece4abbb756a1f89c403f69bb41409664d37e82283f1e652a36",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "Fiji's passport bears the national coat of arms: a shield quartered by a red St George's Cross, topped with a golden lion holding a cocoa pod — both inherited from the arms of the United Kingdom, Fiji's former colonial ruler. Each quarter shows a crop central to the islands' economy — sugar cane, a coconut palm, bananas — and a white dove carrying an olive branch, a peace symbol already used on Fiji's flag under 19th-century King Cakobau. Two Fijian warriors flank the shield beneath the motto \"Rerevaka na Kalou ka Doka na Tui\" — \"Fear God and Honour the King\" (traditionally rendered \"Queen\" in the colonial-era arms).",
+            "description": "This cover reads REPUBLIC OF FIJI above the coat of arms and PASSPORT below. A lion holding a cocoa pod sits above a shield quartered by a cross. Two figures stand beside the shield. The motto Rerevaka na Kalou ka doka na Tui is on the ribbon below them.",
             "sources": [
               {
                 "title": "Coat of arms of Fiji — Wikipedia",
@@ -15314,11 +15326,11 @@
           "sha256": "7f794a1560acb406f3904f5c2b5e138fe6fea3d0a3357f8973fc48def88216fd",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "Grenada's CARICOM-format passport bears the national coat of arms: a shield divided by a gold cross, with Christopher Columbus's flagship the Santa María at the centre, since Columbus sighted Grenada on his third voyage in 1498. A British lion appears in two quarters and a crescent moon sprouting a lily — a mark of the island's historic dedication to the Virgin Mary — in the other two, surrounded by seven red roses for Grenada's six parishes plus the Southern Grenadines. An armadillo before a corn stalk and a Grenada dove before a banana plant — the dove found only on Grenada — support the shield on either side.",
+            "description": "This cover reads CARIBBEAN COMMUNITY above GRENADA, with the coat of arms below the name and PASSPORT at the foot. The arms are drawn in gold. The Government of Grenada describes a shield divided by a gold cross, with the Santa Maria at the centre, a lion in the first quarter and again in the fourth, and a Madonna lily resting between the horns of a crescent in the other two. The crest is seven roses, which the Government says represent the seven parishes, set between sprays of bougainvillea. An armadillo supports the shield on the left and the Grenada Dove on the right. The motto is split across three ribbons: EVER CONSCIOUS on the left, OF GOD WE ASPIRE, BUILD AND ADVANCE below, and AS ONE PEOPLE on the right.",
             "sources": [
               {
-                "title": "Coat of arms of Grenada — Wikipedia",
-                "url": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Grenada"
+                "title": "National Symbols — Government of Grenada",
+                "url": "https://www.gov.gd/national-symbols"
               }
             ]
           }
@@ -16007,7 +16019,7 @@
           "sha256": "4cb6b4255d82444a1d0e310fdd8a746ba34d8fa75b738782c74931db30be12e3",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "As an ECOWAS member, Ghana's passport carries the bloc's English and French headings — \"Economic Community of West African States (ECOWAS)\" and \"Communauté économique des États de l'Afrique de l'Ouest (CEDEAO)\" — above \"Republic of Ghana\" and the national coat of arms. That shield is quartered by a green St George's Cross bearing a gold lion (marking Ghana's continued Commonwealth ties), crested by a black star — the lodestar of African freedom — and supported by two eagles, each wearing a black star on a red-gold-green ribbon, standing watch over charges representing local government, national government, and the country's agricultural and mineral wealth.",
+            "description": "This cover reads ECONOMIC COMMUNITY OF WEST AFRICAN STATES (ECOWAS) and the French CEDEAO heading, then REPUBLIC OF GHANA. The device below the country name is the ECOWAS emblem, not Ghana's coat of arms. PASSPORT and PASSEPORT are at the foot.",
             "sources": [
               {
                 "title": "Coat of arms of Ghana — Wikipedia",
@@ -16254,7 +16266,7 @@
           "sha256": "4b762da1158323fcefee1680851fc92512c6ee9eeee93509330cb3f7d2a5b468",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "The Gambia's biometric passport carries the ECOWAS emblem — a stylised drum and circle motif representing West African cultural heritage and regional unity — rather than the country's own coat of arms, which the earlier machine-readable passport had shown instead. The switch reflects The Gambia's membership of the Economic Community of West African States and its adoption of the bloc's shared passport symbol.",
+            "description": "This cover reads ECONOMIC COMMUNITY OF WEST AFRICAN STATES (ECOWAS) above REPUBLIC OF GAMBIA. The device below the country name is The Gambia's coat of arms, with the motto PROGRESS PEACE PROSPERITY. The French CEDEAO heading and PASSPORT PASSEPORT are below the arms. The cover does not show the ECOWAS emblem as its central device.",
             "sources": [
               {
                 "title": "ECOWAS passport — Wikipedia",
@@ -16403,7 +16415,7 @@
           "sha256": "a948563e296aa314b9eaaabe7749ea330346d8ca1adbc1d6bc45de3b8986f89b",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "Guinea's passport bears the national coat of arms adopted in 1993: a white dove holding a golden olive branch, the classic symbols of peace, over a ribbon reading \"Travail, Justice, Solidarité\" — \"Work, Justice, Solidarity\". This peaceable design replaced an earlier arms bearing a rifle and sword, introduced after the death of Guinea's first president in 1984, which had itself replaced the country's original 1958 arms showing a yellow elephant.",
+            "description": "This cover reads COMMUNAUTÉ ÉCONOMIQUE DES ÉTATS DE L'AFRIQUE DE L'OUEST (CEDEAO / ECOWAS) above REPUBLIQUE DE GUINEE. The device below the country name is the ECOWAS emblem, not Guinea's coat of arms. PASSEPORT is at the foot.",
             "sources": [
               {
                 "title": "Coat of arms of Guinea — Wikipedia",
@@ -17309,7 +17321,7 @@
           "sha256": "14a182779830c04a083729a3f26d5be8bbd3da5e5f4d4e10c404a7803dd332e3",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "Guinea-Bissau's passport bears the national emblem, adopted shortly after independence from Portugal in 1973: a black star — the Black Star of Africa, a Pan-African symbol of unity and freedom — above a seashell marking the country's position on West Africa's Atlantic coast, flanked by olive branches for peace. The motto below, on a red banner, reads \"Unidade, Luta, Progresso\" — \"Unity, Struggle, Progress\".",
+            "description": "This cover reads the country name in Portuguese, French and English. The device below is the ECOWAS emblem, not Guinea-Bissau's national emblem. PASSAPORTE, PASSEPORT and PASSPORT are at the foot.",
             "sources": [
               {
                 "title": "Emblem of Guinea-Bissau — Wikipedia",
@@ -17714,11 +17726,11 @@
           "sha256": "dc0cb19b5ae3dbc4f89235eed936ff7cbea38e53be535ef29ce7a51cad227289",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "The Hong Kong SAR passport bears the bauhinia flower — the region's floral emblem, chosen by the Basic Law Drafting Committee to represent Hong Kong's local spirit — embossed in gold. On Hong Kong's own flag and emblem the flower's five petals each carry a red star echoing China's flag, expressing that Hong Kong is an inalienable part of China that retains its own identity under \"one country, two systems.\"",
+            "description": "This dark-blue cover reads 中華人民共和國 and 香港特別行政區, then HONG KONG SPECIAL ADMINISTRATIVE REGION PEOPLE'S REPUBLIC OF CHINA. The device below is the national emblem of the People's Republic of China, not the bauhinia. 護照 and PASSPORT are below the emblem. The Immigration Department describes the electronic passport as having a dark blue cover.",
             "sources": [
               {
-                "title": "Emblem of Hong Kong — Wikipedia",
-                "url": "https://en.wikipedia.org/wiki/Emblem_of_Hong_Kong"
+                "title": "Physical Features and Design of Electronic Passport — Immigration Department",
+                "url": "https://www.immd.gov.hk/eng/residents/immigration/traveldoc/hksarpassport/characteristics.html"
               }
             ]
           }
@@ -18206,11 +18218,11 @@
           "sha256": "060f5991bbd964377abbfaa036d806315191394f666ba808d21c7eeb80dcad39",
           "fetched": "2026-08-12",
           "meaning": {
-            "description": "Croatia's burgundy EU passport bears the national coat of arms: the šahovnica, a 5×5 red-and-white checkerboard shield that has marked Croatian rulers since at least the 10th century, officially adopted at the 1527 election of a Habsburg king in Cetin. Above it sits a crown formed from five smaller shields representing Croatia's own historic regions — Croatia proper, Dubrovnik, Dalmatia, Istria and Slavonia — asserting the unity of lands with distinct histories under one coat of arms.",
+            "description": "This cover is dark blue. It reads EUROPSKA UNIJA and REPUBLIKA HRVATSKA above the chequered shield and its crown, with PUTOVNICA below. The Ministry of the Interior's illustration of the passport cover shows the same dark cover.",
             "sources": [
               {
-                "title": "Coat of arms of Croatia — Wikipedia",
-                "url": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Croatia"
+                "title": "Izgled putovnice — Ministarstvo unutarnjih poslova",
+                "url": "https://mup.gov.hr/gradjani-281562/moji-dokumenti-281563/putovnica-330/izgled-putovnice/376"
               }
             ]
           }
