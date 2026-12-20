@@ -1089,7 +1089,7 @@ export const NATIONAL_FLAGS: Readonly<Record<string, readonly NationalFlag[]>> =
     { id: "ie-president", category: "standard", name: "Standard of the President of Ireland", from: 1945, to: 9999, path: "national-flags/ie/ireland-president.svg", design: "A blue field bearing the gold harp.", source: "https://en.wikipedia.org/wiki/List_of_flags_of_Ireland" },
     { id: "ie-st-patrick", category: "civilstate", name: "Saint Patrick's Saltire", from: 1783, to: 9999, path: "national-flags/ie/ireland-st-patrick.svg", design: "A red saltire on white, used for Ireland in the Union Flag and still flown in some official contexts.", source: "https://en.wikipedia.org/wiki/List_of_flags_of_Ireland" },
     { id: "ie-arms", category: "coatofarms", name: "Coat of arms of Ireland", from: 1922, to: 9999, path: "national-flags/ie/ireland-arms.svg", design: "A gold harp with silver strings on a blue field.", source: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Ireland" },
-    { id: "ie-passport", category: "passport", name: "Passport of Ireland", path: "national-flags/ie/ie-passport.webp", design: "The cover of the Ireland passport.", source: "https://gicg.net/passport/ie/" },
+    { id: "ie-passport", category: "passport", name: "Passport of Ireland", path: "national-flags/ie/ie-passport.webp", design: "A burgundy cover with a gold harp, reading ÉIRE / IRELAND and Pas / Passport.", source: "https://gicg.net/passport/ie/" },
     { id: "ie-football-crest", category: "footballcrest", name: "Crest of the Ireland national football team", path: "national-flags/ie/ie-football-crest.svg", design: "The crest of the Ireland national football team — a green circle bearing a stylised white shamrock, ringed by “IRELAND FOOTBALL” in white on green, with an orange arc below.", source: "https://en.wikipedia.org/wiki/Republic_of_Ireland_national_football_team" },
     { id: "ie-olympic-committee", category: "olympiccommittee", name: "Logo of the Olympic Federation of Ireland", path: "national-flags/ie/ie-olympic-committee.svg", stats: [{ label: "NOC founded", value: "April/May 1920" }, { label: "Summer Games participated", value: "23" }, { label: "Winter Games participated", value: "9" }, { label: "Summer Olympic medals (G–S–B)", value: "15–10–17 (42 total)" }, { label: "Winter Olympic medals (G–S–B)", value: "0–0–0 (none)" }, { label: "Athletes at Paris 2024 (Summer)", value: "134" }, { label: "Athletes at Milano Cortina 2026 (Winter)", value: "4" }], design: "The Olympic Federation of Ireland's mark: a green shield bearing a shamrock, beside the words “OLYMPIC FEDERATION OF IRELAND,” above the Olympic rings.", source: "https://en.wikipedia.org/wiki/Olympic_Federation_of_Ireland" },
   ],
@@ -1214,7 +1214,7 @@ export const NATIONAL_FLAGS: Readonly<Record<string, readonly NationalFlag[]>> =
     { id: "jo-army", category: "military", name: "Flag of the Royal Jordanian Army", from: 1949, to: 9999, path: "national-flags/jo/jo-army.svg", design: "The flag of the Royal Jordanian Army.", source: "https://en.wikipedia.org/wiki/Royal_Jordanian_Army" },
     { id: "jo-airforce", category: "military", name: "Ensign of the Royal Jordanian Air Force", from: 1955, to: 9999, path: "national-flags/jo/jo-af.svg", design: "The ensign of the Royal Jordanian Air Force.", source: "https://en.wikipedia.org/wiki/Royal_Jordanian_Air_Force" },
     { id: "jo-navy", category: "maritime", name: "Naval ensign of Jordan", from: 1970, to: 9999, path: "national-flags/jo/jo-navy.svg", design: "The naval ensign of Jordan.", source: "https://en.wikipedia.org/wiki/Flag_of_Jordan" },
-    { id: "jo-arms", category: "coatofarms", name: "Coat of arms of Jordan", from: 1934, to: 9999, path: "national-flags/jo/jo-arms.svg", design: "The royal arms — a golden eagle on a globe before the Hashemite crown and mantle.", source: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Jordan" },
+    { id: "jo-arms", category: "coatofarms", name: "Coat of arms of Jordan", from: 1934, to: 9999, path: "national-flags/jo/jo-arms.svg", design: "The royal arms — a dark eagle on a globe before the Hashemite crown and mantle, with two Great Arab Revolt banners.", source: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Jordan" },
     { id: "jo-passport", category: "passport", name: "Passport of Jordan", path: "national-flags/jo/jo-passport.webp", design: "The cover of the Jordan passport.", source: "https://gicg.net/passport/jo/" },
     { id: "jo-football-crest", category: "footballcrest", name: "Crest of the Jordan national football team", path: "national-flags/jo/jo-football-crest.svg", design: "The crest of the Jordan national football team — a shield in the Pan-Arab black, white and green of the national flag with a red field, bearing a white seven-pointed star, lettered “Jordan”.", source: "https://en.wikipedia.org/wiki/Jordan_national_football_team" },
     { id: "jo-olympic-committee", category: "olympiccommittee", name: "Logo of the Jordan Olympic Committee", path: "national-flags/jo/jo-olympic-committee.png", stats: [{ label: "NOC founded", value: "1957" }, { label: "Summer Games participated", value: "12" }, { label: "Winter Games participated", value: "0" }, { label: "Summer Olympic medals (G–S–B)", value: "1–2–1 (4 total)" }, { label: "Winter Olympic medals (G–S–B)", value: "N/A — never competed" }, { label: "Athletes at Paris 2024 (Summer)", value: "12" }, { label: "Athletes at Milano Cortina 2026 (Winter)", value: "0 — did not compete" }], design: "The Jordan Olympic Committee's mark: a black, red, green and white eagle-and-star emblem, above the Olympic rings and the word “JORDAN.”", source: "https://en.wikipedia.org/wiki/Jordan_Olympic_Committee" },
@@ -1386,7 +1386,7 @@ export const NATIONAL_FLAGS: Readonly<Record<string, readonly NationalFlag[]>> =
     { id: "li-official-national", category: "official", name: "Flag of Liechtenstein", from: 1937, to: 9999, primary: true, path: "flags/li.svg", design: "The national flag, in the form adopted in 1937.", source: "https://en.wikipedia.org/wiki/Flag_of_Liechtenstein" },
     { id: "li-1921", category: "historical", name: "Flag of Liechtenstein (1921–1937)", from: 1921, to: 1937, path: "national-flags/li/liechtenstein-1921.svg", design: "The plain blue-over-red horizontal bicolour, without the gold crown. The crown was added in 1937 after the 1936 Berlin Olympics revealed Liechtenstein's flag was identical to Haiti's.", source: "https://en.wikipedia.org/wiki/Flag_of_Liechtenstein" },
     { id: "li-arms", category: "coatofarms", name: "Coat of arms of Liechtenstein", from: 1957, to: 9999, path: "national-flags/li/li-arms.svg", design: "A quartered princely shield beneath a princely hat, on an ermine mantle.", source: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Liechtenstein" },
-    { id: "li-passport", category: "passport", name: "Passport of Liechtenstein", path: "national-flags/li/li-passport.webp", design: "The cover of the Liechtenstein passport.", source: "https://gicg.net/passport/li/" },
+    { id: "li-passport", category: "passport", name: "Passport of Liechtenstein", path: "national-flags/li/li-passport.webp", design: "A blue cover with the large national coat of arms in gold: a quartered shield, princely crown and mantle.", source: "https://gicg.net/passport/li/" },
     { id: "li-football-crest", category: "footballcrest", name: "Crest of the Liechtenstein national football team", path: "national-flags/li/li-football-crest.svg", design: "A shield shaped like three mountain peaks, reading \"LIECHTENSTEIN\" over a red-and-blue football.", source: "https://en.wikipedia.org/wiki/Liechtenstein_Football_Association" },
     { id: "li-olympic-committee", category: "olympiccommittee", name: "Logo of the Liechtenstein Olympic Committee", path: "national-flags/li/li-olympic-committee.png", stats: [{ label: "NOC founded", value: "1935" }, { label: "Summer Games participated", value: "19" }, { label: "Winter Games participated", value: "21" }, { label: "Summer Olympic medals (G–S–B)", value: "0–0–0 (none)" }, { label: "Winter Olympic medals (G–S–B)", value: "2–2–6 (10 total)" }, { label: "Athletes at Paris 2024 (Summer)", value: "1" }, { label: "Athletes at Milano Cortina 2026 (Winter)", value: "7" }], design: "The Liechtenstein Olympic Committee's mark: a gold princely crown, above the word “Liechtenstein” and the Olympic rings.", source: "https://en.wikipedia.org/wiki/Liechtenstein_Olympic_Committee" },
   ],
@@ -1438,7 +1438,7 @@ export const NATIONAL_FLAGS: Readonly<Record<string, readonly NationalFlag[]>> =
     { id: "lu-civil-ensign", category: "maritime", name: "Civil Ensign of Luxembourg", from: 1972, to: 9999, path: "national-flags/lu/luxembourg-civil-ensign.svg", design: "The red lion of Luxembourg on a white field barry of blue — flown by shipping instead of the tricolour, which is near-identical to the Dutch flag.", source: "https://en.wikipedia.org/wiki/List_of_Luxembourgish_flags" },
     { id: "lu-grand-duke", category: "standard", name: "Standard of the Grand Duke of Luxembourg", from: 2001, to: 9999, path: "national-flags/lu/luxembourg-grand-duke.svg", design: "The arms of the Grand Duke.", source: "https://en.wikipedia.org/wiki/List_of_Luxembourgish_flags" },
     { id: "lu-arms", category: "coatofarms", name: "Coat of arms of Luxembourg", from: 1839, to: 9999, path: "national-flags/lu/luxembourg-arms.svg", design: "A red lion with a forked tail, crowned, on a field barry of ten silver and blue.", source: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Luxembourg" },
-    { id: "lu-passport", category: "passport", name: "Passport of Luxembourg", path: "national-flags/lu/lu-passport.webp", design: "The cover of the Luxembourg passport.", source: "https://gicg.net/passport/lu/" },
+    { id: "lu-passport", category: "passport", name: "Passport of Luxembourg", path: "national-flags/lu/lu-passport.webp", design: "A burgundy cover with a large crowned lion and a small crowned shield, both in gold.", source: "https://gicg.net/passport/lu/" },
     { id: "lu-football-crest", category: "footballcrest", name: "Crest of the Luxembourg national football team", path: "national-flags/lu/lu-football-crest.png", design: "A shield reading \"LËTZEBUERG\" with a red crowned lion rampant on Luxembourg's horizontal blue-and-white stripes.", source: "https://en.wikipedia.org/wiki/Luxembourg_national_football_team" },
     { id: "lu-olympic-committee", category: "olympiccommittee", name: "Logo of the Luxembourg Olympic and Sporting Committee", path: "national-flags/lu/lu-olympic-committee.svg", stats: [{ label: "NOC founded", value: "1912" }, { label: "Summer Games participated", value: "25" }, { label: "Winter Games participated", value: "11" }, { label: "Summer Olympic medals (G–S–B)", value: "1–1–0 (2 total)" }, { label: "Winter Olympic medals (G–S–B)", value: "0–2–0 (2 total)" }, { label: "Athletes at Paris 2024 (Summer)", value: "13" }, { label: "Athletes at Milano Cortina 2026 (Winter)", value: "2" }], design: "The Luxembourg Olympic and Sporting Committee's mark: a red lion — echoing the lion of Luxembourg's coat of arms — beside the words “Comité Olympique et Sportif Luxembourgeois,” above the Olympic rings.", source: "https://en.wikipedia.org/wiki/Luxembourg_Olympic_and_Sporting_Committee" },
   ],
@@ -1452,7 +1452,7 @@ export const NATIONAL_FLAGS: Readonly<Record<string, readonly NationalFlag[]>> =
     { id: "lv-president", category: "standard", name: "Flag of the President of Latvia", from: 1995, to: 9999, path: "national-flags/lv/latvia-president.svg", design: "The presidential flag, restored in 1995 in its 1923 form.", source: "https://en.wikipedia.org/wiki/List_of_flags_of_Latvia" },
     { id: "lv-pm", category: "standard", name: "Standard of the Prime Minister of Latvia", from: 1995, to: 9999, path: "national-flags/lv/latvia-pm.svg", design: "The prime minister's standard.", source: "https://en.wikipedia.org/wiki/List_of_flags_of_Latvia" },
     { id: "lv-arms", category: "coatofarms", name: "Coat of arms of Latvia", from: 1921, to: 9999, path: "national-flags/lv/latvia-arms.svg", design: "A shield with a rising sun above a red lion and a silver griffin, beneath three golden stars, between oak branches.", source: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Latvia" },
-    { id: "lv-passport", category: "passport", name: "Passport of Latvia", path: "national-flags/lv/lv-passport.webp", design: "The cover of the Latvia passport.", source: "https://gicg.net/passport/lv/" },
+    { id: "lv-passport", category: "passport", name: "Passport of Latvia", path: "national-flags/lv/lv-passport.webp", design: "A burgundy cover with the greater coat of arms in gold, three stars above the shield.", source: "https://gicg.net/passport/lv/" },
     { id: "lv-football-crest", category: "footballcrest", name: "Crest of the Latvia national football team", path: "national-flags/lv/lv-football-crest.png", design: "A red shield-shaped badge reading \"LATVIJA\" above a band of small traditional ornamental symbols, with a football rendered in white and red at its centre.", source: "https://en.wikipedia.org/wiki/Latvia_national_football_team" },
     { id: "lv-olympic-committee", category: "olympiccommittee", name: "Logo of the Latvian Olympic Committee", path: "national-flags/lv/lv-olympic-committee.svg", stats: [{ label: "NOC founded", value: "1922" }, { label: "Summer Games participated", value: "13" }, { label: "Winter Games participated", value: "13" }, { label: "Summer Olympic medals (G–S–B)", value: "4–11–6 (21 total)" }, { label: "Winter Olympic medals (G–S–B)", value: "1–4–7 (12 total)" }, { label: "Athletes at Paris 2024 (Summer)", value: "29" }, { label: "Athletes at Milano Cortina 2026 (Winter)", value: "67" }], design: "The Latvian Olympic Committee's mark: an interlocking geometric pattern in Latvian red, above the Olympic rings and the words “LATVIJAS OLIMPISKĀ KOMITEJA.”", source: "https://en.wikipedia.org/wiki/Latvian_Olympic_Committee" },
   ],
@@ -2058,7 +2058,7 @@ export const NATIONAL_FLAGS: Readonly<Record<string, readonly NationalFlag[]>> =
     { id: "sb-official-national", category: "official", name: "Flag of the Solomon Islands", from: 1977, to: 9999, primary: true, path: "flags/sb.svg", design: "The national flag, adopted in 1977, the year before independence.", source: "https://en.wikipedia.org/wiki/Flag_of_the_Solomon_Islands" },
     { id: "sb-uk", category: "historical", name: "Flag of the United Kingdom", from: 1893, to: 1978, sovereign: "the United Kingdom", path: "national-flags/sb/sb-uk.svg", design: "The Union Flag, flown while the islands were the British Solomon Islands Protectorate.", source: "https://en.wikipedia.org/wiki/British_Solomon_Islands" },
     { id: "sb-arms", category: "coatofarms", name: "Coat of arms of Solomon Islands", from: 1978, to: 9999, path: "national-flags/sb/sb-arms.svg", design: "A quartered shield of a frigate bird, a sea eagle, a turtle and weapons, held by a crocodile and a shark.", source: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Solomon_Islands" },
-    { id: "sb-passport", category: "passport", name: "Passport of the Solomon Islands", path: "national-flags/sb/sb-passport.webp", design: "The cover of the the Solomon Islands passport.", source: "https://gicg.net/passport/sb/" },
+    { id: "sb-passport", category: "passport", name: "Passport of the Solomon Islands", path: "national-flags/sb/sb-passport.webp", design: "The cover of the Solomon Islands passport.", source: "https://gicg.net/passport/sb/" },
     { id: "sb-football-crest", category: "footballcrest", name: "Crest of the Solomon Islands national football team", path: "national-flags/sb/sb-football-crest.svg", design: "A stylised black \"S\"-shaped ribbon in blue, yellow and green stripes wrapped around a football, with five white stars and \"Solomon Islands Football Federation, Founded 1979\" text.", source: "https://en.wikipedia.org/wiki/Solomon_Islands_Football_Federation" },
     { id: "sb-olympic-committee", category: "olympiccommittee", name: "Logo of the National Olympic Committee of Solomon Islands", path: "national-flags/sb/sb-olympic-committee.png", stats: [{ label: "NOC founded", value: "1983" }, { label: "Summer Games participated", value: "11" }, { label: "Winter Games participated", value: "0" }, { label: "Summer Olympic medals (G–S–B)", value: "0–0–0 (none)" }, { label: "Winter Olympic medals (G–S–B)", value: "N/A — never competed" }, { label: "Athletes at Paris 2024 (Summer)", value: "2" }, { label: "Athletes at Milano Cortina 2026 (Winter)", value: "0 — did not compete" }], design: "The National Olympic Committee of Solomon Islands' mark: a circular badge showing the Solomon Islands' national flag, ringed by the words “National Olympic Committee of Solomon Islands,” above the Olympic rings.", source: "https://en.wikipedia.org/wiki/National_Olympic_Committee_of_Solomon_Islands" },
   ],
@@ -2337,7 +2337,7 @@ export const NATIONAL_FLAGS: Readonly<Record<string, readonly NationalFlag[]>> =
     { id: "tt-civil-ensign", category: "maritime", name: "Civil Ensign of Trinidad and Tobago", from: 1962, to: 9999, path: "national-flags/tt/trinidad-civil-ensign.svg", design: "A red ensign with the national flag in the canton.", source: "https://en.wikipedia.org/wiki/List_of_Trinidadian_and_Tobagonian_flags" },
     { id: "tt-naval-ensign", category: "maritime", name: "Naval Ensign of Trinidad and Tobago", from: 1962, to: 9999, path: "national-flags/tt/trinidad-naval-ensign.svg", design: "A white ensign with the national flag in the canton.", source: "https://en.wikipedia.org/wiki/List_of_Trinidadian_and_Tobagonian_flags" },
     { id: "tt-president", category: "standard", name: "Flag of the President of Trinidad and Tobago", from: 1976, to: 9999, path: "national-flags/tt/trinidad-president.svg", design: "The presidential flag.", source: "https://en.wikipedia.org/wiki/List_of_Trinidadian_and_Tobagonian_flags" },
-    { id: "tt-arms", category: "coatofarms", name: "Coat of arms of Trinidad and Tobago", from: 1962, to: 9999, path: "national-flags/tt/trinidad-arms.svg", design: "Two hummingbirds on a shield with three ships, held by a scarlet ibis and a cocrico, crested with a palm tree over a ship's wheel, on three islands.", source: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Trinidad_and_Tobago" },
+    { id: "tt-arms", category: "coatofarms", name: "Coat of arms of Trinidad and Tobago", from: 1962, to: 9999, path: "national-flags/tt/trinidad-arms.svg", design: "Two hummingbirds above a steelpan on the shield, held by a scarlet ibis and a cocrico, crested with a palm over a ship's wheel.", source: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Trinidad_and_Tobago" },
     { id: "tt-passport", category: "passport", name: "Passport of Trinidad and Tobago", path: "national-flags/tt/tt-passport.webp", design: "The cover of the Trinidad and Tobago passport.", source: "https://gicg.net/passport/tt/" },
     { id: "tt-football-crest", category: "footballcrest", name: "Crest of the Trinidad and Tobago national football team", path: "national-flags/tt/tt-football-crest.svg", design: "The crest of the Trinidad and Tobago Football Association — a red-white-and-black shield lettered “TTFA” and “Trinidad & Tobago Football Association”, with a football above a white silhouette map of the two islands.", source: "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_Football_Association" },
     { id: "tt-olympic-committee", category: "olympiccommittee", name: "Logo of the Trinidad and Tobago Olympic Committee", path: "national-flags/tt/tt-olympic-committee.png", stats: [{ label: "NOC founded", value: "1946" }, { label: "Summer Games participated", value: "19" }, { label: "Winter Games participated", value: "5" }, { label: "Summer Olympic medals (G–S–B)", value: "3–5–11 (19 total)" }, { label: "Winter Olympic medals (G–S–B)", value: "0–0–0 (none)" }, { label: "Athletes at Paris 2024 (Summer)", value: "18" }, { label: "Athletes at Milano Cortina 2026 (Winter)", value: "6" }], design: "The Trinidad and Tobago Olympic Committee's mark: a stylised bird-and-flame emblem in black and red, above the words “TRINIDAD AND TOBAGO” and the Olympic rings.", source: "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_Olympic_Committee" },
@@ -2588,7 +2588,7 @@ export const NATIONAL_FLAGS: Readonly<Record<string, readonly NationalFlag[]>> =
     { id: "za-sandf", category: "military", name: "Flag of the South African National Defence Force", from: 2003, to: 9999, path: "national-flags/za/south-africa-sandf.svg", design: "The Defence Force's emblem on a field bearing the colours of the national flag.", source: "https://en.wikipedia.org/wiki/List_of_South_African_flags" },
     { id: "za-sandf-1994", category: "military", name: "Ensign of the South African National Defence Force (1994–2003)", from: 1994, to: 2003, path: "national-flags/za/south-africa-sandf-1994.svg", design: "The first post-apartheid defence-force ensign, replaced in 2003.", source: "https://en.wikipedia.org/wiki/List_of_South_African_flags" },
     { id: "za-arms", category: "coatofarms", name: "Coat of arms of South Africa", path: "national-flags/za/south-africa-arms.svg", design: "Two facing figures from Khoisan rock art within a shield, above a spear and knobkierie, crowned by a secretary bird and a rising sun.", source: "https://en.wikipedia.org/wiki/Coat_of_arms_of_South_Africa" },
-    { id: "za-passport", category: "passport", name: "South African passport", path: "national-flags/za/south-africa-passport.webp", design: "A green cover bearing the South African coat of arms in gold, reading REPUBLIC OF SOUTH AFRICA / REPUBLIEK VAN SUID-AFRIKA and PASSPORT.", source: "https://gicg.net/passport/za/" },
+    { id: "za-passport", category: "passport", name: "South African passport", path: "national-flags/za/south-africa-passport.webp", design: "A green cover bearing the South African coat of arms in gold, reading REPUBLIC OF SOUTH AFRICA / REPUBLIQUE D'AFRIQUE DU SUD and PASSPORT / PASSEPORT.", source: "https://gicg.net/passport/za/" },
     { id: "za-football-crest", category: "footballcrest", name: "Crest of the South African Football Association (SAFA)", path: "national-flags/za/za-football-crest.svg", design: "The crest of the South African Football Association — a roundel split between a monochrome football and a gold, sun-rayed landscape, above the association's name.", source: "https://en.wikipedia.org/wiki/South_African_Football_Association" },
     { id: "za-olympic-committee", category: "olympiccommittee", name: "Logo of the South African Sports Confederation and Olympic Committee", path: "national-flags/za/za-olympic-committee.svg", stats: [{ label: "NOC founded", value: "1991" }, { label: "Summer Games participated", value: "21" }, { label: "Winter Games participated", value: "8" }, { label: "Summer Olympic medals (G–S–B)", value: "28–36–31 (95 total)" }, { label: "Winter Olympic medals (G–S–B)", value: "0–0–0 (none)" }, { label: "Athletes at Paris 2024 (Summer)", value: "142" }, { label: "Athletes at Milano Cortina 2026 (Winter)", value: "5" }], design: "The South African Sports Confederation and Olympic Committee's (SASCOC) mark: a shield bearing a gold king protea, South Africa's national flower, above the letters “SASCOC” and the Olympic rings.", source: "https://en.wikipedia.org/wiki/South_African_Sports_Confederation_and_Olympic_Committee" },
   ],
@@ -4656,9 +4656,9 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "cn-passport-seafarer": {
-    description: "Issued under the Measures for the Administration of Seafarer's Passports, in effect since 1 December 1989 (replacing 1976 interim rules), this travel document is granted by China's Maritime Safety Administration to Chinese seafarers serving on Chinese-flagged ships on international routes, or dispatched to serve on foreign-flagged vessels — a specialised credential separate from the ordinary Chinese passport, valid for five years.",
+    description: "This cover reads 海员证 and SEAFARER'S PASSPORT beneath the national emblem. The Measures for the Administration of Seafarers' Passports, in force from 1 May 2019 and amended in 2020, define the seafarer's passport as the document that shows a Chinese seafarer's identity when performing tasks abroad. Validity does not exceed five years, and the expiry date is no later than the holder's 65th birthday. Article 29 of the Measures repealed the 1989 Measures from 1 May 2019.",
     sources: [
-      { title: "The People's Republic of China Seafarer's Passport — Wikidata", url: "https://www.wikidata.org/wiki/Q10876041" },
+      { title: "中华人民共和国海员证管理办法 — Ministry of Transport", url: "https://xxgk.mot.gov.cn/gz/202112/t20211222_3632488.html" },
     ],
   },
   "cn-football-crest": {
@@ -5523,9 +5523,9 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "es-passport": {
-    description: "The burgundy EU cover bears Spain's coat of arms in gold: a shield quartering the arms of the medieval kingdoms that united to form Spain (Castile, León, Aragon and Navarre), a central point for Granada, and the House of Bourbon's own arms, topped by the royal crown and flanked by the Pillars of Hercules wound with a ribbon reading \"PLUS ULTRA\" — \"further beyond\", a motto that once marked the limit of the known world and, after Spain's transatlantic voyages, came to celebrate the reach of its overseas empire instead.",
+    description: "The burgundy cover bears Spain's coat of arms in gold: a quartered shield, the royal crown, and the Pillars of Hercules. The ribbon reads PLUS ULTRA. The Museo del Prado notes that the Pillars were associated with Non plus ultra, which Charles V later converted to Plus Ultra in reference to overseas possessions. Plus Ultra is that later motto. The older warning was Non plus ultra.",
     sources: [
-      { title: "Coat of arms of Spain — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Spain" },
+      { title: "Hercules separates Mounts Calpe and Abylla — Museo Nacional del Prado", url: "https://www.museodelprado.es/en/the-collection/art-work/hercules-separates-mounts-calpe-and-abylla/83309cad-d8cf-4e8f-88fa-722c649219e5" },
     ],
   },
   "es-football-crest": {
@@ -6669,9 +6669,9 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "ie-passport": {
-    description: "Ireland's passport bears the golden harp — the country's official emblem since the Irish Free State's separation from the United Kingdom in 1922, though the harp had already stood for Ireland in heraldry since at least the 13th century, and became a symbol of nationalism and resistance under British rule. The design used today is based on the historic Brian Boru harp and was drawn by English artist Percy Metcalfe for Irish coinage in the 1920s; it is always rendered gold-stringed on blue, a shade sometimes called \"St Patrick's blue\".",
+    description: "This cover prints the Irish harp in gold on burgundy. The Department of Enterprise, Trade and Employment describes the State coat of arms as a gold harp with silver strings on an azure field, adapted in flag form as the Presidential Standard. Gold foil on the passport is a cover rendering, not that blue field. The Department says the model for the current heraldic harp is the fourteenth-century harp in the Museum of Trinity College Dublin, popularly known as the Brian Boru harp, and that the harp was first recorded as the arms of Ireland in medieval times, including on the Wijnbergen roll of arms compiled about 1270.",
     sources: [
-      { title: "Coat of arms of Ireland — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Ireland" },
+      { title: "Protection and use of State emblems — Department of Enterprise, Trade and Employment", url: "https://enterprise.gov.ie/ga/a-ndeanaimid/nualaiocht-taighde-forbairt/intellectual-property/trade-marks/use-of-state-emblem/" },
     ],
   },
   "ie-football-crest": {
@@ -7190,15 +7190,17 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "jo-arms": {
-    description: "These are the royal arms of the Hashemite king. At the top the Hashemite crown rests on a red mantle standing for the royal throne, tipped by the point of a spear — the Hashemite banner. Below, a golden eagle — a symbol of power, fortitude and loftiness, and the eagle of Saladin — stands on a globe with its wings touching two Jordanian flags, for the spread of Islam and Arab civilisation. Around the shield are weapons (swords, spears, bows and arrows) and, at the foot, ears of wheat and a palm frond flanking the sash and star of the Order of Al-Hussein bin Ali.",
+    description: "These are the royal arms. The crown is tipped by a spearhead, which the Royal Hashemite Court identifies as the Hashemite banner. The Court says the two flags are the Great Arab Revolt banner: black over green over white, with a crimson chevron at the hoist. The eagle on this drawing is dark. The Court says the eagle's colour refers to the banner and turban of the Prophet Muhammad, and that the eagle stands on a blue globe with its wings touching the banners. A shield, weapons, wheat and a palm frond complete the arms. The Foreign Ministry's Arabic description gives the same banner order and the same spearhead.",
     sources: [
-      { title: "Coat of arms of Jordan — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Jordan" },
+      { title: "Coat of Arms — The Royal Hashemite Court", url: "https://www.rhc.jo/en/coat-of-arms" },
+      { title: "شعار المملكة الأردنية الهاشمية — Ministry of Foreign Affairs", url: "https://mfa.gov.jo/content/Coat-of-arms-of-Jordan" },
     ],
   },
   "jo-passport": {
-    description: "Jordan's passport bears the national coat of arms: a golden eagle with outstretched wings, coloured for the banner and turban of the Prophet Muhammad, standing atop a blue globe that represents the worldwide reach of Islamic civilisation. A bronze shield bearing a chrysanthemum motif sits before the globe, symbolising the defence of righteousness, flanked by golden swords, spears, bows and arrows; a spray of wheat on one side and a palm frond on the other complete the design, beneath a seven-pointed star for the seven verses of the Quran's opening chapter, al-Fatiha.",
+    description: "Jordan's passport cover shows the coat of arms in gold: the crown and mantle, the eagle, the globe and the shield. There is no seven-pointed star above the arms. The crown is tipped by a spearhead. The gold printing is the cover convention. On the full-colour arms the eagle is dark, and the Royal Hashemite Court identifies the two flags as the Great Arab Revolt banner.",
     sources: [
-      { title: "Coat of Arms — The Royal Hashemite Court", url: "https://rhc.jo/en/coat-of-arms" },
+      { title: "Coat of Arms — The Royal Hashemite Court", url: "https://www.rhc.jo/en/coat-of-arms" },
+      { title: "شعار المملكة الأردنية الهاشمية — Ministry of Foreign Affairs", url: "https://mfa.gov.jo/content/Coat-of-arms-of-Jordan" },
     ],
   },
   "jo-football-crest": {
@@ -7849,10 +7851,10 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "li-passport": {
-    description: "Liechtenstein's passport bears the arms of the princely House of Liechtenstein: a shield divided gold over red, topped with a golden crown. The crown is read as representing the bond between the Prince and the people of Liechtenstein — a fitting symbol for a country whose ruling family gave it its name, having purchased the historic lordships of Schellenberg (1699) and Vaduz (1712) that became the principality, without any prince setting foot in the territory himself until 1842.",
+    description: "Liechtenstein's passport cover shows the large national coat of arms in gold. A government brochure describes those arms as a quartered shield topped by a princely crown and framed by a fur mantle. The small national coat of arms is the simpler shield of gold over red under the princely crown. The cover is not that smaller shield.",
     sources: [
-      { title: "Coat of arms of Liechtenstein — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Liechtenstein" },
-      { title: "How the Principality of Liechtenstein came into being — Swiss National Museum", url: "https://blog.nationalmuseum.ch/en/2024/08/how-the-principality-of-liechtenstein-came-into-being/" },
+      { title: "The Principality of Liechtenstein – Encounter with a Small State — Government of Liechtenstein", url: "https://www.regierung.li/files/attachments/20251125-broschuere-begegnung-mit-einem-kleinstaat-639080401433496309.pdf" },
+      { title: "National coat of arms — Liechtenstein National Administration", url: "https://www.llv.li/en/national-administration/government-chancellery-unit/coat-of-arms-and-colors-of-liechtenstein/national-coat-of-arms" },
     ],
   },
   "lk-uk": {
@@ -7913,9 +7915,9 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "lr-passport": {
-    description: "Liberia's passport bears the national coat of arms, adopted 16 July 1847: a ship on the sea, recalling the vessels that carried freed and formerly enslaved African-Americans from the United States to found Liberia, above a plow and shovel for the dignity of labour and a rising sun for the nation's birth. A palm tree stands for prosperity and a white dove carrying a scroll for peace, beneath the motto \"The Love of Liberty Brought Us Here\" — a direct statement of the country's founding purpose.",
+    description: "This cover is headed ECONOMIC COMMUNITY OF WEST AFRICAN STATES (ECOWAS) and REPUBLIC OF LIBERIA. The device in the centre is the ECOWAS emblem. The national coat of arms is not on this cover.",
     sources: [
-      { title: "Coat of arms of Liberia — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Liberia" },
+      { title: "Passport of Liberia — GICG", url: "https://gicg.net/passport/lr/" },
     ],
   },
   "lr-football-crest": {
@@ -7949,7 +7951,7 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "ls-passport": {
-    description: "Lesotho's green passport bears the national coat of arms: a crocodile on the shield, the traditional emblem of the Bakoena — Lesotho's largest clan and the royal Koena dynasty founded by King Moshoeshoe I, who was himself known by the crocodile's name for the wisdom and strength the animal represents in Basotho tradition. The traditional conical Basotho hat, the mokorotlo, and two crossed spears complete the arms, standing for the country's heritage and its people's readiness to defend it.",
+    description: "Lesotho's passport cover shows the coat of arms in gold: a crocodile on the shield, one spear and one knobkierie behind the shield, and two horses as supporters. The ribbon reads KHOTSO PULA NALA. The mokorotlo hat is not part of these arms.",
     sources: [
       { title: "Coat of arms of Lesotho — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Lesotho" },
     ],
@@ -8041,7 +8043,7 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "lu-passport": {
-    description: "Luxembourg's burgundy EU passport bears the country's coat of arms — the Roude Léiw (\"Red Lion\") — a red rampant lion, crowned and armed, on a blue-and-white-striped shield, supported by two more crowned lions and topped with a royal crown. The design descends from the medieval Duchy of Limburg and was first used by Count Henry V of Luxembourg in the 13th century, making it one of the oldest continuously used symbols of Luxembourgish identity.",
+    description: "Luxembourg's passport cover shows a large crowned lion and a small crowned shield. The two supporting lions of the greater arms are not on this cover. The device is printed in gold, so the cover does not show the red of the heraldic lion.",
     sources: [
       { title: "Roude Léiw — Wikipedia", url: "https://en.wikipedia.org/wiki/Roude_L%C3%A9iw" },
     ],
@@ -8103,9 +8105,10 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "lv-passport": {
-    description: "Latvia's burgundy EU passport bears the national coat of arms: a golden sun rising in a blue field, echoing the badge worn by the Latvian Riflemen and symbolising freedom and self-determination, beneath three golden six-pointed stars representing the country's three historical regions — Vidzeme, Latgale and Kurzeme — united as one nation.",
+    description: "Latvia's passport cover shows the greater coat of arms in gold: a shield with a rising sun, a lion and a griffin, held by a lion and a griffin, with three stars in an arc above the shield. The 1998 official description calls those stars five-pointed. The current law on the state coat of arms says the greater arms place three gold stars above the shield and that renditions must match the annexed artwork. The law assigns the red lion to Kurzeme and Zemgale and the griffin to Vidzeme and Latgale.",
     sources: [
-      { title: "Coat of arms of Latvia — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Latvia" },
+      { title: "Par Latvijas valsts ģerboni — Latvijas Vēstnesis", url: "https://www.vestnesis.lv/ta/id/47162" },
+      { title: "Par Latvijas valsts ģerboni — Likumi.lv", url: "https://likumi.lv/ta/id/47133-par-latvijas-valsts-gerboni" },
     ],
   },
   "lv-football-crest": {
@@ -8436,9 +8439,9 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "ml-passport": {
-    description: "Mali's dark-brown passport bears the state seal, in use since 1973: a legendary vulture from Malian folklore at the top, the Great Mosque of Djenné at the centre — the world's largest mudbrick building, representing Islam, the country's majority faith — flanked by two bows and arrows for the strength and independence of the Malian people, above a rising sun for renewal and prosperity. Below runs the national motto, \"Un Peuple, Un But, Une Foi\" — \"One People, One Goal, One Faith\".",
+    description: "This cover is green, not dark brown. It is headed COMMUNAUTÉ ÉCONOMIQUE DES ÉTATS DE L'AFRIQUE DE L'OUEST and RÉPUBLIQUE DU MALI. The device in the centre is the ECOWAS emblem. The state seal is not on this cover.",
     sources: [
-      { title: "Coat of arms of Mali — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Mali" },
+      { title: "Passport of Mali — GICG", url: "https://gicg.net/passport/ml/" },
     ],
   },
   "ml-football-crest": {
@@ -8569,9 +8572,9 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "mo-passport": {
-    description: "The Macau SAR passport bears the lotus flower, Macau's floral emblem, standing above a stylised rendering of the Governor Nobre de Carvalho Bridge and water, beneath an arc of five gold five-pointed stars echoing the flag of China. The lotus's three petals represent Macau's three main areas — the peninsula, Taipa and Coloane — while the stars express Macau's relationship to its sovereign state under \"one country, two systems.\"",
+    description: "This dark-green cover names the Macao Special Administrative Region of the People's Republic of China. The gold device is the national emblem of the People's Republic of China: stars above Tiananmen, within a wreath. A Chinese consular note says the Macao SAR passport cover carries a gilded national emblem. The lotus and bridge of Macao's regional emblem are not the device on this cover.",
     sources: [
-      { title: "Emblem of Macau — Wikipedia", url: "https://en.wikipedia.org/wiki/Emblem_of_Macau" },
+      { title: "Speaking note on the Macao SAR passport — Consulate-General of the People's Republic of China in Cape Town", url: "https://capetown.china-consulate.gov.cn/eng/lsqz/consularlawsandregulations/lawsandregulationsaboutpassport/200603/t20060324_6620804.htm" },
     ],
   },
   "mo-football-crest": {
@@ -8986,8 +8989,9 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "my-passport": {
-    description: "The arms in the centre are the same crest, tiger supporters and fourteen-point federal star the country's coat of arms carries, so the passport repeats the federation's own claim about itself. The text appears in Malay and English together, as the constitution requires of official documents.",
+    description: "The cover reads MALAYSIA above the arms and PASPORT / PASSPORT below. The arms, the tiger supporters, the fourteen-point star and the motto BERSEKUTU BERTAMBAH MUTU are printed in gold. Malay and English both appear on the cover. The government's explanation of Article 152 names Malay as the national and official language. That explanation does not say the constitution requires both languages on official documents.",
     sources: [
+      { title: "Official Language — Government of Malaysia", url: "https://www.malaysia.gov.my/en/government/learn-about-malaysia/official-language" },
       { title: "Malaysian passport — Wikipedia", url: "https://en.wikipedia.org/wiki/Malaysian_passport" },
     ],
   },
@@ -9196,9 +9200,9 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "ng-passport": {
-    description: "Nigeria's green passport bears the ECOWAS emblem (as a West African bloc member) alongside the national coat of arms in hot-foil stamping. The arms' black shield represents Nigeria's fertile soil, marked by a white \"Y\" for the point where the Niger and Benue rivers meet; two horses stand for dignity and endurance, an eagle above for strength, and a wreath of green and white — green for the country's vegetation and agricultural wealth, white for peace — carries the national motto, \"Unity and Faith, Peace and Progress\".",
+    description: "This cover is headed ECONOMIC COMMUNITY OF WEST AFRICAN STATES (ECOWAS). The device in the centre is the ECOWAS emblem. The national coat of arms is not on this cover.",
     sources: [
-      { title: "Nigeria Coat of Arms Meaning Explained: Symbols & History", url: "https://firstnigerian.com/nigeria-coat-of-arms-meaning/" },
+      { title: "Passport of Nigeria — GICG", url: "https://gicg.net/passport/ng/" },
     ],
   },
   "ng-football-crest": {
@@ -9849,16 +9853,20 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "ph-arms": {
-    description: "The eight rays of the sun stand for the eight provinces — Batangas, Bulacan, Cavite, Manila, Laguna, Nueva Ecija, Pampanga and Tarlac — placed under martial law by the Spanish governor-general at the outbreak of the 1896 revolution; the three stars stand for Luzon, the Visayas and Mindanao. The American bald eagle on the blue field and the lion rampant of the Kingdom of León on the red field represent the country's two colonial rulers, the United States and Spain. The present arms were designed by Galo B. Ocampo and approved under Commonwealth Act No. 731 on 3 July 1946, the day of full independence.",
+    description: "The eight rays of the sun stand for the eight provinces — Batangas, Bulacan, Cavite, Manila, Laguna, Nueva Ecija, Pampanga and Tarlac — placed under martial law by the Spanish governor-general at the outbreak of the 1896 revolution; the three stars stand for Luzon, the Visayas and Mindanao. The American bald eagle and the lion of León are charges inside the lower halves of the shield, on blue and red, not supporters beside the shield. Commonwealth Act No. 731, approved on 3 July 1946 and in force on 4 July 1946, places the lion in the sinister base and the eagle in the dexter base. The United States recognised the independence of the Philippines by proclamation on 4 July 1946. Republic Act No. 8491 describes arms without the eagle and the lion; the arms shown here still include both. Article XVI of the 1987 Constitution says a law adopting a new national seal takes effect only upon its ratification by the people in a national referendum.",
     sources: [
+      { title: "Commonwealth Act No. 731 — Lawphil", url: "https://lawphil.net/statutes/comacts/ca1946/ca_731_1946.html" },
+      { title: "Proclamation 2695 — Independence of the Philippines, 4 July 1946 — National Archives", url: "https://www.archives.gov/federal-register/codification/proclamations/02695.html" },
+      { title: "Republic Act No. 8491 — Lawphil", url: "https://www.lawphil.net/statutes/repacts/ra1998/ra_8491_1998.html" },
+      { title: "1987 Constitution of the Philippines — Lawphil", url: "https://www.lawphil.net/consti/cons1987.html" },
       { title: "Coat of arms of the Philippines — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_the_Philippines" },
     ],
   },
   "ph-passport": {
-    description: "The Philippine passport's maroon cover bears the national coat of arms in gold: an eight-rayed sun (for the eight provinces placed under martial law at the start of the 1896 Philippine Revolution) and three five-pointed stars for the country's three main island groups — Luzon, the Visayas and Mindanao — on a shield flanked by the American bald eagle, holding an olive branch and arrows, and the Spanish rampant lion. A 1998 law provided for removing the eagle and lion as colonial-era holdovers, but the constitutionally required referendum to ratify that change was never held, so both remain on the arms today.",
+    description: "The maroon cover shows the national coat of arms in gold. An eight-rayed sun and three stars sit above the lower shield, and the American eagle and the Spanish lion are charges inside the lower halves of the shield, not supporters standing beside it. The scroll reads REPUBLIKA NG PILIPINAS. Commonwealth Act No. 731 places the lion in the sinister base and the eagle in the dexter base. Republic Act No. 8491 describes a coat of arms without the eagle and the lion. The arms shown on this cover still include both.",
     sources: [
-      { title: "Coat of arms of the Philippines — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_the_Philippines" },
-      { title: "Outdated Philippine coat of arms — Philippine Daily Inquirer", url: "https://opinion.inquirer.net/114149/outdated-philippine-coat-arms" },
+      { title: "Commonwealth Act No. 731 — Lawphil", url: "https://lawphil.net/statutes/comacts/ca1946/ca_731_1946.html" },
+      { title: "Republic Act No. 8491 — Lawphil", url: "https://www.lawphil.net/statutes/repacts/ra1998/ra_8491_1998.html" },
     ],
   },
   "ph-football-crest": {
@@ -9991,9 +9999,10 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "pl-passport": {
-    description: "Poland's burgundy EU passport bears the White Eagle, crowned, on a red field, its head turned to the right — a design dating to the 13th century and given its modern form in 1919, after Poland regained independence following the First World War. The eagle's crown was stripped away under communist rule (1944–1989) to erase the symbol's monarchical associations, then restored the moment Poland threw off communist government, making the crowned eagle itself a marker of the country's return to sovereignty.",
+    description: "Poland's passport cover shows the crowned white eagle in gold. A government history of the emblem says the Act of 1 August 1919 described the eagle with its head turned to the right, which is the viewer's left, and that this form was used until 1927, when Zygmunt Kamiński's design replaced it. The same account says the Sejm restored the name Rzeczpospolita Polska and the crowned white eagle on 29 December 1989. The government's visual-identity note traces the modern eagle to Kamiński's 1927 design and Andrzej Heidrich's 1990 drawing. The crown was removed under communist rule and restored with the 1989 constitutional change.",
     sources: [
-      { title: "Why the Polish Eagle? The Story Behind Poland's Loved Symbol", url: "https://www.expatspoland.com/polish-eagle-means-poland/" },
+      { title: "2 maja Dniem Flagi Rzeczypospolitej Polskiej — gov.pl", url: "https://www.gov.pl/web/uw-warminsko-mazurski/2-maja-dniem-flagi-rzeczypospolitej-polskiej" },
+      { title: "Wspólna identyfikacja wizualna administracji rządowej — gov.pl", url: "https://www.gov.pl/web/premier/wspolna-identyfikacja-wizualna-administracji-rzadowej" },
     ],
   },
   "pl-football-crest": {
@@ -10353,9 +10362,9 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "rs-passport": {
-    description: "Serbia's burgundy passport bears the national coat of arms: a crowned white double-headed eagle on red, holding a sceptre and orb, its design tracing to the medieval Nemanjić dynasty and, further back, to the Byzantine Empire's own use of the double-headed eagle to represent unified spiritual and temporal power. On the eagle's breast sits a smaller shield bearing the Serbian cross — a white cross with four C-shaped firesteels (ocila) in its quarters — which evokes Serbia's Christian heritage and the 1389 Battle of Kosovo, and is traditionally read through the national motto \"Само слога Србина спасава\" (\"Only unity saves the Serbs\").",
+    description: "Serbia's passport cover shows a crowned double-headed eagle with a breast shield bearing a cross and four firesteels. The eagle does not hold a sceptre or an orb. In 2004 the Serbian parliament described the coat of arms as a double-headed white eagle with a shield, cross, four firesteels and the crown of the Nemanjić dynasty.",
     sources: [
-      { title: "Serbian eagle — Wikipedia", url: "https://en.wikipedia.org/wiki/Serbian_eagle" },
+      { title: "Parliament adopts national symbols of Serbia — Government of Serbia", url: "https://www.srbija.gov.rs/vest/en/4440/parliament-adopts-national-symbols-of-serbia.php" },
     ],
   },
   "rs-football-crest": {
@@ -10595,7 +10604,7 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "sb-passport": {
-    description: "The Solomon Islands' passport bears the national coat of arms: a shield of turtles, spears and a traditional dancing shield representing the country's provinces, crowned by a sun-topped helm and flanked by a crocodile and a shark, with a Sanford's sea eagle and two frigatebirds above symbolising freedom and courage. The shield is held by a stylised frigatebird and carries the national motto \"To Lead Is to Serve\".",
+    description: "The Solomon Islands passport cover shows the coat of arms in gold. A sea eagle and frigatebirds sit in the chief of the shield, below the helm. A crocodile and a shark support the shield. A separate bird form is at the base. The motto reads TO LEAD IS TO SERVE.",
     sources: [
       { title: "Coat of arms of Solomon Islands — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Solomon_Islands" },
     ],
@@ -10801,7 +10810,7 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "sg-passport": {
-    description: "Singapore's passport is bound in red, a colour chosen for luck and prosperity, and bears the national coat of arms: a lion and a tiger supporting a shield with a white crescent moon and five stars on red, echoing the national flag, below a banner reading \"MAJULAH SINGAPURA\" (\"Onward Singapore\"). The lion represents Singapore itself, recalling the \"Singapura\"/Lion City founding legend, while the tiger recalls the country's historical ties to Malaya.",
+    description: "Singapore's passport is bound in red and bears the national coat of arms in gold: a lion and a tiger support a shield with a crescent and five stars. The motto MAJULAH SINGAPURA is on the scroll below the shield, not above it.",
     sources: [
       { title: "Coat of arms of Singapore — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Singapore" },
     ],
@@ -10898,9 +10907,9 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "sl-passport": {
-    description: "Sierra Leone's passport bears the national coat of arms: a lion beneath a zigzag border representing the Lion Mountains that gave the country its name (from the Portuguese \"Serra Leoa\"), three torches symbolising peace and dignity, and wavy bars at the base depicting the sea.",
+    description: "This cover is headed ECONOMIC COMMUNITY OF WEST AFRICAN STATES and REPUBLIC OF SIERRA LEONE. The device in the centre is the ECOWAS emblem. The national coat of arms is not on this cover.",
     sources: [
-      { title: "Coat of arms of Sierra Leone — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Sierra_Leone" },
+      { title: "Passport of Sierra Leone — GICG", url: "https://gicg.net/passport/sl/" },
     ],
   },
   "sl-football-crest": {
@@ -10916,9 +10925,9 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "sm-passport": {
-    description: "San Marino's passport bears the national coat of arms: three silver towers — La Guaita, La Cesta and La Montale, San Marino's historic fortifications, each topped with an ostrich feather — standing on three green peaks representing Monte Titano, the mountain the republic was founded on. A closed crown above the shield symbolises sovereignty, flanked by branches of oak and laurel for stability and defence, beneath a scroll reading the national motto, \"Libertas\" — Liberty.",
+    description: "San Marino's passport cover shows the coat of arms in gold: three towers on peaks, a crown above the shield, and oak and laurel branches. The motto LIBERTAS is on the scroll below the shield.",
     sources: [
-      { title: "San Marino's Coat of Arms and Flag — Consulate of San Marino in the Philippines", url: "https://sanmarinophil.wordpress.com/2021/07/03/san-marinos-coat-of-arms-and-flag/" },
+      { title: "Passport of San Marino — GICG", url: "https://gicg.net/passport/sm/" },
     ],
   },
   "sm-football-crest": {
@@ -11013,7 +11022,7 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "sr-passport": {
-    description: "Suriname's blue passport bears the national coat of arms, adopted 25 November 1975: a sailing ship, for Suriname's colonial-era trade and continuing role in international commerce, beside a royal palm for the rainforest covering two-thirds of the country and its agricultural industry. A green diamond bearing a yellow five-pointed star sits at the centre, its points read as the five continents from which Suriname's people descend, held by two indigenous men — the region's original inhabitants — beneath the motto \"Justitia, Pietas, Fides\" — \"Justice, Piety, Fidelity\".",
+    description: "Suriname's passport cover shows the coat of arms in gold: a ship and a palm, a diamond with a star, and two supporters. The motto JUSTITIA PIETAS FIDES is on the scroll below the arms.",
     sources: [
       { title: "Coat of arms of Suriname — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Suriname" },
     ],
@@ -11146,9 +11155,9 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "sy-passport": {
-    description: "Syria's dark-blue passport bears the national emblem introduced after the country's 2024 change of government: a golden eagle beneath three five-pointed stars, its five tail feathers standing for Syria's main geographic regions (north, south, east, west and centre) and its 14 wing feathers for the country's 14 governorates — together asserting the unity and indivisibility of Syrian territory under a single, centralised state. The three stars above the eagle's head represent the people, positioned to signify their role as guardians of the state.",
+    description: "This passport cover reads SYRIAN ARAB REPUBLIC in Arabic, English and French. The gold device is a hawk with a shield of two stars, and a scroll beneath it. The cover does not show an eagle with three stars above it.",
     sources: [
-      { title: "Syria unveils gold eagle emblem: What it means — Al-Monitor", url: "https://www.al-monitor.com/originals/2025/07/syria-unveils-gold-eagle-emblem-what-it-means" },
+      { title: "Passport of Syria — GICG", url: "https://gicg.net/passport/sy/" },
     ],
   },
   "sy-football-crest": {
@@ -11231,7 +11240,7 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "tg-passport": {
-    description: "Togo's passport bears the national coat of arms, adopted in 1962: two red lions standing back-to-back, each armed with a bow and arrow, expressing the vigilance of the Togolese people in defending their independence and the idea that true freedom rests in their own hands and traditions. A golden shield bearing the letters \"RT\" (République Togolaise) sits between them, with the national flag displayed twice above and the motto \"Travail, Liberté, Patrie\" — \"Work, Liberty, Homeland\" — on a ribbon below.",
+    description: "Togo's passport cover is headed with the ECOWAS name and shows the national arms in gold: two lions, two flags and a shield marked RT. The motto TRAVAIL LIBERTE PATRIE is on the scroll above the flags.",
     sources: [
       { title: "Coat of arms of Togo — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Togo" },
     ],
@@ -11489,7 +11498,7 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "to-passport": {
-    description: "Tonga's passport bears the national coat of arms, designed in 1875 alongside the country's constitution: three white stars for the main island groups of Tongatapu, Vava'u and Ha'apai; a gold royal crown for the ruling monarchy; a dove with an olive branch for peace; and three crossed swords commemorating the three historic dynasties of Tongan kings. At the centre a red couped cross on a white star represents the blood of Christ, beneath the motto \"Ko e 'Otua mo Tonga ko hoku Tofi'a\" — \"God and Tonga are my inheritance\".",
+    description: "Tonga's passport cover shows the coat of arms in gold: three stars, a crown, a dove, crossed swords and a cross. The motto is on the scroll below the arms.",
     sources: [
       { title: "Coat of arms of Tonga — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Tonga" },
     ],
@@ -11582,15 +11591,20 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "tt-arms": {
-    description: "The shield carries the red, white and black of the national flag and their same meaning — the fire of the sun and the warmth of the people, the sea and purity, and the strength and dedication of the earth. The two golden birds on it are hummingbirds, from Trinidad's Amerindian name Iere, \"land of the hummingbird\". The three ships were Columbus's three vessels; the supporters are the two national birds, the scarlet ibis of Trinidad and the cocrico of Tobago, standing on a base of three hills for the Trinity peaks that gave Trinidad its name. The palm-tree crest was taken from Tobago's own colonial arms. (In 2024 the government announced it would replace Columbus's ships with the steelpan, the national instrument.)",
+    description: "The pictured arms are the form prescribed in 2025: two gold hummingbirds in the chief and a gold steelpan with two pan sticks in the base. The former blazon placed three ships of the period of Christopher Columbus in the base. The supporters are the scarlet ibis of Trinidad and the cocrico of Tobago. The crest is a palm above a ship's wheel. The amendment came into operation on 25 February 2025. Legal Notice No. 468 allows the former coat of arms to be used until 2 January 2031.",
     sources: [
-      { title: "Coat of arms of Trinidad and Tobago — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Trinidad_and_Tobago" },
+      { title: "National Emblems of Trinidad and Tobago (Regulation) (Amendment) Act, 2025", url: "https://printery.gov.tt/e-gazette/2025/Acts/Act_No._1_of_2025.pdf" },
+      { title: "Legal Notice No. 66 of 2025 — commencement on 25 February 2025", url: "https://www.ttparliament.org/wp-content/uploads/2025/01/ln2025-66.pdf" },
+      { title: "Legal Notice No. 468 of 2025 — extension of time for use of the former coat of arms", url: "https://printery.gov.tt/e-gazette/2025/Legal%20Notices/Legal_Notice_No._468_of_2025.pdf" },
+      { title: "Coat of Arms — Ministry of Foreign and CARICOM Affairs", url: "https://foreign.gov.tt/about/trinidad-tobago/coat-arms/" },
     ],
   },
   "tt-passport": {
-    description: "Trinidad and Tobago's passport bears the national coat of arms, which in January 2025 replaced the three gold ships of Christopher Columbus at its centre — a design element unanimously voted out by the House of Representatives — with a gold steelpan and pan sticks, honouring the steelpan's Trinbagonian origin and its journey to become a global symbol of the islands' creativity and resilience. The shield is flanked by the scarlet ibis and the cocrico, the national birds of Trinidad and Tobago respectively, and crested by a hummingbird.",
+    description: "This passport cover shows the former coat of arms: three ships in the base of the shield, two hummingbirds in the chief, the scarlet ibis and the cocrico as supporters, and a palm above a ship's wheel as the crest. Act No. 1 of 2025 replaced the three ships with a gold steelpan and two pan sticks. The pictured cover still shows the ships. Legal Notice No. 468 of 2025 allows the former coat of arms to be used until 2 January 2031.",
     sources: [
-      { title: "'Proud moment' as new-look coat of arms unveiled — Trinidad Express", url: "https://trinidadexpress.com/news/local/proud-moment-as-new-look-coat-of-arms-unveiled/article_cb95ade6-d6d3-11ef-a414-8b6d4118897d.html" },
+      { title: "National Emblems of Trinidad and Tobago (Regulation) (Amendment) Act, 2025", url: "https://printery.gov.tt/e-gazette/2025/Acts/Act_No._1_of_2025.pdf" },
+      { title: "Legal Notice No. 468 of 2025 — extension of time for use of the former coat of arms", url: "https://printery.gov.tt/e-gazette/2025/Legal%20Notices/Legal_Notice_No._468_of_2025.pdf" },
+      { title: "Coat of Arms — Ministry of Foreign and CARICOM Affairs", url: "https://foreign.gov.tt/about/trinidad-tobago/coat-arms/" },
     ],
   },
   "tt-football-crest": {
@@ -11853,9 +11867,9 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "ug-passport": {
-    description: "Uganda's passport bears the national coat of arms, adopted in 1962, centred on a grey crowned crane — the national bird — standing on one leg in a pose meant to symbolise vigilance and readiness to defend the country. The crane's own plumage carries the national colours (black, yellow and red), while the wider arms show it holding a spear and an ear of maize, flanked by supporters representing the country's wildlife and agriculture.",
+    description: "Uganda's passport cover shows the coat of arms in gold, headed EAST AFRICAN COMMUNITY. The shield is at the centre, with a sun above a drum, and is supported by a crested crane and a kob. Crossed spears stand behind the shield. The Uganda consulate in Dubai describes waves, the sun and a traditional drum on the shield, coffee and cotton beside the Nile, and the motto \"For God and My Country\". The crane is a supporter, not the central charge.",
     sources: [
-      { title: "The Significance of Uganda's National Emblem — Medium", url: "https://medium.com/@rudra.komala/the-significance-of-ugandas-national-emblem-a-symbolic-journey-c87669eb1077" },
+      { title: "National Symbols — Consulate General of the Republic of Uganda, Dubai", url: "https://dubai.mofa.go.ug/uganda/national-symbols" },
     ],
   },
   "ug-football-crest": {
@@ -12120,9 +12134,9 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "us-passport-diplomatic": {
-    description: "The United States issues its passports in four colours by type, and the colour IS the classification: blue for ordinary, black for diplomatic, maroon for official, and grey for no-fee travel. The device is the Great Seal, whose eagle, olive branch and thirteen arrows are the same emblem the country's arms carry.",
+    description: "This cover is black, reads DIPLOMATIC PASSPORT, and bears the Great Seal in gold. A U.S. government passport guide distinguishes black diplomatic passports, maroon official passports, blue no-fee regular passports and grey service passports. Grey is the service passport, issued on a limited basis to certain contractors, not a general no-fee passport.",
     sources: [
-      { title: "United States passport — Wikipedia", url: "https://en.wikipedia.org/wiki/United_States_passport" },
+      { title: "Types of U.S. passports — U.S. Department of State guide hosted by IATA", url: "https://www.iata.org/contentassets/b0016da92c86449f850fe9560827bbea/official-government-us-passports.pdf" },
     ],
   },
   "us-passport-official": {
@@ -12138,9 +12152,10 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "us-passport-emergency": {
-    description: "Beyond the four standard colours the United States issues by passport type (blue ordinary, black diplomatic, maroon official, grey no-fee), a distinctive purple-covered emergency passport is issued overseas — typically valid for only a few days, occasionally up to a year at a consular officer's discretion — to citizens who have lost their passport or face an urgent need to return to the United States and cannot wait for a fully valid replacement.",
+    description: "This cover is purple, reads EMERGENCY PASSPORT, and bears the Great Seal in gold. The U.S. Embassy in India says an emergency passport is limited to one year or less. Grey covers are service passports. Blue no-fee regular passports are a separate type.",
     sources: [
-      { title: "Understanding Limited Validity U.S. Passports — US Passport Service", url: "https://www.uspassport.com/post/understanding-limited-validity-us-passports" },
+      { title: "Emergency Passports — U.S. Embassy and Consulates in India", url: "https://in.usembassy.gov/emergency-passports/" },
+      { title: "Types of U.S. passports — U.S. Department of State guide hosted by IATA", url: "https://www.iata.org/contentassets/b0016da92c86449f850fe9560827bbea/official-government-us-passports.pdf" },
     ],
   },
   "us-football-crest": {
@@ -12391,9 +12406,8 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "ve-passport": {
-    description: "As a Mercosur member, Venezuela issues the bloc's shared deep-blue passport, headed \"MERCOSUR\" above the country's own name and coat of arms. That shield shows a wild white horse running free on blue, an emblem of independence, above crossed swords, sabres and lances tied with a laurel branch for victory in war, beneath two crossed cornucopias pouring out wealth; olive and palm branches flank the whole, bound by a ribbon in the national tricolour — yellow for the country's riches, blue for the ocean separating Venezuela from Spain, and red for the courage of its people.",
+    description: "This cover reads MERCOSUR above REPÚBLICA BOLIVARIANA DE VENEZUELA and shows the coat of arms in gold. The horse is in the lower compartment of the shield, below the wheat and the weapons. Ribbons below carry the dates 19 DE ABRIL DE 1810 and 20 DE FEBRERO DE 1859, and the words INDEPENDENCIA and FEDERACIÓN.",
     sources: [
-      { title: "Passports of the Mercosur — Wikipedia", url: "https://en.wikipedia.org/wiki/Passports_of_the_Mercosur" },
       { title: "Coat of arms of Venezuela — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Venezuela" },
     ],
   },
@@ -12550,7 +12564,7 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "ws-passport": {
-    description: "Samoa's passport bears the national seal: a silver shield, its lower two-thirds blue and studded with five silver stars representing the Southern Cross constellation, above a green sea and coconut palm topped with a gold cross. The motto below reads \"Fa'avae i le Atua Samoa\" — \"Samoa is founded on God\".",
+    description: "Samoa's passport cover shows the national seal. A cross, a palm and the sea occupy the upper part of the shield. The five stars are in the lower part of the shield, below the palm and the sea. The motto FA'AVAE I LE ATUA SAMOA is on the scroll below.",
     sources: [
       { title: "Coat of arms of Samoa — Wikipedia", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Samoa" },
     ],
@@ -12654,9 +12668,9 @@ export const NATIONAL_FLAG_MEANINGS: Record<string, FlagMeaning> = {
     ],
   },
   "za-passport": {
-    description: "The gold device is the post-2000 coat of arms — the Khoisan rock-art figures and the secretary bird — so the passport carries the emblem adopted after apartheid rather than the one it replaced. The heading appears in English and Afrikaans, two of the eleven official languages.",
+    description: "The gold device is the coat of arms with the secretary bird above the shield. The cover reads REPUBLIC OF SOUTH AFRICA and, on the next line, REPUBLIQUE D'AFRIQUE DU SUD. The second heading is French, not Afrikaans. French on a travel document does not make French an official language of South Africa. On 19 July 2023 the President signed the constitutional amendment recognising South African Sign Language as the twelfth official language.",
     sources: [
-      { title: "South African passport — Wikipedia", url: "https://en.wikipedia.org/wiki/South_African_passport" },
+      { title: "President Cyril Ramaphosa: Signing ceremony of South African Sign Language Bill — South African Government", url: "https://www.gov.za/news/speeches/president-cyril-ramaphosa-signing-ceremony-south-african-sign-language-bill-19-jul" },
     ],
   },
   "za-football-crest": {
