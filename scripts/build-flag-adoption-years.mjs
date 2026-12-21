@@ -160,6 +160,13 @@ const ADOPTION_OVERRIDES = {
   // dates that restoration. It is period-correct for 1815, 1880, 1914, 1945 and 1960.
   // https://en.wikipedia.org/wiki/Flag_of_Haiti
   HT: 1806,
+  // Wikidata gives 1903, the year of a Shipping and Seamen Act that replaced the Ensign
+  // Act with the flag provisions "effectively unchanged". The Blue Ensign with the four-star Southern Cross became the national
+  // flag under the New Zealand Ensign Act: royal approval 24 March 1902, proclaimed in
+  // the New Zealand Gazette 12 June 1902. (1869 is its first maritime use only — the
+  // Union Jack stayed the legal flag on land until 1902 — so 1869 is not used either.)
+  // https://nzhistory.govt.nz/politics/flags-of-new-zealand/maritime-origins
+  NZ: 1902,
   // First adopted 1842; the 2013 revision Wikidata dates only redrew the emblems.
   // https://en.wikipedia.org/wiki/Flag_of_Paraguay
   PY: 1842,

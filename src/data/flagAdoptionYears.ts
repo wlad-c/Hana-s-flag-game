@@ -143,7 +143,7 @@ export const FLAG_ADOPTION_YEAR: Readonly<Record<string, number>> = {
   NO: 1821,
   NP: 1962,
   NR: 1968,
-  NZ: 1903,
+  NZ: 1902, // curated
   OM: 1995,
   PA: 1925,
   PE: 1825,
